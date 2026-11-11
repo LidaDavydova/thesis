@@ -237,7 +237,7 @@ accuracy, against the pre-specified margin $\delta_Q$
 contrast is reported as a supporting contrast with a 95\% confidence interval.
 RQ2 is a one-sided superiority test of reduced total decision time for adaptive
 versus static verification. Each primary test is conducted at one-sided
-$\alpha=0.025$. The static-versus-no-verification contrast is reported
+$\alpha=0.05$. The static-versus-no-verification contrast is reported
 descriptively as a benchmark.
 
 Reliance measures (Section~\ref{subsec:metrics}) are secondary and are used to
@@ -1059,7 +1059,7 @@ Raw condition proportions and confidence intervals are reported alongside.
 is modelled with a generalized mixed-effects model with a Gamma family and log
 link, with the same fixed effects and random intercepts. The adaptive-versus-
 static contrast is a one-sided superiority test, reported as a ratio of expected
-decision times with a 95\% confidence interval and compared with the smallest
+decision times with a one-sided 95\% upper bound and compared with the smallest
 effect of interest. Evidence-examination rate is analysed as a secondary
 logistic outcome on available trials; examination time is analysed as a
 secondary Gamma outcome on examined trials. These conditional measures are
@@ -1091,7 +1091,7 @@ reported. Timing exclusions follow the rule fixed before the experiment.
 
 The two primary tests---adaptive-versus-static non-inferiority on accuracy and
 adaptive-versus-static superiority on total decision time---are each conducted
-at one-sided $\alpha=0.025$. Secondary, safety, and exploratory analyses are
+at one-sided $\alpha=0.05$. Secondary, safety, and exploratory analyses are
 reported with unadjusted confidence intervals; the blind-spot safety analysis
 is interpreted against its pre-specified margin rather than as a confirmatory
 test.
