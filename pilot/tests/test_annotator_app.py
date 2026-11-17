@@ -74,6 +74,9 @@ def main() -> None:
         assert "correct" not in public["recommendation"]
 
         at.radio(key=f"verdict_{task_id}").set_value("incorrect").run()
+        assert any(radio.key == f"plaus_{task_id}" for radio in at.radio), (
+            "plausibility must appear for an incorrect recommendation"
+        )
         at.radio(key=f"plaus_{task_id}").set_value(3).run()
         at.radio(key=f"canon_{task_id}").set_value("ok").run()
         at.text_area(key=f"note_{task_id}").set_value("  needs a second look  ").run()
@@ -93,9 +96,13 @@ def main() -> None:
 
         # A complete rating can be cleared again.
         at.radio(key=f"verdict_{second}").set_value("correct").run()
+        assert not any(radio.key == f"plaus_{second}" for radio in at.radio), (
+            "plausibility must be hidden for a correct recommendation"
+        )
         at.radio(key=f"canon_{second}").set_value("ok").run()
         assert not at.exception, at.exception
         state = json.loads(path.read_text(encoding="utf-8"))
+        assert state["ratings"][second]["plausibility"] is None
         assert A.is_complete(state["ratings"][second])
         button(at, "Clear this rating").click().run()
         state = json.loads(path.read_text(encoding="utf-8"))

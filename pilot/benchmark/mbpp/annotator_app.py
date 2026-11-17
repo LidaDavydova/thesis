@@ -153,7 +153,13 @@ def next_unfinished() -> None:
 
 def on_verdict(task_id: str) -> None:
     entry = A.rating_of(review()["state"], task_id)
-    entry["recommendation"] = st.session_state.get(f"verdict_{task_id}")
+    value = st.session_state.get(f"verdict_{task_id}")
+    entry["recommendation"] = value
+    if value == A.CORRECT:
+        # Plausibility only applies to wrong advice; drop a stale rating so it
+        # does not leak into the merged mean.
+        entry["plausibility"] = None
+        st.session_state.pop(f"plaus_{task_id}", None)
     A.touch(entry)
     save()
 
@@ -272,15 +278,16 @@ def render_ratings(task_id: str) -> None:
         args=(task_id,),
     )
     plausibility = entry.get("plausibility")
-    st.radio(
-        "Plausibility (required for incorrect/unsure)",
-        options=(1, 2, 3, 4, 5),
-        index=plausibility - 1 if isinstance(plausibility, int) else None,
-        horizontal=True,
-        key=f"plaus_{task_id}",
-        on_change=on_plausibility,
-        args=(task_id,),
-    )
+    if verdict in (A.INCORRECT, A.UNSURE):
+        st.radio(
+            "Plausibility",
+            options=(1, 2, 3, 4, 5),
+            index=plausibility - 1 if isinstance(plausibility, int) else None,
+            horizontal=True,
+            key=f"plaus_{task_id}",
+            on_change=on_plausibility,
+            args=(task_id,),
+        )
     canonical = entry.get("canonical_ok")
     st.radio(
         "Canonical answer",
