@@ -71,6 +71,14 @@ def main() -> None:
                     token in blob.split()
                     for token in ("PASS", "FAIL", "PASS:", "FAIL:", "pass", "fail")
                 ), f"{task['id']} still carries a pass/fail verdict"
+        for task in tasks.values():
+            kinds = [item["kind"] for item in task.get("evidence") or []]
+            if task["type"] == "identify_bug" and task["canonical"]["has_bug"]:
+                assert kinds == ["test", "trace"], (task["id"], kinds)
+                trace = task["evidence"][1]
+                assert trace["table"]["rows"], f"{task['id']} has an empty trace"
+            if task["type"] == "identify_bug" and not task["canonical"]["has_bug"]:
+                assert kinds == ["test"], (task["id"], kinds)
         assert state["order_seed"] is not None
         assert sorted(state["order"]) == sorted(tasks)
         task_id = state["cursor"]

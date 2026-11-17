@@ -68,7 +68,9 @@ records the observed return values in the evidence body. For `check_spec` and
 and no `expected`/`actual` labels — so the participant must compare the values
 with the specification. `identify_bug` may still show an expected/actual
 mismatch, because a failing assertion exposes the defect without localising the
-faulty line. Passing tests are listed as the executed assertions, without
+faulty line. A buggy task carries two artifacts: the counterexample and a
+variable trace of that call, listing each source line where a local variable
+changed. Passing tests are listed as the executed assertions, without
 `PASS`/`FAIL` labels.
 
 ## Recommendations

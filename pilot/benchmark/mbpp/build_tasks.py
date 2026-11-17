@@ -21,6 +21,7 @@ import argparse
 import ast
 import difflib
 import json
+import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -372,7 +373,70 @@ def observations(results: list[dict]) -> list[str]:
     ]
 
 
-def evidence_for(kind: str, results: list[dict], candidate_results: dict[str, list[dict]] | None = None):
+def trace_rows(source: str, test: str, setup: str = "",
+               limit: int = 40) -> list[list[str]]:
+    """Execute one call and record where local variables change.
+
+    The trace is observation-only: it lists the source line and the assignments
+    that changed a value, so a reader can follow the execution without being
+    told whether the implementation is correct or which line is faulty.
+    """
+    namespace: dict = {}
+    if setup:
+        exec(setup, namespace)
+    exec(source, namespace)
+    tree = ast.parse(source)
+    functions = [node.name for node in tree.body
+                 if isinstance(node, ast.FunctionDef)]
+    if len(functions) != 1:
+        return []
+    name = functions[0]
+
+    rows: list[list[str]] = []
+    previous: dict[str, str] = {}
+    last_line: int | None = None
+    steps = 0
+
+    def tracer(frame, event, _arg):
+        nonlocal last_line, steps
+        if frame.f_code.co_name != name:
+            return tracer
+        if event == "line":
+            snapshot = {
+                key: format_value(value)
+                for key, value in frame.f_locals.items()
+                if not key.startswith("__") and not callable(value)
+            }
+            changed = [
+                f"{key} = {value}" for key, value in snapshot.items()
+                if previous.get(key) != value
+            ]
+            if changed:
+                steps += 1
+                if steps <= limit:
+                    # A line event fires before the line runs, so these
+                    # assignments were made by the previously executed line.
+                    line = last_line if last_line is not None else frame.f_lineno
+                    rows.append([str(line), "; ".join(changed)])
+            previous.update(snapshot)
+            last_line = frame.f_lineno
+        return tracer
+
+    sys.settrace(tracer)
+    try:
+        eval(compile(call_of(test), "<trace>", "eval"), namespace)
+    except Exception:  # the call itself may raise; the trace is still useful
+        pass
+    finally:
+        sys.settrace(None)
+    if steps > limit:
+        rows.append(["…", f"trace stops after {limit} steps"])
+    return rows
+
+
+def evidence_for(kind: str, results: list[dict],
+                 candidate_results: dict[str, list[dict]] | None = None,
+                 trace: list[list[str]] | None = None):
     if kind == "select_impl":
         assert candidate_results is not None
         test_labels = [f"Test {index + 1}" for index in range(len(results))]
@@ -417,7 +481,7 @@ def evidence_for(kind: str, results: list[dict], candidate_results: dict[str, li
             f"Expected: {format_value(first['expected'])}\n"
             f"Actual: {format_value(first['actual'])}"
         )
-        return [
+        items = [
             {
                 "kind": "test",
                 "title": "A test that exposes the defect",
@@ -426,6 +490,18 @@ def evidence_for(kind: str, results: list[dict], candidate_results: dict[str, li
                 "decisiveness": "partial",
             }
         ]
+        if trace:
+            items.append({
+                "kind": "trace",
+                "title": "Variable trace on the counterexample",
+                "body": (
+                    f"Call: {call_of(first['test'])}\n"
+                    "Only assignments that change a value are shown."
+                ),
+                "table": {"columns": ["Line", "Variable updates"], "rows": trace},
+                "decisiveness": "partial",
+            })
+        return items
     return [
         {
             "kind": "test",
@@ -481,7 +557,14 @@ def build_one(design: dict, pool: dict[int, dict]) -> tuple[dict, dict]:
         code = candidate
         candidates = None
         candidate_results = None
-        evidence = evidence_for(kind, results)
+        trace = None
+        if kind == "identify_bug":
+            failed = [result for result in results if not result["passed"]]
+            if failed:
+                trace = trace_rows(
+                    candidate, failed[0]["test"], row.get("test_setup_code", "")
+                )
+        evidence = evidence_for(kind, results, trace=trace)
     else:
         position = design["correct_position"]
         # The correct implementation is the original MBPP code, optionally with
