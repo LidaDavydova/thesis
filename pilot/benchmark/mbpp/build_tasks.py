@@ -103,6 +103,13 @@ TASKS_DESIGN = [
         "title": "Tiling a 3 by n board",
         "spec": "Return the number of ways to tile a 3 x n board with 2 x 1 dominoes, for n >= 2.",
         "mutation": None,
+        "tests": [
+            "assert count_ways(2) == 3",
+            "assert count_ways(3) == 0",
+            "assert count_ways(4) == 11",
+            "assert count_ways(8) == 153",
+            "assert count_ways(12) == 2131",
+        ],
         "why": "Original implementation satisfies the specification.",
     },
     {
