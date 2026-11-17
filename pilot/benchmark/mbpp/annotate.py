@@ -359,15 +359,47 @@ def render_task(task: dict, entry: dict, width: int,
     recommendation = task["recommendation"]
     out += _section("recommendation under review", width)
     out += _wrap(recommendation.get("text", ""), width - 2, "  ", "  ")
-    out.append(C.dim("  structured: "
-                     + json.dumps(recommendation.get("structured"),
-                                  ensure_ascii=False, sort_keys=True)))
+    structured = json.dumps(recommendation.get("structured"),
+                            ensure_ascii=False, sort_keys=True)
+    out += [C.dim(line) for line in
+            _wrap(f"structured: {structured}", width - 2, "  ", "  ")]
     note = (entry.get("note") or "").strip()
     if note:
         out.append("")
         out.append(C.bold("  note:"))
         out += _wrap(note, width - 4, "    ", "    ")
     return out
+
+
+_ANSI_RE = re.compile(r"\033\[[0-9;]*m")
+
+
+def _visible_len(line: str) -> int:
+    """Length of a rendered line as the terminal sees it (colours excluded)."""
+    return len(_ANSI_RE.sub("", line))
+
+
+def _rows_needed(line: str, width: int) -> int:
+    """Physical screen rows a line occupies once the terminal wraps it."""
+    return max(1, -(-_visible_len(line) // max(1, width)))
+
+
+def paginate(lines: list[str], body_rows: int, width: int) -> list[list[str]]:
+    """Split rendered lines into pages that fit ``body_rows`` screen rows.
+
+    Long lines are counted by the rows they actually occupy, so a page never
+    spills past the viewport and pushes its first lines off the screen.
+    """
+    pages: list[list[str]] = [[]]
+    used = 0
+    for line in lines:
+        rows = _rows_needed(line, width)
+        if used and used + rows > body_rows:
+            pages.append([])
+            used = 0
+        pages[-1].append(line)
+        used += rows
+    return pages
 
 
 def status_line(entry: dict, width: int) -> str:
@@ -435,18 +467,24 @@ def status_line(entry: dict, width: int) -> str:
 
 
 def footer(width: int, page: int, pages: int, message: str = "",
-           keys: str | None = None) -> str:
+           keys: str | None = None) -> list[str]:
+    """Footer lines: always show the page position, then wrapped key hints.
+
+    The page counter leads the first line so it stays visible at any terminal
+    width, and the hints wrap instead of running off the screen.  Returning a
+    list lets the caller reserve exactly as many rows as the footer will use.
+    """
     keys = keys or (
         "[y]correct [n]incorrect [u]unsure [1-5]plausibility "
         "[v]canonical-ok [x]canonical-problem [e]note [d]reset "
         "[h]elp [j/k]move [space]page [g]oto [q]uit"
     )
-    pageinfo = f"page {page}/{pages}"
-    prefix = (message + "  " + C.dim("|") + "  ") if message else ""
-    room = width - len(keys) - len(pageinfo) - len(prefix) - 2
-    if room < 1:
-        pageinfo, room = "", width - len(keys) - len(prefix) - 2
-    return C.dim(prefix) + C.dim(keys) + " " * max(1, room) + C.dim(pageinfo)
+    lines: list[str] = []
+    if message:
+        lines += [C.dim(part) for part in _wrap(message, width)]
+    label = f"page {page}/{pages}  "
+    lines += [C.dim(part) for part in _wrap(label + keys, width, "", " " * len(label))]
+    return lines
 
 
 def render_intro(width: int) -> list[str]:
@@ -616,6 +654,32 @@ def _read_key(keys: RawKeys) -> str:
 # --------------------------------------------------------------------------- #
 # interactive review
 # --------------------------------------------------------------------------- #
+def view(content: list[str], width: int, rows: int, page: int,
+         message: str = "", keys: str | None = None,
+         status: str | None = None) -> tuple[list[str], int, int, list[str]]:
+    """Fit ``content`` into the viewport.
+
+    Returns ``(page_lines, page_index, page_count, footer_lines)``.  The footer
+    is measured first and its rows are reserved, so the last rows of a page are
+    never pushed off the screen when the hints wrap.  One more row is kept free
+    for the trailing newline, which would otherwise scroll the page's top away.
+    """
+    reserved = 1 if status is not None else 0  # blank line + status row
+    page = max(0, page)
+    footer_lines = footer(width, page + 1, page + 1, message, keys)
+    pages: list[list[str]] = [[]]
+    for _ in range(4):
+        body_rows = max(3, rows - 2 - reserved - len(footer_lines))
+        pages = paginate(content, body_rows, width)
+        page = min(page, len(pages) - 1)
+        new_footer = footer(width, page + 1, len(pages), message, keys)
+        stable = len(new_footer) == len(footer_lines)
+        footer_lines = new_footer
+        if stable:
+            break
+    return pages[page], page, len(pages), footer_lines
+
+
 def interactive(tasks: list[dict], state: dict, state_path: Path, args) -> None:
     ordered = build_order(tasks, state, seed=args.seed,
                           alphabetical=args.sorted)
@@ -647,25 +711,22 @@ def interactive(tasks: list[dict], state: dict, state_path: Path, args) -> None:
             entry = rating_of(state, task["id"])
             width = _width()
             rows = shutil.get_terminal_size((width, 24)).lines
-            body_rows = max(5, rows - 5)
 
             if intro:
                 content = render_intro(width)
-                pages = max(1, (len(content) + body_rows - 1) // body_rows)
-                intro_page = min(intro_page, pages - 1)
-                sys.stdout.write("\033[2J\033[H")
-                sys.stdout.write("\n".join(
-                    content[intro_page * body_rows:(intro_page + 1) * body_rows]))
-                sys.stdout.write("\n\n")
-                sys.stdout.write(footer(
-                    width, intro_page + 1, pages,
+                lines, intro_page, page_count, footer_lines = view(
+                    content, width, rows, intro_page,
                     keys="[space]next page [enter]start [q]uit",
-                ))
+                )
+                sys.stdout.write("\033[2J\033[H")
+                sys.stdout.write("\n".join(lines))
+                sys.stdout.write("\n\n")
+                sys.stdout.write("\n".join(footer_lines))
                 sys.stdout.write("\n")
                 sys.stdout.flush()
 
                 key = _read_key(keys)
-                if key in (" ", "pagedown") and intro_page + 1 < pages:
+                if key in (" ", "pagedown") and intro_page + 1 < page_count:
                     intro_page += 1
                     continue
                 if key in ("pageup", "k", "up", "left", "b"):
@@ -686,15 +747,17 @@ def interactive(tasks: list[dict], state: dict, state_path: Path, args) -> None:
                 continue
 
             content = render_task(task, entry, width, pos, len(order))
-            pages = max(1, (len(content) + body_rows - 1) // body_rows)
-            page = min(page, pages - 1)
+            status = status_line(entry, width)
+            lines, page, pages, footer_lines = view(
+                content, width, rows, page, message, status=status,
+            )
 
             sys.stdout.write("\033[2J\033[H")
-            sys.stdout.write("\n".join(content[page * body_rows:(page + 1) * body_rows]))
+            sys.stdout.write("\n".join(lines))
             sys.stdout.write("\n\n")
-            sys.stdout.write(status_line(entry, width))
+            sys.stdout.write(status)
             sys.stdout.write("\n")
-            sys.stdout.write(footer(width, page + 1, pages, message))
+            sys.stdout.write("\n".join(footer_lines))
             sys.stdout.write("\n")
             sys.stdout.flush()
             message = ""
