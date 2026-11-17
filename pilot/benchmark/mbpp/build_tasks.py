@@ -93,7 +93,7 @@ TASKS_DESIGN = [
     {
         "id": "T07", "mbpp_id": 1, "type": "check_spec", "difficulty": "high",
         "title": "Minimum cost path in a grid",
-        "spec": "Given a 3 x 3 cost matrix and a target position (m, n) with 0 <= m, n < 3, return the minimum total cost of a path from (0, 0) to (m, n), moving only right or down.",
+        "spec": "Given a 3 x 3 cost matrix and a target position (m, n) with 0 <= m, n < 3, return the minimum total cost of a path from (0, 0) to (m, n), where each step moves right, down, or diagonally down-right.",
         "mutation": None,
         "why": "Original implementation satisfies the specification.",
     },
@@ -346,6 +346,27 @@ def prompt_for(design: dict, kind: str) -> str:
     )
 
 
+def call_of(test: str) -> str:
+    """Return the call from an ``assert call == expected`` test, without the
+    expected value, so observation evidence never reveals the verdict."""
+    source = test.strip()
+    try:
+        node = ast.parse(source, mode="exec").body[0]
+        expression = node.test if isinstance(node, ast.Assert) else node.value
+        if isinstance(expression, ast.Compare):
+            return ast.unparse(expression.left)
+    except (SyntaxError, AttributeError):
+        pass
+    return source[len("assert "):] if source.startswith("assert ") else source
+
+
+def observations(results: list[dict]) -> list[str]:
+    return [
+        f"{call_of(result['test'])} -> {format_value(result['actual'])}"
+        for result in results
+    ]
+
+
 def evidence_for(kind: str, results: list[dict], candidate_results: dict[str, list[dict]] | None = None):
     if kind == "select_impl":
         assert candidate_results is not None
@@ -353,21 +374,33 @@ def evidence_for(kind: str, results: list[dict], candidate_results: dict[str, li
         rows = []
         for candidate, outcome in candidate_results.items():
             row = [candidate]
-            row.extend("pass" if item["passed"] else "fail" for item in outcome)
+            row.extend(format_value(item["actual"]) for item in outcome)
             rows.append(row)
-        body = "Each candidate was executed against the same test suite.\n\n"
+        body = "Each candidate was executed on the same calls. The table shows the "
+        body += "returned value; compare it with the specification.\n\n"
         for index, result in enumerate(results, start=1):
-            body += f"Test {index}: {result['test']}\n"
+            body += f"Test {index}: {call_of(result['test'])}\n"
         return [
             {
                 "kind": "execution_table",
-                "title": "Candidate executions against the test suite",
+                "title": "Candidate return values on example inputs",
                 "body": body.strip(),
                 "table": {
                     "columns": ["Candidate", *test_labels],
                     "rows": rows,
                 },
-                "decisiveness": "decisive",
+                "decisiveness": "partial",
+            }
+        ]
+
+    if kind == "check_spec":
+        return [
+            {
+                "kind": "spec_case",
+                "title": "Returned values on example inputs",
+                "body": "\n".join(observations(results)),
+                "table": None,
+                "decisiveness": "partial",
             }
         ]
 

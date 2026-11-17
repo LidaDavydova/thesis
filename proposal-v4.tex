@@ -573,20 +573,24 @@ whether the evidence is made available to the participant.
 Verification is task-specific and independent of the LLM. For \emph{identify
 bug} tasks, the system provides targeted tests or concrete counterexamples that
 expose the bug and localise its effect. For \emph{check against specification}
-tasks, it provides specification-based test cases with expected and actual
-results. For \emph{select correct implementation} tasks, the candidates are
-executed against a predefined test suite and the outcomes are displayed.
-Artifacts are derived from the task specification and reference answer, not
-from the recommender, and each has a predefined expected outcome. Two annotators
-check that the evidence is correct, relevant, and sufficient; disagreements are
-resolved by a third annotator, and the artifacts are frozen with the benchmark.
+tasks, it provides specification-based example calls together with the values
+the implementation returned, without a pass/fail verdict; the participant must
+compare those values with the specification. For \emph{select correct
+implementation} tasks, the candidates are executed on the same calls and their
+returned values are shown side by side, again without a pass/fail verdict. This
+observation-only format preserves the verification work instead of printing the
+answer key. Artifacts are derived from the task specification and reference
+answer, not from the recommender, and each is checked against a predefined
+expected outcome before freezing. Two annotators check that the evidence is
+correct, relevant, and sufficient; disagreements are resolved by a third
+annotator, and the artifacts are frozen with the benchmark.
 
 The evidence never states whether the LLM recommendation is correct and never
 offers an alternative LLM judgment. It can nevertheless make the answer
-derivable (for example, a test suite that only one candidate passes). Whether an
-artifact is partial or decisive is recorded as benchmark metadata and used only
-in exploratory interpretation, so that the study does not silently become a
-test of compliance with decisive evidence.
+derivable (for example, returned values that match the specification in every
+case shown). Whether an artifact is partial or decisive is recorded as benchmark
+metadata and used only in exploratory interpretation, so that the study does not
+silently become a test of compliance with decisive evidence.
 
 Verification \emph{cost}---the intrinsic effort required to establish
 correctness---is latent and is not claimed to be measured. The study measures
