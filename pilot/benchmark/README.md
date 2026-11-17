@@ -135,10 +135,10 @@ notes save immediately to the state file, so closing the tab loses nothing.
 Tasks are shown in a random order drawn once per annotator and stored in the
 state; resuming keeps both the order and the position. The sidebar has the
 rating panel (always visible next to long tasks), previous/next, "next
-unfinished" and a jump list, plus a progress bar. The "Merge" tab previews
-Cohen's kappa and writes the merged annotations; it stays disabled until both
-state files are complete, because its output compares verdicts with the hidden
-label.
+unfinished" and a jump list, plus a progress bar. Code and every candidate are
+shown with 1-based line numbers, matching the task response space. Merging is
+not exposed in the app: it compares verdicts with the hidden label, so it stays
+in the researcher-side command below.
 
 `mbpp/annotate.py` remains the shared data and merge layer. Its interactive TUI
 is frozen; use it only as a fallback if Streamlit is unavailable.

@@ -101,9 +101,8 @@ def main() -> None:
         state = json.loads(path.read_text(encoding="utf-8"))
         assert second not in state["ratings"]
 
-        # A partially complete merge must stay blocked and must print no labels.
-        assert any("Blocking" in warning.value for warning in at.warning)
-        assert not any("label mismatch" in code.value for code in at.code)
+        # The annotator front end must not expose the merge.
+        assert not any("Merge" in tab.label for tab in at.tabs)
 
         print("annotator web smoke test passed")
     finally:

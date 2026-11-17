@@ -11,19 +11,16 @@ started or resumed here at any point.
 
 Blindness is enforced structurally: the page is built by ``public_task`` from an
 allow-list of fields, so ``recommendation.correct``, ``canonical``,
-``accepted_equivalence`` and ``flags.model_seeded`` never reach the browser. The
-merge tab additionally refuses to run until both annotators have completed
-every task, because its output compares verdicts with the hidden label.
+``accepted_equivalence`` and ``flags.model_seeded`` never reach the browser.
+Merging is not part of the annotator front end: it compares verdicts with the
+hidden label, so it stays in the researcher-side ``annotate.py --apply``.
 """
 
 from __future__ import annotations
 
-import contextlib
-import io
 import json
 import sys
 from pathlib import Path
-from types import SimpleNamespace
 
 import streamlit as st
 
@@ -207,7 +204,7 @@ def render_start(tasks: list[dict], state_dir: Path) -> None:
     st.title("Blind two-annotator review")
     st.caption(
         "Judge one LLM recommendation per task. The task's label, the canonical "
-        "answer and the accepted-equivalence set stay hidden until the merge."
+        "answer and the accepted-equivalence set stay hidden during the review."
     )
     with st.form("start"):
         name = st.text_input(
@@ -329,13 +326,14 @@ def render_task(task: dict) -> None:
 
     if task["code"].strip():
         st.markdown("#### Code")
-        st.code(task["code"].strip("\n"), language="python")
+        st.code(task["code"].strip("\n"), language="python", line_numbers=True)
 
     if task["candidates"]:
         st.markdown("#### Candidates")
         for candidate in task["candidates"]:
             st.markdown(f"**Candidate {candidate['id']}**")
-            st.code(candidate["code"].strip("\n"), language="python")
+            st.code(candidate["code"].strip("\n"), language="python",
+                    line_numbers=True)
 
     if task["evidence"]:
         st.markdown(f"#### Evidence ({len(task['evidence'])})")
@@ -415,84 +413,6 @@ def render_sidebar(task: dict | None) -> None:
     sidebar.caption(f"state: {current['path']}")
 
 
-def render_merge(tasks: list[dict], state_dir: Path) -> None:
-    st.subheader("Merge the two annotations")
-    st.caption(
-        "Merging compares both verdicts with the hidden correctness label, so it "
-        "is only available once both annotators have completed every task."
-    )
-    paths = A.discover_states(state_dir)
-    if state_dir.resolve() != A.DEFAULT_STATE_DIR.resolve():
-        known = {path.resolve() for path in paths}
-        paths += [path for path in A.discover_states(A.DEFAULT_STATE_DIR)
-                  if path.resolve() not in known]
-    if len(paths) < 2:
-        st.info(
-            f"Found {len(paths)} state file(s) in {state_dir}. "
-            "Two completed reviews are needed."
-        )
-        for path in paths:
-            st.caption(str(path))
-        return
-
-    left = st.selectbox("First annotator", paths, index=0, format_func=lambda p: p.name)
-    right = st.selectbox(
-        "Second annotator", paths,
-        index=1 if len(paths) > 1 else 0,
-        format_func=lambda p: p.name,
-    )
-    if left.resolve() == right.resolve():
-        st.warning("Select two different state files.")
-        return
-
-    states = [A.load_state(left), A.load_state(right)]
-    incomplete = [
-        f"{state.get('annotator', path.name)}: {task['id']}"
-        for state, path in zip(states, (left, right))
-        for task in tasks
-        if not is_done(state, task["id"])
-    ]
-    if incomplete:
-        st.warning(
-            f"Blocking: {len(incomplete)} incomplete rating(s). "
-            "Finish both reviews before merging."
-        )
-        with st.expander("Incomplete items"):
-            st.write("\n".join(incomplete))
-        return
-
-    force = st.checkbox(
-        "Override blocking problems (mean plausibility < 3, a rating < 2, "
-        "disagreement with the label, disputed canonical answer)"
-    )
-    confirm = st.checkbox("I understand that writing changes tasks/*.json")
-
-    def run(write: bool) -> None:
-        args = SimpleNamespace(
-            tasks_dir=A.TASKS_DIR,
-            write=write,
-            force=force,
-            annotator_a=left,
-            annotator_b=right,
-        )
-        buffer = io.StringIO()
-        with contextlib.redirect_stdout(buffer):
-            code = A.apply_states(A.load_tasks(A.TASKS_DIR), states, args)
-        st.code(buffer.getvalue() or "(no output)")
-        if code != 0:
-            st.error("Merge is blocked; see the output above.")
-
-    columns = st.columns(2)
-    if columns[0].button("Preview merge", type="primary", width="stretch"):
-        run(write=False)
-    if columns[1].button(
-        "Merge and mark ready",
-        disabled=not confirm,
-        width="stretch",
-    ):
-        run(write=True)
-
-
 def main() -> None:
     st.set_page_config(page_title="Blind annotator", layout="wide")
 
@@ -520,11 +440,7 @@ def main() -> None:
     task = public_task(raw_task)
     render_sidebar(raw_task)
 
-    review_tab, merge_tab = st.tabs(["Review", "Merge"])
-    with review_tab:
-        render_task(task)
-    with merge_tab:
-        render_merge(tasks, current["path"].parent)
+    render_task(task)
 
 
 if __name__ == "__main__":
