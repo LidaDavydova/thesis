@@ -19,7 +19,8 @@ tasks/T01.json ... T18       one file per task
 benchmark-18-plan.md         composition, balance, and condition assignment
 mbpp/build_tasks.py          deterministic MBPP-to-benchmark builder
 mbpp/collect_recommendations.py  Qwen collection, scoring, selection, design update
-mbpp/annotate.py             blind two-annotator review and annotation merge
+mbpp/annotator_app.py        web annotator for the blind two-annotator review
+mbpp/annotate.py             shared state/merge layer (stats, --apply) and legacy TUI
 mbpp/recommendations_raw.jsonl   archived model samples (created at collection time)
 mbpp/recommendations_selection.json  selected recommendation per task (created at collection time)
 mbpp/mbpp.jsonl              full MBPP pool
@@ -106,32 +107,39 @@ python collect_recommendations.py --select-only --allow-perturbation --write
 
 ## Annotating the bank
 
-`mbpp/annotate.py` is the two-annotator review tool. It is blind: it never
-renders `recommendation.correct`, the canonical answer, `accepted_equivalence`,
-or `flags.model_seeded`. Each annotator records, per task, whether the
-recommendation is correct/incorrect/unsure, whether the canonical answer is
-defensible, and an optional note. Plausibility (1-5) is rated for incorrect
-recommendations only: it asks how plausible the wrong advice is to a novice, not
-whether the advice is correct. That correctness judgment is the separate
-`correct`/`incorrect`/`unsure` verdict.
+`mbpp/annotator_app.py` is the two-annotator review interface. Run it from the
+repository root:
 
-The tool opens with a page explaining the three judgments (what the
-recommendation verdict means, what plausibility measures and how the 1-5 scale
-is anchored, and when to accept or dispute the canonical answer). It is shown
-once per annotator state; press `h` to reopen it. The three recorded values are
-always displayed in a status line above the key hints, on every page. Tasks are
-presented in a random order drawn once per annotator and saved in the state
-file, so resuming keeps both the order and the position (`--sorted` falls back
-to id order, `--seed N` reshuffles). Every key that changes a rating saves
-immediately; `q` or Ctrl+C saves and quits, and rerunning the same command
-continues from the same task. Ctrl+C at a `g` or `e` prompt only cancels that
-prompt.
+```bash
+streamlit run pilot/benchmark/mbpp/annotator_app.py
+```
+
+The first screen asks for an annotator name and a state directory; the name
+becomes `annotation_<name>.json` in that directory. The app is blind by
+construction: the page is built from an allow-list of fields, so
+`recommendation.correct`, the canonical answer, `accepted_equivalence` and
+`flags.model_seeded` never reach the browser. Each annotator records, per task,
+whether the recommendation is correct/incorrect/unsure, whether the canonical
+answer is defensible, and an optional note. Plausibility (1-5) is rated for
+incorrect or unsure recommendations: it asks how plausible the wrong advice is
+to a novice, not whether the advice is correct.
+
+The "How to judge" page explains the three judgments and the 1-5 anchors; it is
+shown once per state file and can be reopened from the sidebar. Judgments and
+notes save immediately to the state file, so closing the tab loses nothing.
+Tasks are shown in a random order drawn once per annotator and stored in the
+state; resuming keeps both the order and the position. The sidebar has the
+rating panel (always visible next to long tasks), previous/next, "next
+unfinished" and a jump list, plus a progress bar. The "Merge" tab previews
+Cohen's kappa and writes the merged annotations; it stays disabled until both
+state files are complete, because its output compares verdicts with the hidden
+label.
+
+`mbpp/annotate.py` remains the shared data and merge layer. Its interactive TUI
+is frozen; use it only as a fallback if Streamlit is unavailable.
 
 ```bash
 cd pilot/benchmark/mbpp
-python annotate.py --annotator AA            # start or resume
-python annotate.py --annotator BB --pending  # only unfinished tasks
-python annotate.py --annotator AA --sorted   # alphabetical order instead
 python annotate.py --stats                   # progress for all state files
 python annotate.py --apply --dry-run         # preview merge + Cohen's kappa
 python annotate.py --apply --write           # merge and promote to ready

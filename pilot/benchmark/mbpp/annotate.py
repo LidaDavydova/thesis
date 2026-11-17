@@ -1,6 +1,11 @@
 #!/usr/bin/env python3
 """Blind two-annotator review of the 18-task pilot benchmark.
 
+The web annotator (``annotator_app.py``, run with
+``streamlit run annotator_app.py``) is the review interface.  This module stays
+the shared state/merge layer (state files, ``--stats``, ``--apply``) and keeps
+its terminal UI as a fallback when Streamlit is unavailable.
+
 Each annotator works through the task bank independently and records, per task:
 
 - whether the LLM recommendation is correct (``correct`` / ``incorrect`` /
