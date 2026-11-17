@@ -152,7 +152,8 @@ Evidence for `check_spec` and `select_impl` reports observations, not verdicts.
 Do not show `PASS`/`FAIL`, `expected`, or `actual` for these types: the
 participant must compare the returned values with the specification. Only
 `identify_bug` may show an expected/actual mismatch, because a failing assertion
-exposes the defect but does not localise the faulty line.
+exposes the defect but does not localise the faulty line. Passing tests are
+listed as the executed assertions, without `PASS`/`FAIL` labels.
 
 Each evidence item has:
 

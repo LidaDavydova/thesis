@@ -60,6 +60,17 @@ def main() -> None:
         assert path.exists(), "state file was not created"
         state = json.loads(path.read_text(encoding="utf-8"))
         tasks = {task["id"]: task for task in A.load_tasks(A.TASKS_DIR)}
+        # Evidence reports observations, never PASS/FAIL verdicts.
+        for task in tasks.values():
+            for item in task.get("evidence") or []:
+                blob = " ".join([
+                    item.get("body") or "",
+                    json.dumps(item.get("table") or {}),
+                ])
+                assert not any(
+                    token in blob.split()
+                    for token in ("PASS", "FAIL", "PASS:", "FAIL:", "pass", "fail")
+                ), f"{task['id']} still carries a pass/fail verdict"
         assert state["order_seed"] is not None
         assert sorted(state["order"]) == sorted(tasks)
         task_id = state["cursor"]

@@ -348,7 +348,9 @@ def render_task(task: dict) -> None:
             title = item["title"] or item["kind"] or f"item {index}"
             with st.expander(f"{index}. {title}", expanded=True):
                 if item["body"]:
-                    st.markdown(item["body"])
+                    # Markdown collapses single newlines; keep one evidence
+                    # observation per line.
+                    st.markdown(item["body"].replace("\n", "  \n"))
                 if item["table"]:
                     table = item["table"]
                     rows = table.get("rows") or []

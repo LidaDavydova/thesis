@@ -68,7 +68,8 @@ records the observed return values in the evidence body. For `check_spec` and
 and no `expected`/`actual` labels — so the participant must compare the values
 with the specification. `identify_bug` may still show an expected/actual
 mismatch, because a failing assertion exposes the defect without localising the
-faulty line.
+faulty line. Passing tests are listed as the executed assertions, without
+`PASS`/`FAIL` labels.
 
 ## Recommendations
 

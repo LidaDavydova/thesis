@@ -312,10 +312,15 @@ def format_value(value) -> str:
 
 
 def tests_block(results: list[dict]) -> str:
+    """Render executed tests without PASS/FAIL labels.
+
+    An all-passing suite is shown as the assertions that were executed; a
+    failure additionally shows the expected and observed values, which is the
+    only verdict-like information ``identify_bug`` evidence may expose.
+    """
     lines = []
     for result in results:
-        status = "PASS" if result["passed"] else "FAIL"
-        lines.append(f"{status}: {result['test']}")
+        lines.append(f"Test: {result['test']}")
         if not result["passed"]:
             lines.append(f"  expected: {format_value(result['expected'])}")
             lines.append(f"  actual:   {format_value(result['actual'])}")
