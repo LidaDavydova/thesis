@@ -30,7 +30,7 @@ pilot/data/report/
 pilot/data/report-*/
 
 # Annotator state is local until the merge step
-pilot/benchmark/mbpp/annotation_*.json
+pilot/benchmark/mbpp/annotations/*.json
 
 # Editor and OS noise
 .DS_Store

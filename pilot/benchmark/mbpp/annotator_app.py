@@ -5,7 +5,8 @@ Run from the repository root:
     streamlit run pilot/benchmark/mbpp/annotator_app.py
 
 The app is the annotation front end. ``annotate.py`` stays the shared data and
-merge layer: both write the same ``annotation_<name>.json`` state files, so
+merge layer: both write the same ``annotation_<name>.json`` state files in the
+``annotations/`` directory, so
 ``annotate.py --stats`` and ``--apply`` keep working, and a review can be
 started or resumed here at any point.
 

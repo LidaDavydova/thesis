@@ -21,10 +21,11 @@ The review is blind: the task's own correctness label, canonical answer,
 accepted-equivalence set and ``model_seeded`` flag are never exposed to the
 annotator.
 
-Annotators write to separate state files (``annotation_<name>.json`` by
-default), so two people (or two passes) do not overwrite each other.  A final
-``--apply`` step merges the two states into ``pilot/benchmark/tasks/T*.json``,
-computes Cohen's kappa, and only then promotes the bank to ``ready``.
+Annotators write separate state files (``annotation_<name>.json``) into the
+``annotations/`` directory, so two people (or two passes) do not overwrite each
+other.  A final ``--apply`` step merges the two states into
+``pilot/benchmark/tasks/T*.json``, computes Cohen's kappa, and only then
+promotes the bank to ``ready``.
 
 Examples
 --------
@@ -46,7 +47,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 TASKS_DIR = HERE.parent / "tasks"
-DEFAULT_STATE_DIR = HERE
+DEFAULT_STATE_DIR = HERE / "annotations"
 
 CORRECT = "correct"
 INCORRECT = "incorrect"
