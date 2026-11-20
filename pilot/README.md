@@ -51,14 +51,17 @@ python pilot/tests/test_api_smoke.py
 ```
 pilot/
   README.md                  this file
-  protocol.md                formal pilot protocol
-  dry-run-plan.md            technical dry-run plan
-  benchmark-spec.md          18-task benchmark specification
-  prototype-spec.md          application and measurement specification
-  session-script.md          participant-facing session script
-  checklist.md               pre-flight and run-day checklist
-  report-template.md         human-readable calibration report template
-  preregistration-values.md  values and rules to freeze
+  docs/                      design & protocol documentation
+    protocol.md              formal pilot protocol
+    dry-run-plan.md          technical dry-run plan
+    benchmark-spec.md        18-task benchmark specification
+    prototype-spec.md        application and measurement specification
+    session-script.md        participant-facing session script
+    checklist.md             pre-flight and run-day checklist
+    report-template.md       human-readable calibration report template
+    preregistration-values.md values and rules to freeze
+    design-finalisation.md   design decision log
+    ask.md                   open questions & resolutions (working file)
   benchmark/
     schema.json              task JSON Schema
     design.json              counterbalancing design

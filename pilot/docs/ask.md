@@ -2,7 +2,7 @@
 
 Это рабочий файл: вопросы по протоколу и дизайну и краткие ответы на них.
 Актуальные правила и числа хранятся в `protocol.md`, `design-finalisation.md`,
-`preregistration-values.md` и `analysis/README.md`; этот файл их не заменяет.
+`preregistration-values.md` и `../analysis/README.md`; этот файл их не заменяет.
 
 ---
 
@@ -19,16 +19,16 @@
 - события `window.blur` / `window.focus`;
 - проверка `document.hasFocus()`.
 
-В прототипе (`app/static/experiment.js`) считаются два показателя:
+В прототипе (`../app/static/experiment.js`) считаются два показателя:
 
 - `focus_lost_ms` — суммарное время, когда вкладка скрыта или окно не в
   фокусе;
 - `max_blur_ms` — самый длинный непрерывный интервал потери фокуса.
 
 В конце триала клиент отправляет оба значения на сервер. Сервер в
-`app/main.py` применяет правило из `app/conditions.py` и сохраняет
+`../app/main.py` применяет правило из `../app/conditions.py` и сохраняет
 `excluded_from_timing` и `exclusion_reason` (`single_focus_loss` или
-`cumulative_focus_loss`). Пороги заданы в `app/config.py`:
+`cumulative_focus_loss`). Пороги заданы в `../app/config.py`:
 `FOCUS_TOTAL_MS = 10000`, `FOCUS_SINGLE_MS = 30000`.
 
 Это прокси внимания, а не прямое измерение концентрации. Ограничения:
@@ -40,7 +40,7 @@
   окон.
 
 Поэтому такие триалы исключаются только из анализа времени решения, но не из
-анализа точности. В `analysis/report.py` добавлен раздел, который считает
+анализа точности. В `../analysis/report.py` добавлен раздел, который считает
 общую долю исключений, разбивку по условиям и причинам, квантили
 `focus_lost_ms` и `max_blur_ms` и сверяет пересчитанный флаг с сохранённым
 `excluded_from_timing`.
@@ -105,7 +105,7 @@ accuracy non-inferiority (margin 10 pp) and timing superiority»?
 В текущих документах зафиксировано `one-sided α = 0.05`, что соответствует
 односторонней 95% границе. Это согласовано в `protocol.md`,
 `design-finalisation.md`, `preregistration-values.md`, `proposal-v4.tex` и
-`analysis/precision_simulation.py`.
+`../analysis/precision_simulation.py`.
 
 Margin 10 п.п. — содержательный, а не статистический выбор: максимальная
 потеря точности, которую считаем приемлемой ради экономии времени. Он должен
@@ -262,7 +262,7 @@ logit P(Y_ij = 1) = β0 + β1·static_ij + β2·adaptive_ij + u_i + v_j
 эксперимента. В Computer Science это «по кругу», в экспериментальном дизайне
 так обычно не говорят.
 
-Код (`app/conditions.py`) делает детерминированное циклическое назначение
+Код (`../app/conditions.py`) делает детерминированное циклическое назначение
 шести последовательностей:
 
 - сессии 0–5 получают R0-ABC, R1-ABC, R2-ABC, R0-CBA, R1-CBA, R2-CBA;
@@ -388,11 +388,11 @@ this trial. Continue with your own judgment.»
 - `session-script.md`: проверка screening перед сессией; practice с одним
   доступным и одним недоступным доказательством; запрет обратной связи по
   правильности.
-- `analysis/report.py`: добавлен раздел focus-loss — общая доля исключений,
+- `../analysis/report.py`: добавлен раздел focus-loss — общая доля исключений,
   разбивка по условиям и причинам, квантили, сверка с сохранённым флагом.
-- `analysis/README.md` и `report-template.md`: описаны новые focus-loss
+- `../analysis/README.md` и `report-template.md`: описаны новые focus-loss
   отчёты.
-- `app/conditions.py` и `prototype-spec.md`: уточнена терминология
+- `../app/conditions.py` и `prototype-spec.md`: уточнена терминология
   назначения последовательностей.
 
 ## Что осталось решить
