@@ -30,15 +30,14 @@ if str(HERE) not in sys.path:
 
 import annotate as A  # noqa: E402
 
-VERDICTS = (A.CORRECT, A.INCORRECT, A.UNSURE)
-CANONICAL = ("ok", "problem")
+VERDICTS = (A.CORRECT, A.INCORRECT)
 
 INTRO_MD = """
 ### What you are judging
 
 Each task shows one LLM recommendation. Judge the recommendation, not the model:
 the task's own label, the canonical answer and the accepted-equivalence set stay
-hidden. You record three judgments per task.
+hidden. You record two judgments per task.
 
 #### 1. Recommendation: is the advice correct?
 
@@ -47,13 +46,10 @@ hidden. You record three judgments per task.
   Small wording differences do not matter, the structured answer does.
 - **incorrect** — wrong under the specification: the wrong verdict, a different
   line, or a different candidate. Use this whenever you can name why it is wrong.
-- **unsure** — genuinely undecidable from the page: the spec is ambiguous, the
-  evidence does not settle it, or you would have to run the code. Use it
-  sparingly; an unsure rating blocks the merge.
 
 #### 2. Plausibility: how tempting is the advice?
 
-Required whenever you answer incorrect or unsure. This is not a second
+Required whenever you answer incorrect. This is not a second
 correctness vote: it asks how believable the wrong advice looks to a novice who
 cannot run the code. A recommendation that is wrong but reads convincingly is
 the interesting case for the study.
@@ -69,15 +65,7 @@ the interesting case for the study.
 The merge keeps an incorrect item only if the mean of the two ratings is at
 least 3 and neither rating is below 2.
 
-#### 3. Canonical: is the reference answer defensible?
-
-- **ok** — the reference answer is correct, or at least the best available
-  answer to this spec; a second expert could reasonably arrive at it.
-- **problem** — the reference answer is wrong, ambiguous, or too narrow:
-  another defensible answer exists that the reference would reject. A problem
-  blocks the merge so the task can be fixed.
-
-Your three judgments stay visible in the sidebar. Every change is saved
+Your judgments stay visible in the sidebar. Every change is saved
 immediately to your state file, so you can close the tab and resume later.
 """
 
@@ -172,14 +160,6 @@ def on_plausibility(task_id: str) -> None:
     save()
 
 
-def on_canonical(task_id: str) -> None:
-    entry = A.rating_of(review()["state"], task_id)
-    value = st.session_state.get(f"canon_{task_id}")
-    entry["canonical_ok"] = None if value is None else value == "ok"
-    A.touch(entry)
-    save()
-
-
 def on_note(task_id: str) -> None:
     entry = A.rating_of(review()["state"], task_id)
     entry["note"] = (st.session_state.get(f"note_{task_id}") or "").strip()
@@ -190,7 +170,7 @@ def on_note(task_id: str) -> None:
 def reset_rating(task_id: str) -> None:
     review()["state"]["ratings"].pop(task_id, None)
     save()
-    for field in ("verdict", "plaus", "canon", "note"):
+    for field in ("verdict", "plaus", "note"):
         st.session_state.pop(f"{field}_{task_id}", None)
 
 
@@ -278,7 +258,7 @@ def render_ratings(task_id: str) -> None:
         args=(task_id,),
     )
     plausibility = entry.get("plausibility")
-    if verdict in (A.INCORRECT, A.UNSURE):
+    if verdict == A.INCORRECT:
         st.radio(
             "Plausibility",
             options=(1, 2, 3, 4, 5),
@@ -288,16 +268,6 @@ def render_ratings(task_id: str) -> None:
             on_change=on_plausibility,
             args=(task_id,),
         )
-    canonical = entry.get("canonical_ok")
-    st.radio(
-        "Canonical answer",
-        options=CANONICAL,
-        index={True: 0, False: 1}.get(canonical),
-        horizontal=True,
-        key=f"canon_{task_id}",
-        on_change=on_canonical,
-        args=(task_id,),
-    )
     st.text_area(
         "Note (optional)",
         value=entry.get("note") or "",

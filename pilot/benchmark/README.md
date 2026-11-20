@@ -20,7 +20,7 @@ benchmark-18-plan.md         composition, balance, and condition assignment
 mbpp/build_tasks.py          deterministic MBPP-to-benchmark builder
 mbpp/collect_recommendations.py  Qwen collection, scoring, selection, design update
 mbpp/annotator_app.py        web annotator for the blind two-annotator review
-mbpp/annotate.py             shared state/merge layer (stats, --apply) and legacy TUI
+mbpp/annotate.py             shared data and merge layer (stats, --apply)
 mbpp/recommendations_raw.jsonl   archived model samples (created at collection time)
 mbpp/recommendations_selection.json  selected recommendation per task (created at collection time)
 mbpp/mbpp.jsonl              full MBPP pool
@@ -127,12 +127,11 @@ becomes `annotation_<name>.json` in that directory. The app is blind by
 construction: the page is built from an allow-list of fields, so
 `recommendation.correct`, the canonical answer, `accepted_equivalence` and
 `flags.model_seeded` never reach the browser. Each annotator records, per task,
-whether the recommendation is correct/incorrect/unsure, whether the canonical
-answer is defensible, and an optional note. Plausibility (1-5) is rated for
-incorrect or unsure recommendations: it asks how plausible the wrong advice is
-to a novice, not whether the advice is correct.
+whether the recommendation is correct or incorrect and an optional note.
+Plausibility (1-5) is rated for incorrect recommendations: it asks how plausible
+the wrong advice is to a novice, not whether the advice is correct.
 
-The "How to judge" page explains the three judgments and the 1-5 anchors; it is
+The "How to judge" page explains the two judgments and the 1-5 anchors; it is
 shown once per state file and can be reopened from the sidebar. Judgments and
 notes save immediately to the state file, so closing the tab loses nothing.
 Tasks are shown in a random order drawn once per annotator and stored in the
@@ -143,8 +142,7 @@ shown with 1-based line numbers, matching the task response space. Merging is
 not exposed in the app: it compares verdicts with the hidden label, so it stays
 in the researcher-side command below.
 
-`mbpp/annotate.py` remains the shared data and merge layer. Its interactive TUI
-is frozen; use it only as a fallback if Streamlit is unavailable.
+`mbpp/annotate.py` is the shared data and merge layer behind the app.
 
 ```bash
 cd pilot/benchmark/mbpp
@@ -157,8 +155,7 @@ Progress is stored in one file per annotator (`annotation_<name>.json`), so the
 two reviews never overwrite each other. `--apply` merges both files into
 `tasks/*.json`. It writes `status: ready` and `needs_review: false` only when
 both annotators completed every task, agreed with the file's correctness label,
-accepted the canonical answer, and rated plausibility for every incorrect
-recommendation. Following proposal-v4, an incorrect recommendation is retained
+and rated plausibility for every incorrect recommendation. Following proposal-v4, an incorrect recommendation is retained
 only if its mean plausibility is at least 3 and neither rating is below 2;
 violations are blocking. Disagreements are listed; `--force` overrides the check
 and should only be used with a documented note.
