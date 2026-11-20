@@ -29,9 +29,8 @@ pilot/data/calibration/
 pilot/data/report/
 pilot/data/report-*/
 
-# Annotator state is local until the merge step
-pilot/benchmark/mbpp/annotations/*.json
-
+# Annotator review state (blind task ratings, no participant data) is tracked
+# so it is recoverable; see pilot/benchmark/docs/annotation.md.
 # Editor and OS noise
 .DS_Store
 *.swp
