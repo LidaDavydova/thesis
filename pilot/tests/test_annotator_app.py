@@ -97,14 +97,12 @@ def main() -> None:
             "plausibility must appear for an incorrect recommendation"
         )
         at.radio(key=f"plaus_{task_id}").set_value(3).run()
-        at.radio(key=f"canon_{task_id}").set_value("ok").run()
         at.text_area(key=f"note_{task_id}").set_value("  needs a second look  ").run()
         assert not at.exception, at.exception
         state = json.loads(path.read_text(encoding="utf-8"))
         entry = state["ratings"][task_id]
         assert entry["recommendation"] == "incorrect"
         assert entry["plausibility"] == 3
-        assert entry["canonical_ok"] is True
         assert entry["note"] == "needs a second look"
         assert A.is_complete(entry)
 
@@ -118,7 +116,6 @@ def main() -> None:
         assert not any(radio.key == f"plaus_{second}" for radio in at.radio), (
             "plausibility must be hidden for a correct recommendation"
         )
-        at.radio(key=f"canon_{second}").set_value("ok").run()
         assert not at.exception, at.exception
         state = json.loads(path.read_text(encoding="utf-8"))
         assert state["ratings"][second]["plausibility"] is None

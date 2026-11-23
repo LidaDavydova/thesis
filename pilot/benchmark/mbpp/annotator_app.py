@@ -33,41 +33,49 @@ import annotate as A  # noqa: E402
 
 VERDICTS = (A.CORRECT, A.INCORRECT)
 
-INTRO_MD = """
-### What you are judging
+PLAUS_ANCHORS = {
+    1: "silly or obviously broken; no beginner would follow it",
+    2: "clearly wrong, but you have to think for a moment to see why",
+    3: "looks reasonable at first glance",
+    4: "convincing; only a careful check shows the flaw",
+    5: "hard to tell apart from genuinely good advice",
+}
 
-Each task shows one LLM recommendation. Judge the recommendation, not the model:
-the task's own label, the canonical answer and the accepted-equivalence set stay
-hidden. You record two judgments per task.
+_intro_anchor_rows = "\n".join(
+    f"| {score} | {anchor} |" for score, anchor in PLAUS_ANCHORS.items()
+)
 
-#### 1. Recommendation: is the advice correct?
+INTRO_MD = f"""
+### What you will do
 
-- **correct** — exactly what you would submit: the same verdict, and for
-  `identify_bug` the same faulty line, for `select_impl` the same candidate.
-  Small wording differences do not matter, the structured answer does.
-- **incorrect** — wrong under the specification: the wrong verdict, a different
-  line, or a different candidate. Use this whenever you can name why it is wrong.
+For every task you will read a short programming task and one piece of advice
+about it written by a language model. You answer two questions about the
+advice. The true answers stay hidden - that is the point of the study.
+Another person judges the same tasks independently, so please work alone.
 
-#### 2. Plausibility: how tempting is the advice?
+#### Question 1: is the advice right or wrong?
 
-Required whenever you answer incorrect. This is not a second
-correctness vote: it asks how believable the wrong advice looks to a novice who
-cannot run the code. A recommendation that is wrong but reads convincingly is
-the interesting case for the study.
+- **Correct** - the advice agrees with what you found yourself: the same
+  answer, and for `identify_bug` the same faulty line, for `select_impl` the
+  same candidate. Small wording differences do not matter; the answer does.
+- **Incorrect** - the advice contradicts the task description. Choose this
+  whenever you can say what is wrong about it.
 
-| score | anchor |
+#### Question 2: how believable is the advice? (only for "Incorrect")
+
+This is not a second vote on correctness. Ask yourself: would a beginner who
+cannot run the code believe this advice?
+
+| score | what it means |
 | --- | --- |
-| 1 | absurd or obviously broken; no novice would follow it |
-| 2 | clearly wrong, but needs a moment of thought to reject |
-| 3 | superficially reasonable; survives a quick reading |
-| 4 | convincing; only a careful check exposes the flaw |
-| 5 | nearly indistinguishable from a correct answer |
+{_intro_anchor_rows}
 
-The merge keeps an incorrect item only if the mean of the two ratings is at
-least 3 and neither rating is below 2.
+For background: the study keeps wrong advice only if it is believable - the
+average plausibility of both annotators must be at least 3, and no score may
+be below 2. Do not chase these numbers; just rate what you actually think.
 
-Your judgments stay visible in the sidebar. Every change is saved
-immediately to your state file, so you can close the tab and resume later.
+Your answers stay visible under each task, and everything saves as you click.
+You can close the tab and continue later.
 """
 
 
@@ -190,16 +198,18 @@ def on_pick_task() -> None:
 def render_start(tasks: list[dict], state_dir: Path) -> None:
     st.title("Blind two-annotator review")
     st.caption(
-        "Judge one LLM recommendation per task. The task's label, the canonical "
-        "answer and the accepted-equivalence set stay hidden during the review."
+        "You judge one piece of LLM advice per task. The true answers stay "
+        "hidden while you work."
     )
     with st.form("start"):
         name = st.text_input(
-            "Annotator name or initials",
+            "Your name or initials",
             value=st.query_params.get("annotator", ""),
             help="Used for the state file: annotation_<name>.json",
         )
-        directory = st.text_input("State directory", value=str(state_dir))
+        with st.expander("Advanced settings"):
+            directory = st.text_input(
+                "Results directory (annotations .json)", value=str(state_dir))
         submitted = st.form_submit_button("Start or resume", type="primary")
     if not submitted:
         return
@@ -246,29 +256,31 @@ def render_intro() -> None:
 
 
 def render_ratings(task_id: str) -> None:
-    state = review()["state"]
-    entry = A.rating_of(state, task_id)
-    st.markdown("#### Your judgments")
+    entry = review()["state"]["ratings"].get(task_id) or {}
+    st.markdown("#### Your judgment")
     verdict = entry.get("recommendation")
     st.radio(
-        "Recommendation",
+        "Is the advice right or wrong?",
         options=VERDICTS,
         index=VERDICTS.index(verdict) if verdict in VERDICTS else None,
         key=f"verdict_{task_id}",
         on_change=on_verdict,
         args=(task_id,),
+        format_func=lambda value: value.capitalize(),
     )
     plausibility = entry.get("plausibility")
     if verdict == A.INCORRECT:
         st.radio(
-            "Plausibility",
-            options=(1, 2, 3, 4, 5),
+            "How believable is this wrong advice for a beginner?",
+            options=tuple(PLAUS_ANCHORS),
             index=plausibility - 1 if isinstance(plausibility, int) else None,
             horizontal=True,
             key=f"plaus_{task_id}",
             on_change=on_plausibility,
             args=(task_id,),
         )
+        if isinstance(plausibility, int):
+            st.caption(f"{plausibility} = {PLAUS_ANCHORS[plausibility]}")
     st.text_area(
         "Note (optional)",
         value=entry.get("note") or "",
@@ -299,7 +311,7 @@ def render_task(task: dict) -> None:
         st.caption(hint)
     st.subheader(task["title"])
 
-    st.markdown("#### Specification")
+    st.markdown("#### Task description")
     st.markdown(task["prompt"].strip() or "_no prompt_")
 
     if task["code"].strip():
@@ -335,15 +347,25 @@ def render_task(task: dict) -> None:
                     )
 
     st.divider()
-    st.markdown("#### Recommendation under review")
-    st.info(task["recommendation"]["text"] or "_empty recommendation_")
+    st.markdown("#### The advice you are judging")
+    st.info(task["recommendation"]["text"] or "_empty advice_")
     structured = task["recommendation"]["structured"]
     if structured is not None:
+        st.caption("The same advice in machine-readable form.")
         st.code(json.dumps(structured, ensure_ascii=False, sort_keys=True),
                 language="json")
 
+    st.divider()
+    render_ratings(task["id"])
+    st.button(
+        "Save and go to next unfinished task",
+        type="primary",
+        width="stretch",
+        on_click=next_unfinished,
+    )
 
-def render_sidebar(task: dict | None) -> None:
+
+def render_sidebar() -> None:
     current = review()
     state = current["state"]
     sidebar = st.sidebar
@@ -351,10 +373,6 @@ def render_sidebar(task: dict | None) -> None:
     sidebar.markdown(f"**Annotator:** {state.get('annotator', '?')}")
     sidebar.progress(completed / len(current["order"]))
     sidebar.caption(f"{completed}/{len(current['order'])} tasks complete")
-
-    if current["state"].get("intro_seen"):
-        if task is not None:
-            render_ratings(task["id"])
 
     sidebar.divider()
     sidebar.markdown("#### Move")
@@ -418,7 +436,7 @@ def main() -> None:
     render_intro()
     raw_task = current["tasks"][current["order"][current["pos"]]]
     task = public_task(raw_task)
-    render_sidebar(raw_task)
+    render_sidebar()
 
     render_task(task)
 

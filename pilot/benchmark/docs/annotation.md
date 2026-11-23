@@ -14,9 +14,9 @@ root:
 streamlit run pilot/benchmark/mbpp/annotator_app.py
 ```
 
-The first screen asks for an annotator name and a state directory. The name
-becomes `mbpp/annotations/annotation_<name>.json`; the state directory defaults
-to `mbpp/annotations/`.
+The first screen asks for an annotator name; the results directory defaults to
+`mbpp/annotations/` and sits under "Advanced settings". The name becomes
+`mbpp/annotations/annotation_<name>.json`.
 
 ## What you record
 
@@ -27,10 +27,12 @@ novice who cannot run the code, not whether the advice is correct.
 
 A task is complete as soon as its judgments are complete — `correct` on its
 own, or `incorrect` together with a plausibility score. There is no separate
-"mark done" button; completion is derived from the entries. The sidebar shows
-the rating panel, previous/next, "next unfinished", a jump list and a progress
-bar. The "How to judge" page explains the two judgments and the 1-5 anchors; it
-is shown once per state file and can be reopened from the sidebar.
+"mark done" button; completion is derived from the entries. The rating panel
+sits directly under the advice being judged, with a one-click "next
+unfinished" button below it; the sidebar holds the progress bar,
+previous/next, "next unfinished", and a jump list. The "How to judge" page
+explains the two judgments and the 1-5 anchors; it is shown once per state
+file and can be reopened from the sidebar.
 
 Blindness is enforced structurally: the page is built from an allow-list of
 fields, so `recommendation.correct`, the canonical answer, `accepted_equivalence`

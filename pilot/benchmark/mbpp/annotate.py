@@ -54,9 +54,9 @@ INCORRECT = "incorrect"
 VERDICTS = (CORRECT, INCORRECT)
 
 TYPE_HINT = {
-    "identify_bug": "does the code contain a bug?",
-    "check_spec": "does the code satisfy the specification?",
-    "select_impl": "which candidate satisfies the specification?",
+    "identify_bug": "The advice answers: is there a bug, and if so, on which line?",
+    "check_spec": "The advice answers: does the code do exactly what the task asks?",
+    "select_impl": "The advice answers: which candidate does exactly what the task asks?",
 }
 
 
