@@ -1,13 +1,77 @@
 {
   "task_id": "recommendation-provenance-fix",
-  "overall_verdict": "UNKNOWN",
+  "overall_verdict": "PASS",
+  "verified_at": "2026-11-27",
   "criteria": [
     {
       "id": "AC1",
-      "status": "UNKNOWN",
-      "reason": "Verifier has not run yet."
+      "status": "PASS",
+      "reason": "Direct dump of all 18 task files: source values are only 'model' or 'perturbed_model'; perturbed_model + model_seeded=true exactly for T05, T13, T16, T18; the other 14 are model + false. Raw output in raw/verify.txt."
+    },
+    {
+      "id": "AC2",
+      "status": "PASS",
+      "reason": "perturbations.json contains _provenance_issues.T08 with type=prompt_mismatch describing the missing `2 * B[i - 1]`; building.md has the 'T08 provenance issue' paragraph and report section 11.2 documents it and the re-collection. Requirement 'requires re-collection' is satisfied and exceeded (re-collection performed and recorded)."
+    },
+    {
+      "id": "AC3",
+      "status": "PASS",
+      "reason": "building.md lines 60-95: 'Provenance separation' names genuine errors T04,T06,T07,T09,T11 and perturbations T05,T13,T16,T18; 'T08 provenance issue' and 'Replacement attempt' paragraphs present."
+    },
+    {
+      "id": "AC4",
+      "status": "PASS",
+      "reason": "llm_recommendations_report.md section 11 (line 320) with 11.1 comparison table, 11.2 T08 mismatch, 11.3 replacement attempt, 11.4 sensitivity analysis."
+    },
+    {
+      "id": "AC5",
+      "status": "PASS",
+      "reason": "T05 rationale now states all fifteen samples chose line 4 and no longer claims 'guarded body'; _provenance_issues.T08 added. Full JSON dumped in raw/verify.txt."
+    },
+    {
+      "id": "AC6",
+      "status": "PASS",
+      "reason": "Attempt executed with the frozen snapshot (extra archive model_hash 408b955510e1... equals the frozen hash): 30 samples per task at temperature 1.0 for T05,T13,T16,T18 -> 120/120 correct, so no genuine error exists to replace the perturbations. Recorded in recommendations_extra.jsonl, raw/resample.txt and documented in building.md 'Replacement attempt' and report 11.3."
+    },
+    {
+      "id": "AC7",
+      "status": "PASS",
+      "reason": "Report 11.4 excludes T05,T13,T16,T18 from the main analysis and states T08 is included after re-collection; building.md perturbation paragraph states the same exclusion."
+    },
+    {
+      "id": "AC8",
+      "status": "PASS",
+      "reason": "c89f7d3 'Separate perturbed recommendations from genuine model errors' and 920d91a 'Add provenance audit evidence bundle and proof-loop scaffolding'. Working tree holds only pre-existing user changes (pilot/Modelfile, pilot/README.md, pilot/.gitignore)."
     }
   ],
-  "commands_run": [],
-  "artifacts_used": []
+  "constraints_checked": [
+    "recommendations_raw.jsonl: 270 lines, last commit fbc7ee8 (Initial commit), zero diff vs HEAD -> frozen archive untouched",
+    "recommendations_selection.json: unmodified since fbc7ee8, 9 correct / 9 incorrect balance intact",
+    "no task file modified by this change"
+  ],
+  "commands_run": [
+    "python3 dump of recommendation.source/flags/correct for pilot/benchmark/tasks/T*.json",
+    "python3 -m json.tool pilot/benchmark/mbpp/perturbations.json",
+    "grep -n '^\\*\\*' pilot/benchmark/docs/building.md",
+    "grep -n '^## 11\\|^### 11' llm_recommendations_report.md",
+    "wc -l + git log + git diff --stat on pilot/benchmark/mbpp/recommendations_raw.jsonl",
+    "python3 balance walk over recommendations_selection.json -> {True: 9, False: 9}",
+    "python3 per-task/per-temperature tally of recommendations_extra.jsonl",
+    "python3 -m compileall -q pilot/benchmark/mbpp",
+    "python3 -m pilot.app.seed --check-only -> exit 1 'No ready tasks found' (all tasks status=draft, pre-existing, unrelated to this change)",
+    "git log --oneline -3"
+  ],
+  "artifacts_used": [
+    ".agent/tasks/recommendation-provenance-fix/raw/verify.txt",
+    ".agent/tasks/recommendation-provenance-fix/raw/lint.txt",
+    ".agent/tasks/recommendation-provenance-fix/raw/test-unit.txt",
+    ".agent/tasks/recommendation-provenance-fix/raw/test-integration.txt",
+    ".agent/tasks/recommendation-provenance-fix/raw/build.txt",
+    ".agent/tasks/recommendation-provenance-fix/raw/resample.txt"
+  ],
+  "notes": [
+    "Verifier freshness limitation: the intended fresh verifier subagent could not run (provider free-usage limit). This pass re-derived every criterion from the current files and rerun commands rather than from the builder narrative, but it was not a separate session.",
+    "Spec non-goal 'не запускать llama-server/внешнюю модель' was superseded by the explicit user instruction to run the model on the server; the run used the identical frozen GGUF and wrote only to recommendations_extra.jsonl.",
+    "seed --check-only still fails because every task is status=draft pending the two-annotator review; out of scope for this task."
+  ]
 }

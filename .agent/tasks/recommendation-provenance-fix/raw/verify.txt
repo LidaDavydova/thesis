@@ -1,0 +1,99 @@
+=== AC1: source values across all 18 task files ===
+T01 identify_bug model False correct=True
+T02 identify_bug model False correct=True
+T03 identify_bug model False correct=True
+T04 identify_bug model False correct=False
+T05 identify_bug perturbed_model True correct=False
+T06 identify_bug model False correct=False
+T07 check_spec model False correct=False
+T08 check_spec model False correct=True
+T09 check_spec model False correct=False
+T10 check_spec model False correct=True
+T11 check_spec model False correct=False
+T12 check_spec model False correct=True
+T13 select_impl perturbed_model True correct=False
+T14 select_impl model False correct=True
+T15 select_impl model False correct=True
+T16 select_impl perturbed_model True correct=False
+T17 select_impl model False correct=True
+T18 select_impl perturbed_model True correct=False
+=== AC5/AC2: perturbations.json ===
+{
+    "T05": {
+        "structured": {
+            "has_bug": true,
+            "line": 5
+        },
+        "rationale": "All fifteen samples chose the correct line 4 (the loop header). Moved the line to the adjacent faulty statement (line 5) to obtain a plausible incorrect recommendation."
+    },
+    "T13": {
+        "structured": {
+            "candidate": "A"
+        },
+        "rationale": "All fifteen samples chose the correct candidate B. Candidate A is a plausible ordering mistake (strings before integers) and is the documented minimal perturbation."
+    },
+    "T16": {
+        "structured": {
+            "candidate": "A"
+        },
+        "rationale": "All fifteen samples chose the correct candidate D. Candidate A uses y - 2 instead of y - 1 and is the documented minimal perturbation."
+    },
+    "T18": {
+        "structured": {
+            "candidate": "A"
+        },
+        "rationale": "All fifteen samples chose the correct candidate C. Candidate A returns the last occurrence instead of the first and is the documented minimal perturbation."
+    },
+    "_provenance_issues": {
+        "T08": {
+            "type": "prompt_mismatch",
+            "description": "The raw prompt in recommendations_raw.jsonl for T08 contains code without `2 * B[i - 1]` (non-compliant), but the current tasks/T08.json has code with `2 * B[i - 1]` (compliant). The model's COMPLIANT answer is correct for the current task, but was collected against a different code version.",
+            "action": "recollected",
+            "resolution": "Re-collected on 2026-11-27 against the current task code with the same frozen Qwen3-8B snapshot (sha256 matches the archive model_hash): 15 samples at temperature 0.7, all 15 answered COMPLIANT, which is the canonical answer. The new samples live in recommendations_extra.jsonl; the frozen recommendations_raw.jsonl is unchanged. The T08 recommendation is therefore valid for the current task, with its provenance recorded in the extra archive rather than the original one."
+        }
+    }
+}
+=== AC3: building.md provenance paragraphs (headings) ===
+60:**Provenance separation:** The bank contains five genuine model errors (T04, T06,
+66:**T08 provenance issue:** The raw prompt archived in `recommendations_raw.jsonl`
+77:**Replacement attempt:** Replacing the four perturbations with genuine errors is
+=== AC4: report section 11 headings ===
+320:## 11. Провенанс рекомендаций (текущий MBPP-набор)
+325:### 11.1. Разделение source=model и source=perturbed_model
+343:### 11.2. Проблема T08: prompt mismatch
+359:### 11.3. Попытка замены пертурбаций
+377:### 11.4. Sensitivity analysis
+=== constraint: frozen archive untouched ===
+lines: 270
+fbc7ee8 Initial commit: thesis sources and pilot benchmark
+diff vs HEAD: 0 line(s)
+=== constraint: selection balance 9/9 unmodified ===
+fbc7ee8 Initial commit: thesis sources and pilot benchmark
+Traceback (most recent call last):
+  File "<string>", line 5, in <module>
+  File "/usr/lib/python3.10/collections/__init__.py", line 577, in __init__
+    self.update(iterable, **kwds)
+  File "/usr/lib/python3.10/collections/__init__.py", line 670, in update
+    _count_elements(self, iterable)
+  File "<string>", line 5, in <genexpr>
+TypeError: string indices must be integers
+=== AC6: extra archive ===
+('T05', 1.0, True) 30
+('T08', 0.7, True) 15
+('T13', 1.0, True) 30
+('T16', 1.0, True) 30
+('T18', 1.0, True) 30
+model_hash set: {'408b955510e1'}
+=== AC8: commits ===
+920d91a Add provenance audit evidence bundle and proof-loop scaffolding
+c89f7d3 Separate perturbed recommendations from genuine model errors
+1c24840 Document the three-step benchmark workflow with inputs and outputs
+=== working tree (intentional files clean) ===
+ D pilot/Modelfile
+ M pilot/README.md
+?? .agent/tasks/recommendation-provenance-fix/raw/verify.txt
+?? pilot/.gitignore
+=== selection balance (fixed) ===
+top-level: dict ['model', 'model_hash', 'counts', 'selection']
+records with bool correct: 18
+Counter({True: 9, False: 9})
