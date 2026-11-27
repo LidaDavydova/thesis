@@ -1,0 +1,24 @@
+50/974 screened, 19 usable
+100/974 screened, 40 usable
+150/974 screened, 64 usable
+200/974 screened, 88 usable
+250/974 screened, 116 usable
+300/974 screened, 136 usable
+350/974 screened, 163 usable
+400/974 screened, 185 usable
+450/974 screened, 212 usable
+500/974 screened, 233 usable
+550/974 screened, 261 usable
+600/974 screened, 280 usable
+650/974 screened, 299 usable
+700/974 screened, 324 usable
+750/974 screened, 341 usable
+800/974 screened, 370 usable
+850/974 screened, 401 usable
+900/974 screened, 425 usable
+950/974 screened, 448 usable
+screened 974 pool tasks -> 459 usable
+select_impl ready (>=3 strictly failing distractors): 152
+  of those with ambiguous distractors (pass visible, fail challenge): 1
+identify_bug seeds (failure line != mutated line): 32
+report written to /home/hedg/Documents/thesis_template/pilot/benchmark/docs/candidate_screening.md
