@@ -57,6 +57,38 @@ perturbation from `mbpp/perturbations.json`: T05, T13, T16 and T18. They carry
 `source: "perturbed_model"` and `flags.model_seeded: true`; exclude them from
 the sensitivity analysis.
 
+**Provenance separation:** The bank contains five genuine model errors (T04, T06,
+T07, T09, T11 with `source: "model"`) and four synthetic perturbations (T05, T13,
+T16, T18 with `source: "perturbed_model"`). The perturbations are not model errors;
+they are hand-crafted minimal changes to correct answers. All fifteen samples for
+each perturbed task were correct, so no genuine error was available.
+
+**T08 provenance issue:** The raw prompt archived in `recommendations_raw.jsonl`
+for T08 contains code without `2 * B[i - 1]` (a non-compliant implementation), but
+the current `tasks/T08.json` has code with `2 * B[i - 1]` (compliant). The model's
+COMPLIANT answer is correct for the current task, but was collected against a
+different code version. T08 was therefore re-collected on 2026-11-27 against the
+current task code with the same frozen snapshot: fifteen samples at temperature
+0.7, all fifteen answered COMPLIANT, the canonical answer. The new samples are in
+`recommendations_extra.jsonl`, so the T08 recommendation is valid for the current
+task while its provenance sits in the extra archive rather than the original one.
+See `_provenance_issues.T08` in `perturbations.json`.
+
+**Replacement attempt:** Replacing the four perturbations with genuine errors is
+not possible with the frozen Qwen3-8B snapshot. In the original run at
+temperature 0.7 all fifteen samples for T05, T13, T16 and T18 chose the correct
+answer, so on 2026-11-27 the attempt was repeated with more samples and a higher
+temperature: thirty samples per task at temperature 1.0 (top_p 0.8, top_k 20),
+120 samples in total, using a GGUF whose sha256 matches the archive's
+`model_hash`. The extra samples were collected by
+`pilot/benchmark/mbpp/resample_attempt.py` into `recommendations_extra.jsonl`,
+a separate file, so the frozen `recommendations_raw.jsonl` is untouched. All 120
+answers were correct, so the four perturbations cannot be replaced within this
+task pool. Replacement would require harder MBPP tasks (the remaining accepted
+pool entries are plain single-function tasks without candidate variants) or a
+weaker model, which would break the frozen-model guarantee. Until then, the
+perturbations remain documented synthetic distractors.
+
 ```bash
 cd pilot/benchmark/mbpp
 python collect_recommendations.py --dry-run           # inspect prompts, no model
