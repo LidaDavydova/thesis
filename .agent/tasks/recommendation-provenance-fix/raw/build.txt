@@ -1,0 +1,5 @@
+$ python3 -m compileall -q pilot/benchmark/mbpp
+compileall: OK
+
+$ python3 -c "json.load all tasks + perturbations + extra"
+all task files parse; perturbations.json parses; extra records: 135
