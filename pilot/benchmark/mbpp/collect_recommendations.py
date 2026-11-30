@@ -189,6 +189,9 @@ def call_endpoint(endpoint: str, model: str, prompt: str, args) -> dict:
         "frequency_penalty": 0,
         "stream": False,
     }
+    chat_template_kwargs = getattr(args, "chat_template_kwargs", None)
+    if chat_template_kwargs:
+        payload["chat_template_kwargs"] = chat_template_kwargs
     headers = {"Content-Type": "application/json"}
     if args.api_key:
         headers["Authorization"] = f"Bearer {args.api_key}"

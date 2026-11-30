@@ -63,7 +63,20 @@ def main() -> int:
     parser.add_argument("--timeout", type=float, default=1800)
     parser.add_argument("--out", default=str(EXTRA))
     parser.add_argument("--note", default=None, help="free-form note stored with every record")
+    parser.add_argument(
+        "--chat-template-kwargs",
+        default=None,
+        help=(
+            "JSON object sent as chat_template_kwargs, e.g. '{\"enable_thinking\": false}'. "
+            "A reasoning chat template otherwise answers in its thinking channel and leaves "
+            "the content empty, which the frozen samples never did"
+        ),
+    )
     args = parser.parse_args()
+
+    args.chat_template_kwargs = (
+        json.loads(args.chat_template_kwargs) if args.chat_template_kwargs else None
+    )
 
     model_hash = sha256_file(Path(args.model_path)) if args.model_path else None
     out = Path(args.out)

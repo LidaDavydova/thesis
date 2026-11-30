@@ -74,6 +74,35 @@ current task code with the same frozen snapshot: fifteen samples at temperature
 task while its provenance sits in the extra archive rather than the original one.
 See `_provenance_issues.T08` in `perturbations.json`.
 
+**T03 re-collection after the `l` → `lst` rename:** Commit `531bec9` renamed the
+outer list parameter of T03, so the archived prompt no longer matched
+`tasks/T03.json`. Fifteen fresh samples were collected on 2026-11-30 with the same
+frozen snapshot and the same sampling settings (temperature 0.7, top_p 0.8, top_k
+20, 256 tokens, `/no_think` in the prompt). All fifteen answered line 15, the
+canonical answer, so `recommendation.correct` stays `true` and the bank keeps eight
+correct and nine incorrect recommendations; `recommendations_selection.json` and
+`design.json` needed no change. The new samples are in
+`recommendations_extra.jsonl`, and the frozen `recommendations_raw.jsonl` is
+untouched. Two serving notes: the current llama.cpp chat template answers in the
+thinking channel even with `/no_think`, so thinking was switched off with
+`chat_template_kwargs: {"enable_thinking": false}`; and the GGUF lives only on the
+serving host, so `--model-path` could not hash it — the digest was computed there
+with `sha256sum` and written into the fifteen records by hand.
+
+```bash
+python pilot/benchmark/mbpp/resample_attempt.py \
+    --endpoint http://127.0.0.1:18129/v1/chat/completions \
+    --model qwen3-8b-q8_0 \
+    --tasks T03 --samples 15 --temperature 0.7 \
+    --chat-template-kwargs '{"enable_thinking": false}'
+```
+
+The model was served by `llama-server` from `build-1070-v100` in CPU-only mode
+(`CUDA_VISIBLE_DEVICES` empty, flash attention off) on port 18129 of the thesis
+server. The GPU paths were not usable: the 8.7 GB Q8 file does not fit the 8 GB
+GTX 1070, and a CUDA context in these builds aborts in `cublasCreate_v2` because
+`ulimit -l` is 8 MiB, hard. The V100, which the gateway needs, was left alone.
+
 **Replacement attempt:** Replacing the four perturbations with genuine errors is
 not possible with the frozen Qwen3-8B snapshot. In the original run at
 temperature 0.7 all fifteen samples for T05, T13, T16 and T18 chose the correct
