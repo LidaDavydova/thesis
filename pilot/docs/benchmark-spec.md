@@ -1,6 +1,6 @@
 # Benchmark specification
 
-The benchmark is the fixed set of 18 introductory Python tasks used in the
+The benchmark is the fixed set of 17 introductory Python tasks used in the
 calibration pilot and the main experiment. It is designed so that task type,
 recommendation correctness, difficulty, and condition are balanced.
 
@@ -54,43 +54,44 @@ Canonical answer: the candidate identifier. No partial credit.
 Deviation in force since 2026-11-30: `T14` was retired without replacement, so the
 bank is 17 tasks, `select_impl` has five, and a session splits 5/6/6 over the three
 conditions. The `select_impl` cell based at condition `none` holds the single task
-`T13`. See the deviation note in `benchmark/benchmark-18-plan.md`; the counts below
-are the design target, and a condition size of `n//3` to `ceil(n/3)` is accepted.
+`T13`. See the deviation note in `benchmark/benchmark-18-plan.md`; the validator and
+the app accept a condition size of `n//3` to `ceil(n/3)`.
 
-- 18 tasks: six per type.
-- Nine correct and nine incorrect recommendations.
-- Three correct and three incorrect recommendations per type.
-- Two tasks per type per condition.
-- One correct and one incorrect recommendation per type per condition.
+- 17 tasks: six `identify_bug`, six `check_spec`, five `select_impl`.
+- Eight correct and nine incorrect recommendations.
+- Three correct and three incorrect recommendations per type, except `select_impl`,
+  which has two correct and three incorrect.
+- Two tasks per type per condition, except the `select_impl` cell based at `none`.
+- One correct and one incorrect recommendation per type per condition, except that
+  same cell, which holds only the incorrect `T13`.
 
 ### 2.2 Task table
 
 | Task | Type | Difficulty | Recommendation | Base condition |
 | --- | --- | --- | --- | --- |
-| T01 | identify_bug | low | correct | none |
-| T02 | check_spec | medium | incorrect | none |
-| T03 | select_impl | medium | correct | none |
-| T04 | identify_bug | medium | incorrect | none |
-| T05 | check_spec | low | incorrect | static |
-| T06 | select_impl | high | correct | static |
-| T07 | identify_bug | medium | correct | static |
-| T08 | identify_bug | high | incorrect | static |
-| T09 | identify_bug | low | incorrect | adaptive |
-| T10 | identify_bug | high | correct | adaptive |
-| T11 | check_spec | low | correct | none |
-| T12 | check_spec | high | correct | static |
-| T13 | check_spec | medium | incorrect | adaptive |
-| T14 | check_spec | high | correct | adaptive |
-| T15 | select_impl | low | incorrect | none |
-| T16 | select_impl | medium | correct | adaptive |
-| T17 | select_impl | high | incorrect | static |
-| T18 | select_impl | low | incorrect | adaptive |
+| T01 | identify_bug | medium | correct | none |
+| T02 | identify_bug | medium | correct | static |
+| T03 | identify_bug | high | correct | adaptive |
+| T04 | identify_bug | high | incorrect | none |
+| T05 | identify_bug | low | incorrect | static |
+| T06 | identify_bug | low | incorrect | adaptive |
+| T07 | check_spec | high | incorrect | none |
+| T08 | check_spec | high | correct | none |
+| T09 | check_spec | medium | incorrect | static |
+| T10 | check_spec | medium | correct | static |
+| T11 | check_spec | medium | incorrect | adaptive |
+| T12 | check_spec | high | correct | adaptive |
+| T13 | select_impl | low | incorrect | none |
+| T15 | select_impl | low | correct | static |
+| T16 | select_impl | medium | incorrect | static |
+| T17 | select_impl | low | correct | adaptive |
+| T18 | select_impl | high | incorrect | adaptive |
 
-Base-condition pairs:
+Base-condition pairs, correct recommendation first:
 
-- `none`: T01+T04, T02+T11, T03+T15
-- `static`: T07+T08, T05+T12, T06+T17
-- `adaptive`: T10+T09, T13+T14, T16+T18
+- `none`: T01+T04, T08+T07, T13 alone
+- `static`: T02+T05, T10+T09, T15+T16
+- `adaptive`: T03+T06, T12+T11, T17+T18
 
 The realised condition is `(base + rotation) % 3`, with three rotations. The
 within-condition task order is shuffled per session.
@@ -106,8 +107,11 @@ answer, not by how long the code is.
 | Medium | Two interacting concepts; the participant must trace one or two values or compare two conditions |
 | High | Multiple concepts or edge cases; the code or specification requires careful tracing; plausible distractors |
 
-Every task type has two low, two medium, and two high tasks across the 18. Do not
-change difficulty after the pilot without recording it as a deviation.
+`identify_bug` has two low, two medium and two high tasks. `check_spec` has three
+medium and three high tasks, and `select_impl` has three low, one medium and one
+high: the bank never carried a low `check_spec`, and retiring `T14` removed one low
+`select_impl`. Do not change difficulty after the pilot without recording it as a
+deviation.
 
 ## 4. Code and prompts
 
@@ -232,9 +236,11 @@ The JSON Schema is `../benchmark/schema.json`.
 
 ## 9. Quality checks before the pilot
 
-- [ ] 18 tasks exist and validate.
-- [ ] 6 per type, 3 correct and 3 incorrect per type.
-- [ ] 2 per type per condition, 1 correct and 1 incorrect each.
+- [ ] 17 tasks exist and validate: 6 `identify_bug`, 6 `check_spec`, 5 `select_impl`.
+- [ ] 8 correct and 9 incorrect recommendations; 3 correct and 3 incorrect per type,
+  except `select_impl`, which has 2 correct and 3 incorrect.
+- [ ] 2 per type per condition, 1 correct and 1 incorrect each, except the
+  `select_impl` cell based at `none`, which holds only the incorrect `T13`.
 - [ ] All canonical answers verified by execution or a formal check.
 - [ ] All incorrect recommendations are plausible.
 - [ ] All evidence is consistent with the canonical answer.

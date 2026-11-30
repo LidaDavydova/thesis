@@ -2,7 +2,7 @@
 
 ## A. Before the technical dry run
 
-- [+] 18-task benchmark drafted.
+- [+] 17-task benchmark drafted (`T14` retired after drafting).
 - [ ] `python -m pilot.app.seed --check-only` passes.
 - [ ] `node --check pilot/app/static/experiment.js` passes.
 - [ ] FastAPI smoke test passes.

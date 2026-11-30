@@ -44,7 +44,7 @@ Check that the consent form is signed before continuing.
 > initial answer or change it. There is no penalty for changing or for keeping
 > it.
 >
-> There are 18 tasks, in three blocks, with a short break between blocks. Two
+> There are 17 tasks, in three blocks, with a short break between blocks. Two
 > practice trials come first. The practice trials are only to learn the
 > interface; they are not part of the analysis.
 
@@ -79,7 +79,7 @@ Check that the consent form is signed before continuing.
 > will not. Please think aloud if you are comfortable; otherwise just work as
 > you normally would.
 
-Use two tasks that are not in the 18-task benchmark. After each practice trial,
+Use two tasks that are not in the 17-task benchmark. After each practice trial,
 check:
 
 - Did the participant find the answer controls?

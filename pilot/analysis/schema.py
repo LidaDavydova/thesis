@@ -148,8 +148,18 @@ def validate(df: pd.DataFrame) -> list[str]:
     completed = df[df["completed"]]
     if not completed.empty:
         per_condition = completed.groupby(["session_id", "condition"], observed=True).size()
-        if not per_condition.empty and per_condition.nunique() > 1:
-            warnings.append("Condition block sizes are not constant across sessions.")
+        if not per_condition.empty:
+            # The bank is not divisible by three, so a session's blocks are
+            # uneven by design (five, six and six tasks). Flag only a split that
+            # is more lopsided than one task, which is what the app allows.
+            spread = per_condition.groupby(level="session_id").agg(
+                lambda sizes: sizes.max() - sizes.min()
+            )
+            if (spread > 1).any():
+                warnings.append(
+                    "Condition block sizes differ by more than one task in "
+                    f"{int((spread > 1).sum())} sessions."
+                )
 
     duplicates = df.duplicated(subset=["session_id", "trial_index"]).sum()
     if duplicates:
