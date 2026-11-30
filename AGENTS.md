@@ -27,3 +27,51 @@ Installed workflow agents:
 - `.codex/agents/task-verifier.toml`
 - `.codex/agents/task-fixer.toml`
 <!-- repo-task-proof-loop:end -->
+
+## Thesis project
+
+Lidia authors this thesis. The topic choices, the analysis and the wording are
+hers. Treat an unrequested edit as damage: read, inspect and report freely, and
+change a file only after she asks for that specific change. Reply in Russian;
+keep thesis prose, code, comments and commits in English.
+
+### Document map
+
+- `proposal-v4.tex` — current proposal.
+- `thesis-v1.tex` — current thesis body, self-contained (front matter,
+  Introduction, Literature Review).
+- Everything else at the root (`proposal.tex`, `proposal-short.tex`,
+  `proposal-v1..v3.tex`, `thesis.tex` with `chapters/*.tex`) — earlier drafts
+  and the upstream Overleaf template. History to read, not to edit.
+- A new draft is a new `-vN` file; earlier versions stay intact.
+- `references.bib` is the only bibliography. `references/` holds the source PDFs
+  and, for most papers, a `.txt` extract.
+- `pilot/` — the pilot study package. `pilot/README.md` documents the pipeline
+  and commands; `pilot/docs/` holds the protocol, specs and checklist.
+
+### Build
+
+```bash
+latexmk -pdf proposal-v4.tex   # likewise for thesis-v1.tex
+```
+
+Biblatex/IEEE on biber — bibtex fails. Build artefacts are ignored by git, so a
+PDF older than the `.tex` says the edit is not in the build yet.
+
+### Sources
+
+Every `\cite` names a key that exists in `references.bib`, and says what that
+paper actually claims. Check the matching `references/<name>.txt` before
+attributing a result; when it is missing, describe the idea uncited or name the
+source that is needed.
+
+### Git
+
+Two histories overlap on `pilot/`: the parent repo tracks those files, and
+`pilot/.git` is an older copy that has diverged. The parent repo carries the
+current work — check both (`git status`, `git -C pilot status`) and commit there;
+the same file is often dirty in both.
+
+Stage explicit paths. `pilot/data/` (participant data, generated reports) stays
+out of git; annotator state such as `pilot/benchmark/mbpp/review_state.json` is
+tracked deliberately — blind task ratings, no participant data.
