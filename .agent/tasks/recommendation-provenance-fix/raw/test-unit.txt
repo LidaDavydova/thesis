@@ -1,2 +1,0 @@
-PASS: AC1 satisfied — source separation consistent across 18 task files
-PASS: AC5 satisfied — T05 rationale corrected, T08 provenance entry present

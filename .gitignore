@@ -29,6 +29,9 @@ pilot/data/calibration/
 pilot/data/report/
 pilot/data/report-*/
 
+# Agent task artefacts (proof-loop scratch: specs, evidence, verdicts)
+.agent/
+
 # Annotator review state (blind task ratings, no participant data) is tracked
 # so it is recoverable; see pilot/benchmark/docs/annotation.md.
 # Editor and OS noise
