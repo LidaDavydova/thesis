@@ -51,6 +51,12 @@ Canonical answer: the candidate identifier. No partial credit.
 
 ### 2.1 Balance
 
+Deviation in force since 2026-11-30: `T14` was retired without replacement, so the
+bank is 17 tasks, `select_impl` has five, and a session splits 5/6/6 over the three
+conditions. The `select_impl` cell based at condition `none` holds the single task
+`T13`. See the deviation note in `benchmark/benchmark-18-plan.md`; the counts below
+are the design target, and a condition size of `n//3` to `ceil(n/3)` is accepted.
+
 - 18 tasks: six per type.
 - Nine correct and nine incorrect recommendations.
 - Three correct and three incorrect recommendations per type.

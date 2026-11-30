@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Build the 18-task benchmark bank from the accepted MBPP review set.
+"""Build the 17-task benchmark bank from the accepted MBPP review set.
 
 The script is deterministic: it reads ``review_state.json`` and ``mbpp.jsonl``,
 applies the declared mutations, runs every MBPP test, and writes
-``../tasks/T01.json`` ... ``../tasks/T18.json``.
+``../tasks/T01.json`` ... ``../tasks/T18.json``; ``T14`` is retired and is no
+longer emitted.
 
 Recommendations are intentionally left as placeholders.  Run
 ``collect_recommendations.py`` after the Qwen3-8B endpoint is available; that
@@ -161,17 +162,6 @@ TASKS_DESIGN = [
             ("    return int_part + str_part", "    return str_part + int_part", 1),
             ("    return int_part + str_part", "    return sorted(mixed_list)", 1),
             ("    return int_part + str_part", "    return int_part", 1),
-        ],
-    },
-    {
-        "id": "T14", "mbpp_id": 41, "type": "select_impl", "difficulty": "low",
-        "title": "Filtering even numbers",
-        "spec": "Return a list of all even integers from the input, preserving their original order.",
-        "correct_position": 3,
-        "variants": [
-            (" even_nums = list(filter(lambda x: x%2 == 0, nums))", " even_nums = list(filter(lambda x: x%2 != 0, nums))", 1),
-            (" even_nums = list(filter(lambda x: x%2 == 0, nums))", " even_nums = list(filter(lambda x: x > 0, nums))", 1),
-            (" even_nums = list(filter(lambda x: x%2 == 0, nums))", " even_nums = list(filter(lambda x: x%2 == 0 and x > 5, nums))", 1),
         ],
     },
     {
@@ -685,6 +675,12 @@ def response_schema(kind: str) -> dict:
     }
 
 
+# ``T14`` (MBPP 41, "Filtering even numbers") was retired as non-discriminating
+# and was not replaced, so the bank is 17 tasks and is deliberately unbalanced.
+EXPECTED_TYPE_COUNTS = {"identify_bug": 6, "check_spec": 6, "select_impl": 5}
+EXPECTED_DIFFICULTY_COUNTS = {"low": 5, "medium": 6, "high": 6}
+
+
 def validate_design(designs: list[dict], accepted: set[int]) -> None:
     ids = [design["id"] for design in designs]
     if len(ids) != len(set(ids)):
@@ -692,12 +688,12 @@ def validate_design(designs: list[dict], accepted: set[int]) -> None:
     missing = [design["mbpp_id"] for design in designs if design["mbpp_id"] not in accepted]
     if missing:
         raise ValueError(f"selected MBPP tasks not accepted: {missing}")
-    for kind in ("identify_bug", "check_spec", "select_impl"):
-        if sum(1 for design in designs if design["type"] == kind) != 6:
-            raise ValueError(f"expected six tasks of type {kind}")
-    for difficulty in ("low", "medium", "high"):
-        if sum(1 for design in designs if design["difficulty"] == difficulty) != 6:
-            raise ValueError(f"expected six {difficulty} tasks")
+    for kind, expected in EXPECTED_TYPE_COUNTS.items():
+        if sum(1 for design in designs if design["type"] == kind) != expected:
+            raise ValueError(f"expected {expected} tasks of type {kind}")
+    for difficulty, expected in EXPECTED_DIFFICULTY_COUNTS.items():
+        if sum(1 for design in designs if design["difficulty"] == difficulty) != expected:
+            raise ValueError(f"expected {expected} {difficulty} tasks")
     for design in designs:
         if design["type"] == "select_impl":
             if len(design["variants"]) != 3:

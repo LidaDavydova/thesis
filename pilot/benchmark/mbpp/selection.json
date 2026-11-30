@@ -401,65 +401,6 @@
       ]
     },
     {
-      "id": "T14",
-      "mbpp_id": 41,
-      "type": "select_impl",
-      "difficulty": "low",
-      "canonical": {
-        "candidate": "C"
-      },
-      "tests": [
-        "assert filter_evennumbers([1, 2, 3, 4, 5, 6, 7, 8, 9, 10])==[2, 4, 6, 8, 10]",
-        "assert filter_evennumbers([10,20,45,67,84,93])==[10,20,84]",
-        "assert filter_evennumbers([5,7,9,8,6,4,3])==[8,6,4]"
-      ],
-      "evidence": [
-        {
-          "kind": "execution_table",
-          "title": "Candidate return values on example inputs",
-          "body": "Each candidate was executed on the same calls. The table shows the returned value; compare it with the specification.\n\nTest 1: filter_evennumbers([1, 2, 3, 4, 5, 6, 7, 8, 9, 10])\nTest 2: filter_evennumbers([10, 20, 45, 67, 84, 93])\nTest 3: filter_evennumbers([5, 7, 9, 8, 6, 4, 3])",
-          "table": {
-            "columns": [
-              "Candidate",
-              "Test 1",
-              "Test 2",
-              "Test 3"
-            ],
-            "rows": [
-              [
-                "A",
-                "[1, 3, 5, 7, 9]",
-                "[45, 67, 93]",
-                "[5, 7, 9, 3]"
-              ],
-              [
-                "B",
-                "[1, 2, 3, 4, 5, 6, 7, 8, 9, 10]",
-                "[10, 20, 45, 67, 84, 93]",
-                "[5, 7, 9, 8, 6, 4, 3]"
-              ],
-              [
-                "C",
-                "[2, 4, 6, 8, 10]",
-                "[10, 20, 84]",
-                "[8, 6, 4]"
-              ],
-              [
-                "D",
-                "[6, 8, 10]",
-                "[10, 20, 84]",
-                "[8, 6]"
-              ]
-            ]
-          },
-          "decisiveness": "partial"
-        }
-      ],
-      "passing_candidates": [
-        "C"
-      ]
-    },
-    {
       "id": "T15",
       "mbpp_id": 126,
       "type": "select_impl",

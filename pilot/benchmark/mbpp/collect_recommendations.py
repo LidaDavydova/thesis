@@ -301,7 +301,9 @@ def choose_answers(tasks: list[dict], records: list[dict], perturbations: dict[s
 
     # Backtracking over tasks with pruning on the remaining correct capacity.
     task_list = list(tasks)
-    need = {kind: 3 for kind in ("identify_bug", "check_spec", "select_impl")}
+    # T14 was retired without replacement, so select_impl supplies two correct
+    # recommendations instead of three; the bank is deliberately unbalanced.
+    need = {"identify_bug": 3, "check_spec": 3, "select_impl": 2}
     assignment: dict[str, dict] = {}
     order = sorted(task_list, key=lambda task: (len(options[task["id"]]["correct"]) == 0, task["id"]))
 

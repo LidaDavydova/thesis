@@ -24,9 +24,10 @@
 
 ### C.11 Benchmark
 
-- [ ] 18 tasks exist; `status: ready` for all.
-- [ ] Six per type; three correct and three incorrect recommendations per type.
-- [ ] Two tasks per type per condition; one correct and one incorrect each.
+- [ ] 17 tasks exist (`T14` retired without replacement); `status: ready` for all.
+- [ ] Six per type except `select_impl` (five); eight correct and nine incorrect recommendations.
+- [ ] Two tasks per type per condition and one correct and one incorrect each, except
+      `select_impl`/`none`, which holds only `T13`; a session splits 5/6/6.
 - [ ] Canonical answers independently checked.
 - [ ] Incorrect recommendations are plausible.
 - [ ] Evidence is consistent with the canonical answer.
