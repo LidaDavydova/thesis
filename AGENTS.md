@@ -20,12 +20,6 @@ Hard rules:
 - For broad Codex tasks, bounded fan-out is allowed only after `init`, only when the user has explicitly asked for delegation or parallel agent work, and only when task shape warrants it: use bounded `explorer` children before or after spec freeze, use bounded `worker` children only after the spec is frozen, keep the task tree shallow, keep evidence ownership with one builder, and keep verdict ownership with one fresh verifier.
 - This root `AGENTS.md` block is the repo-wide Codex baseline. More-specific nested `AGENTS.override.md` or `AGENTS.md` files still take precedence for their directory trees.
 - Keep this block lean. If the workflow needs more Codex guidance, prefer nested `AGENTS.md` / `AGENTS.override.md` files or configured fallback guide docs instead of expanding this root block indefinitely.
-
-Installed workflow agents:
-- `.codex/agents/task-spec-freezer.toml`
-- `.codex/agents/task-builder.toml`
-- `.codex/agents/task-verifier.toml`
-- `.codex/agents/task-fixer.toml`
 <!-- repo-task-proof-loop:end -->
 
 ## Thesis project
