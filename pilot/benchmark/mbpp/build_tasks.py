@@ -21,6 +21,7 @@ import argparse
 import ast
 import difflib
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -36,7 +37,10 @@ STATE = HERE / "review_state.json"
 
 # Each entry selects one accepted MBPP task and turns it into one benchmark
 # task.  ``mutation`` is a single (old, new, occurrence) replacement; the line
-# of the first changed line becomes the canonical bug/spec line.
+# of the first changed line becomes the canonical bug/spec line.  ``rename`` is
+# an optional whole-word identifier rename applied first, and ``base_mutation``
+# is an optional documented correction of the upstream source applied next; both
+# preserve the line count, so the canonical line is unaffected.
 #
 # Mutations are documented here rather than hidden in the output JSON, so the
 # derivation can be audited against the original MBPP source.
@@ -58,9 +62,15 @@ TASKS_DESIGN = [
     {
         "id": "T03", "mbpp_id": 69, "type": "identify_bug", "difficulty": "high",
         "title": "Contiguous sublist check",
-        "spec": "Return True if and only if s appears as a contiguous sublist of l. An empty s is a sublist of every list, and a sublist longer than l cannot match.",
+        "spec": "Return True if and only if s appears as a contiguous sublist of lst. An empty s is a sublist of every list, and a sublist longer than lst cannot match.",
+        "rename": ("l", "lst"),
+        "base_mutation": (
+            "                while (n < len(s)) and (lst[i+n] == s[n]):",
+            "                while (n < len(s)) and (i + n < len(lst)) and (lst[i+n] == s[n]):",
+            1,
+        ),
         "mutation": ("                if n == len(s):", "                if n == 1:", 1),
-        "why": "Accepts a match after the first element instead of the whole sublist.",
+        "why": "Accepts a match after the first element instead of the whole sublist. The upstream MBPP source names the outer list `l`, which is renamed to `lst` (PEP 8 E741), and lacks a bounds guard in the while condition, which is added so the task keeps a single defect.",
     },
     {
         "id": "T04", "mbpp_id": 125, "type": "identify_bug", "difficulty": "high",
@@ -249,6 +259,21 @@ def accepted_ids() -> set[int]:
 
 def normalize(code: str) -> str:
     return code.replace("\r\n", "\n").replace("\r", "\n").expandtabs(4).rstrip() + "\n"
+
+
+def apply_rename(code: str, rename: tuple[str, str]) -> str:
+    """Rename one identifier on whole-word boundaries.
+
+    Used to replace unreadable upstream names such as ``l``.  The replacement is
+    a pure alpha rename, so it never changes behaviour or line numbering.
+    """
+    old, new = rename
+    if not new.isidentifier():
+        raise ValueError(f"invalid identifier: {new!r}")
+    renamed, count = re.subn(rf"\b{re.escape(old)}\b", new, code)
+    if not count:
+        raise ValueError(f"rename target not found: {old!r}")
+    return renamed
 
 
 def apply_mutation(code: str, mutation: tuple[str, str, int] | None) -> str:
@@ -545,6 +570,8 @@ def placeholder_recommendation(kind: str, canonical: dict, candidates: list[dict
 def build_one(design: dict, pool: dict[int, dict]) -> tuple[dict, dict]:
     row = pool[design["mbpp_id"]]
     original = normalize(row["code"])
+    if design.get("rename"):
+        original = apply_rename(original, design["rename"])
     if "tests" in design:
         tests = list(design["tests"])
     else:
@@ -553,8 +580,12 @@ def build_one(design: dict, pool: dict[int, dict]) -> tuple[dict, dict]:
     kind = design["type"]
 
     if kind in {"identify_bug", "check_spec"}:
-        candidate = apply_mutation(original, design.get("mutation"))
-        line = changed_line(original, candidate) if design.get("mutation") else None
+        # ``base_mutation`` is a documented correction of the upstream source
+        # (for example a missing bounds guard).  The defect under review is the
+        # single ``mutation`` applied on top of it.
+        base = apply_mutation(original, design.get("base_mutation"))
+        candidate = apply_mutation(base, design.get("mutation"))
+        line = changed_line(base, candidate) if design.get("mutation") else None
         results = run_tests(candidate, tests, row.get("test_setup_code", ""))
         if kind == "identify_bug":
             has_bug = design.get("mutation") is not None
