@@ -2,7 +2,7 @@
 
 ## A. Before the technical dry run
 
-- [+] 17-task benchmark drafted (`T14` retired after drafting).
+- [+] 18-task benchmark drafted (`T14` retired, `T19` added).
 - [ ] `python -m pilot.app.seed --check-only` passes.
 - [ ] `node --check pilot/app/static/experiment.js` passes.
 - [ ] FastAPI smoke test passes.
@@ -24,10 +24,10 @@
 
 ### C.11 Benchmark
 
-- [ ] 17 tasks exist (`T14` retired without replacement); `status: ready` for all.
-- [ ] Six per type except `select_impl` (five); eight correct and nine incorrect recommendations.
-- [ ] Two tasks per type per condition and one correct and one incorrect each, except
-      `select_impl`/`none`, which holds only `T13`; a session splits 5/6/6.
+- [ ] 18 tasks exist (`T14` retired, `T19` added); `status: ready` for all.
+- [ ] Six per type; nine correct and nine incorrect recommendations.
+- [ ] Two tasks per type per condition and one correct and one incorrect each;
+      a session splits 6/6/6.
 - [ ] Canonical answers independently checked.
 - [ ] Incorrect recommendations are plausible.
 - [ ] Evidence is consistent with the canonical answer.

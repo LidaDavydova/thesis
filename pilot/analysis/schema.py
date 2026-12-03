@@ -149,9 +149,9 @@ def validate(df: pd.DataFrame) -> list[str]:
     if not completed.empty:
         per_condition = completed.groupby(["session_id", "condition"], observed=True).size()
         if not per_condition.empty:
-            # The bank is not divisible by three, so a session's blocks are
-            # uneven by design (five, six and six tasks). Flag only a split that
-            # is more lopsided than one task, which is what the app allows.
+            # The 18-task bank splits evenly, six tasks per condition, so the
+            # expected spread is zero. Flag only a split that is more lopsided
+            # than one task, which still tolerates an uneven bank.
             spread = per_condition.groupby(level="session_id").agg(
                 lambda sizes: sizes.max() - sizes.min()
             )

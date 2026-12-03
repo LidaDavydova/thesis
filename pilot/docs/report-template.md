@@ -35,7 +35,7 @@ Reasons for exclusion:
 
 ## 3. Benchmark balance
 
-- 17 tasks: [yes/no]
+- 18 tasks: [yes/no]
 - Six per type: [yes/no]
 - Nine correct / nine incorrect recommendations: [yes/no]
 - Two per type per condition: [yes/no]

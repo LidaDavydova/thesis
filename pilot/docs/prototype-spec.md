@@ -42,7 +42,7 @@ server:
 
 1. assigns the next sequence in the fixed cyclic order;
 2. computes rotation and condition order;
-3. builds the 17-trial plan;
+3. builds the 18-trial plan;
 4. creates the session and one row per planned trial;
 5. returns the session identifier and first trial.
 

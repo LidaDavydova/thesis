@@ -182,20 +182,21 @@ No aggregate "effort score" is formed. The measures are reported separately.
 
 ### 5.1 Benchmark
 
-- 17 tasks: six `identify_bug`, six `check_spec`, five `select_impl`. Deviation:
-  `T14` was retired without replacement, see `benchmark/benchmark-18-plan.md`.
-- Eight correct and nine incorrect recommendations; three of each per type, except
-  `select_impl`, which has two correct and three incorrect.
+- 18 tasks: six `identify_bug`, six `check_spec`, six `select_impl`. `T14` was
+  retired and `T19` took its slot, see `benchmark/benchmark-18-plan.md`.
+- Nine correct and nine incorrect recommendations; three of each per type.
 - Six task families × three types; each family appears once in each condition
-  (see `../benchmark/task-audit.md` §5).
+  (see `../benchmark/task-audit.md` §5). `T19` is a new family (Lucas numbers),
+  so the audit and its Latin square still need a `T19` row.
 - Difficulty: six low, six medium, six high; descriptive only, never a policy
   input.
 - Two practice trials, not analysed.
 
 ### 5.2 Assignment
 
-Each participant completes all 17 tasks, in blocks of five, six and six. The family ×
-condition assignment is the Latin square in `../benchmark/task-audit.md` §5. Across
+Each participant completes all 18 tasks, in blocks of six. The family × condition
+assignment is the Latin square in `../benchmark/task-audit.md` §5, which still needs
+a `T19` row. Across
 three rotations, every task appears exactly once in every condition. Condition
 order is counterbalanced with six sequences (three rotations × two orderings);
 task order within a block is randomised per participant from the session ID.
@@ -207,8 +208,8 @@ manipulation.
 ### 5.3 Sample
 
 - Target `N = 60` analysable participants (provisional; see §7.5).
-- 17 trials each → up to 1,020 trial records; 340 per condition; about 160 per
-  condition × recommendation correctness (eight of 17 recommendations are correct).
+- 18 trials each → up to 1,080 trial records; 360 per condition; about 180 per
+  condition × recommendation correctness (nine of 18 recommendations are correct).
 - Over-recruit by ~50 % to offset screening failures, no-shows, and withdrawals.
 - No optional stopping and no outcome-dependent extension.
 
@@ -354,7 +355,7 @@ It does **not** estimate the treatment effect and does not test RQ1/RQ2.
 ### 7.2 Sample and data volume
 
 - **12 participants** (minimum), disjoint from the main sample.
-- 17 trials each → **204 trials**; 68 per condition; about 32 per condition ×
+- 18 trials each → **216 trials**; 72 per condition; about 36 per condition ×
   recommendation correctness.
 - Each task seen by 12 participants across rotations.
 - If the confidence distribution is compressed or the safety stratum is empty,
@@ -486,7 +487,7 @@ The simulation is a planning approximation, not the main analysis.
 
 ## 8. Freeze checklist
 
-- [ ] Benchmark: 17 tasks `ready`, two annotators, κ reported, hash recorded.
+- [ ] Benchmark: 18 tasks `ready`, two annotators, κ reported, hash recorded.
 - [ ] Design: 6 families × 3 types; Latin square; `seed --check-only` passes.
 - [ ] τ frozen with the rule and fallback documented.
 - [ ] Examination cutoff frozen.

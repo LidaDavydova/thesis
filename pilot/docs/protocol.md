@@ -36,7 +36,7 @@ are excluded from the main analyses.
 
 ### 3.1 Benchmark
 
-- 17 introductory Python tasks.
+- 18 introductory Python tasks.
 - Six tasks per type: `identify_bug`, `check_spec`, `select_impl`.
 - Two tasks per type per condition.
 - Three correct and three incorrect recommendations per condition.
@@ -45,7 +45,7 @@ are excluded from the main analyses.
 - Two practice trials, not analysed: one with the evidence panel available and
   one with it disabled; no correctness feedback.
 
-Each participant sees all 17 tasks exactly once. Tasks are rotated across
+Each participant sees all 18 tasks exactly once. Tasks are rotated across
 conditions between participants, so a task is not nested in a condition.
 
 ### 3.2 Conditions
@@ -146,7 +146,7 @@ recruitment.
   recommendation, or evidence as intended.
 - Evidence of deliberate random responding. A session is flagged when at least
   two of the following are present:
-  - the 17-trial main block is completed in under 20 minutes;
+  - the 18-trial main block is completed in under 20 minutes;
   - the median decision time is under 5 seconds;
   - all confidence ratings are identical;
   - the same answer option is selected on every trial.
@@ -174,13 +174,13 @@ participants.
 | Welcome and consent | 5 min | Study information, voluntary participation, data handling |
 | Interface introduction | 3 min | Task types, confidence slider, recommendation, evidence panel |
 | Practice | 5 min | Two non-benchmark practice trials; interface feedback only |
-| Main trials | 45–55 min | 17 trials in three condition blocks, breaks between blocks |
+| Main trials | 45–55 min | 18 trials in three condition blocks, breaks between blocks |
 | Questionnaire | 5 min | Clarity, perceived usefulness, strategy, technical issues |
 | Debrief | 5 min | Explanation of conditions, incorrect recommendations, questions |
 
 Total: approximately 60–75 minutes.
 
-Practice uses two tasks that are not in the 17-task benchmark. One trial has the
+Practice uses two tasks that are not in the 18-task benchmark. One trial has the
 evidence panel available; the other has it disabled with the standard message.
 Feedback covers only the interface: answer controls, confidence slider,
 recommendation, evidence panel, and final submission. Correctness feedback is
@@ -335,7 +335,7 @@ pre-specified mixed-effects model with a participant bootstrap.
 
 | Period | Milestone |
 | --- | --- |
-| November 2026 | Complete 17-task benchmark; technical dry run |
+| November 2026 | Complete 18-task benchmark; technical dry run |
 | December 2026 | Fix prototype; freeze software version |
 | January 2027 | Ethics decision; formal pilot; calibration report |
 | January 2027 | Freeze tau, cutoff, exclusion rule, N, and analysis plan |
