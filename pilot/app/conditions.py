@@ -31,8 +31,8 @@ def assign_sequence(session_count: int) -> dict[str, Any]:
 def condition_size_range(n_tasks: int) -> tuple[int, int]:
     """Smallest and largest task count a condition may hold.
 
-    An 18-task bank splits 6/6/6. A bank that is not divisible by three, such as
-    the 17-task bank left after ``T14`` was retired, splits 5/6/6 instead.
+    An 18-task bank splits 6/6/6. A bank whose size is not divisible by three,
+    such as a 17-task bank with one task retired, splits 5/6/6 instead.
     """
     return n_tasks // 3, (n_tasks + 2) // 3
 

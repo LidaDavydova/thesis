@@ -54,6 +54,7 @@ def main() -> int:
     parser.add_argument("--api-key", default=None)
     parser.add_argument("--model", default="Qwen3-8B-Q8_0.gguf")
     parser.add_argument("--model-path", default=None, help="GGUF path used to compute the hash")
+    parser.add_argument("--model-hash", default=None, help="digest to record when the GGUF is not readable locally")
     parser.add_argument("--tasks", required=True, help="comma-separated task ids")
     parser.add_argument("--samples", type=int, default=30)
     parser.add_argument("--temperature", type=float, default=1.0)
@@ -78,7 +79,7 @@ def main() -> int:
         json.loads(args.chat_template_kwargs) if args.chat_template_kwargs else None
     )
 
-    model_hash = sha256_file(Path(args.model_path)) if args.model_path else None
+    model_hash = args.model_hash or (sha256_file(Path(args.model_path)) if args.model_path else None)
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)
 

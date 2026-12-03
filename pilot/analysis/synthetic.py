@@ -47,8 +47,7 @@ def build_tasks() -> list[dict[str, Any]]:
     """The task bank that drives the synthetic export.
 
     Read from the shipped bank (benchmark/tasks and benchmark/design.json) so the
-    synthetic data mirrors the real items instead of an idealised 18-task design:
-    17 tasks, and condition blocks of five, six and six since T14 was retired.
+    synthetic data mirrors the real items: 18 tasks, in condition blocks of six.
     ``pair`` holds the base condition index; the realised condition rotates by it,
     exactly as the app assigns conditions.
     """

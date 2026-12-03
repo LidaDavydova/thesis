@@ -35,8 +35,8 @@ def bank_conditions() -> tuple[int, ...]:
     Read from the shipped bank so the simulation matches the items participants
     actually receive. A task's realised condition is (base + rotation) % 3 and
     rotation crosses tasks with condition across participants, so the base
-    assignment from benchmark/design.json is used. The blocks are uneven (five,
-    six and six tasks) because T14 was retired; see docs/benchmark-spec.md.
+    assignment from benchmark/design.json is used. Each condition holds six of
+    the eighteen tasks; see docs/benchmark-spec.md.
     """
     design = json.loads((BANK_DIR / "design.json").read_text(encoding="utf-8"))
     assignment = design["base_assignment"]

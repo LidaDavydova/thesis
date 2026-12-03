@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Build the 17-task benchmark bank from the accepted MBPP review set.
+"""Build the 18-task benchmark bank from the accepted MBPP review set.
 
 The script is deterministic: it reads ``review_state.json`` and ``mbpp.jsonl``,
 applies the declared mutations, runs every MBPP test, and writes
-``../tasks/T01.json`` ... ``../tasks/T18.json``; ``T14`` is retired and is no
-longer emitted.
+``../tasks/T01.json`` ... ``../tasks/T19.json``; ``T14`` is retired and is no
+longer emitted, ``T19`` replaces it as the sixth ``select_impl`` task.
 
 Recommendations are intentionally left as placeholders.  Run
 ``collect_recommendations.py`` after the Qwen3-8B endpoint is available; that
@@ -220,6 +220,18 @@ TASKS_DESIGN = [
             ("    return res", "    return mid", 1),
             ("        if arr[mid] > x:", "        if arr[mid] >= x:", 1),
         ],
+    },
+    {
+        "id": "T19", "mbpp_id": 389, "type": "select_impl", "difficulty": "low",
+        "title": "The n-th Lucas number",
+        "spec": "Return the n-th Lucas number, where L0 is 2, L1 is 1 and Ln is Ln-1 + Ln-2 for n >= 2.",
+        "correct_position": 4,
+        "variants": [
+            ("        return 2", "        return 3", 1),
+            ("        return 1", "        return 2", 1),
+            ("find_lucas(n - 1) + find_lucas(n - 2)", "find_lucas(n - 1) + find_lucas(n - 1)", 1),
+        ],
+        "why": "Candidate D is the upstream recursion; each distractor changes one base case or the recurrence step.",
     },
 ]
 
@@ -675,10 +687,11 @@ def response_schema(kind: str) -> dict:
     }
 
 
-# ``T14`` (MBPP 41, "Filtering even numbers") was retired as non-discriminating
-# and was not replaced, so the bank is 17 tasks and is deliberately unbalanced.
-EXPECTED_TYPE_COUNTS = {"identify_bug": 6, "check_spec": 6, "select_impl": 5}
-EXPECTED_DIFFICULTY_COUNTS = {"low": 5, "medium": 6, "high": 6}
+# ``T14`` (MBPP 41, "Filtering even numbers") was retired as non-discriminating;
+# ``T19`` (MBPP 389) took its slot, so the bank is again six tasks per type and
+# six per difficulty.
+EXPECTED_TYPE_COUNTS = {"identify_bug": 6, "check_spec": 6, "select_impl": 6}
+EXPECTED_DIFFICULTY_COUNTS = {"low": 6, "medium": 6, "high": 6}
 
 
 def validate_design(designs: list[dict], accepted: set[int]) -> None:

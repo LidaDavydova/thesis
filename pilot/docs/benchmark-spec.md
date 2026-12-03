@@ -1,6 +1,6 @@
 # Benchmark specification
 
-The benchmark is the fixed set of 17 introductory Python tasks used in the
+The benchmark is the fixed set of 18 introductory Python tasks used in the
 calibration pilot and the main experiment. It is designed so that task type,
 recommendation correctness, difficulty, and condition are balanced.
 
@@ -51,19 +51,17 @@ Canonical answer: the candidate identifier. No partial credit.
 
 ### 2.1 Balance
 
-Deviation in force since 2026-11-30: `T14` was retired without replacement, so the
-bank is 17 tasks, `select_impl` has five, and a session splits 5/6/6 over the three
-conditions. The `select_impl` cell based at condition `none` holds the single task
-`T13`. See the deviation note in `benchmark/benchmark-18-plan.md`; the validator and
-the app accept a condition size of `n//3` to `ceil(n/3)`.
+The `T14` deviation that was in force from 2026-11-30 is closed: `T14` was retired
+and `T19` took its slot on 2026-12-03, so the bank is 18 tasks, `select_impl` has
+six, and a session splits 6/6/6 over the three conditions. See
+`benchmark/benchmark-18-plan.md`; the validator and the app accept a condition size
+of `n//3` to `ceil(n/3)`, which for 18 tasks is exactly six.
 
-- 17 tasks: six `identify_bug`, six `check_spec`, five `select_impl`.
-- Eight correct and nine incorrect recommendations.
-- Three correct and three incorrect recommendations per type, except `select_impl`,
-  which has two correct and three incorrect.
-- Two tasks per type per condition, except the `select_impl` cell based at `none`.
-- One correct and one incorrect recommendation per type per condition, except that
-  same cell, which holds only the incorrect `T13`.
+- 18 tasks: six `identify_bug`, six `check_spec`, six `select_impl`.
+- Nine correct and nine incorrect recommendations.
+- Three correct and three incorrect recommendations per type.
+- Two tasks per type per condition.
+- One correct and one incorrect recommendation per type per condition.
 
 ### 2.2 Task table
 
@@ -82,16 +80,17 @@ the app accept a condition size of `n//3` to `ceil(n/3)`.
 | T11 | check_spec | medium | incorrect | adaptive |
 | T12 | check_spec | high | correct | adaptive |
 | T13 | select_impl | low | incorrect | none |
-| T15 | select_impl | low | correct | static |
+| T15 | select_impl | low | correct | none |
 | T16 | select_impl | medium | incorrect | static |
-| T17 | select_impl | low | correct | adaptive |
+| T17 | select_impl | low | correct | static |
 | T18 | select_impl | high | incorrect | adaptive |
+| T19 | select_impl | low | correct | adaptive |
 
 Base-condition pairs, correct recommendation first:
 
-- `none`: T01+T04, T08+T07, T13 alone
-- `static`: T02+T05, T10+T09, T15+T16
-- `adaptive`: T03+T06, T12+T11, T17+T18
+- `none`: T01+T04, T08+T07, T15+T13
+- `static`: T02+T05, T10+T09, T17+T16
+- `adaptive`: T03+T06, T12+T11, T19+T18
 
 The realised condition is `(base + rotation) % 3`, with three rotations. The
 within-condition task order is shuffled per session.
@@ -108,10 +107,10 @@ answer, not by how long the code is.
 | High | Multiple concepts or edge cases; the code or specification requires careful tracing; plausible distractors |
 
 `identify_bug` has two low, two medium and two high tasks. `check_spec` has three
-medium and three high tasks, and `select_impl` has three low, one medium and one
-high: the bank never carried a low `check_spec`, and retiring `T14` removed one low
-`select_impl`. Do not change difficulty after the pilot without recording it as a
-deviation.
+medium and three high tasks, and `select_impl` has four low, one medium and one
+high: the bank never carried a low `check_spec`, and `T19` took the low
+`select_impl` slot left by the retired `T14`. Do not change difficulty after the
+pilot without recording it as a deviation.
 
 ## 4. Code and prompts
 
@@ -236,11 +235,9 @@ The JSON Schema is `../benchmark/schema.json`.
 
 ## 9. Quality checks before the pilot
 
-- [ ] 17 tasks exist and validate: 6 `identify_bug`, 6 `check_spec`, 5 `select_impl`.
-- [ ] 8 correct and 9 incorrect recommendations; 3 correct and 3 incorrect per type,
-  except `select_impl`, which has 2 correct and 3 incorrect.
-- [ ] 2 per type per condition, 1 correct and 1 incorrect each, except the
-  `select_impl` cell based at `none`, which holds only the incorrect `T13`.
+- [ ] 18 tasks exist and validate: 6 `identify_bug`, 6 `check_spec`, 6 `select_impl`.
+- [ ] 9 correct and 9 incorrect recommendations; 3 correct and 3 incorrect per type.
+- [ ] 2 per type per condition, 1 correct and 1 incorrect each.
 - [ ] All canonical answers verified by execution or a formal check.
 - [ ] All incorrect recommendations are plausible.
 - [ ] All evidence is consistent with the canonical answer.

@@ -82,7 +82,7 @@
     "plausibility": null,
     "annotator_1": null,
     "annotator_2": null,
-    "notes": "Adapted from MBPP task_id 126. The original range omits min(a,b); the corrected candidate includes it, and the test (4,8) separates them. Recommendation selected from offline Qwen3-8B samples; correctness is analysis-only. Recommendation selected from offline Qwen3-8B samples; correctness is analysis-only."
+    "notes": "Adapted from MBPP task_id 126. The original range omits min(a,b); the corrected candidate includes it, and the test (4,8) separates them. Recommendation selected from offline Qwen3-8B samples; correctness is analysis-only."
   },
   "flags": {
     "model_seeded": false,

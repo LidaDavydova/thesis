@@ -103,6 +103,35 @@ server. The GPU paths were not usable: the 8.7 GB Q8 file does not fit the 8 GB
 GTX 1070, and a CUDA context in these builds aborts in `cublasCreate_v2` because
 `ulimit -l` is 8 MiB, hard. The V100, which the gateway needs, was left alone.
 
+**Collecting for `T19` (2026-12-03):** `T19` joined after the frozen archive was
+closed, so its samples went to `recommendations_extra.jsonl` through
+`resample_attempt.py`, and the selection reads that file on request with
+`--include-extra`. The `qwen3-8b-q8_0` slot registered in `llama-swap` on the
+thesis server was not usable: its dispatch points at a deleted build
+(`build-1070-v100-moecache/bin/llama-server`), and the copies under
+`/mnt/models/build-cuda_llamacpp/` are non-executable stubs. `llama.cpp` commit
+`45b8962` was therefore built from source in `~/src/llama.cpp` on the same host
+(`-DGGML_CUDA=OFF -DLLAMA_CURL=OFF`) and served CPU-only, matching the frozen
+settings:
+
+```bash
+ssh -fN -p 3030 -L 18199:127.0.0.1:18199 admin@<thesis-server>
+llama-server -m /mnt/raid/llm-cache/qwen3-8b-q8_0/Qwen3-8B-Q8_0.gguf \
+    --jinja -fa off -t 16 -c 8192 -b 512 -ub 256 --no-warmup \
+    --host 127.0.0.1 --port 18199
+python3 pilot/benchmark/mbpp/resample_attempt.py \
+    --endpoint http://127.0.0.1:18199/v1/chat/completions \
+    --model qwen3-8b-q8_0 \
+    --model-hash 408b955510e196121c1c375201744783b5c9a43c7956d73fc78df54c66e883d6 \
+    --tasks T19 --samples 15 --temperature 0.7 \
+    --chat-template-kwargs '{"enable_thinking": false}'
+```
+
+The GGUF on the host is served through a symlink, so `--model-path` cannot hash it
+locally and the digest is passed with `--model-hash`; it equals the frozen
+`model_hash`. All fifteen answers chose the canonical candidate, which restored the
+third correct `select_impl` recommendation and the 6/6/6 split over conditions.
+
 **Replacement attempt:** Replacing the four perturbations with genuine errors is
 not possible with the frozen Qwen3-8B snapshot. In the original run at
 temperature 0.7 all fifteen samples for T05, T13, T16 and T18 chose the correct

@@ -46,6 +46,7 @@ HERE = Path(__file__).resolve().parent
 BENCHMARK = HERE.parent
 TASKS = BENCHMARK / "tasks"
 RAW = HERE / "recommendations_raw.jsonl"
+EXTRA = HERE / "recommendations_extra.jsonl"
 SELECTION = HERE / "recommendations_selection.json"
 DESIGN = BENCHMARK / "design.json"
 
@@ -258,13 +259,24 @@ def collect(args, tasks: list[dict] | None = None) -> None:
     print(f"wrote {total} samples to {RAW}")
 
 
-def load_raw() -> list[dict]:
+def load_raw(extra: Path | None = None) -> list[dict]:
+    """Read the frozen archive, optionally followed by the extra archive.
+
+    ``recommendations_raw.jsonl`` is frozen provenance and is never rewritten.
+    Re-sampling and newly added tasks append to ``recommendations_extra.jsonl``
+    (see ``resample_attempt.py``); pass ``extra`` when selection has to see
+    those records as well.
+    """
     if not RAW.exists():
         raise SystemExit(f"raw recommendation file not found: {RAW}")
+    paths = [RAW]
+    if extra is not None and extra.exists():
+        paths.append(extra)
     records = []
-    for line in RAW.read_text(encoding="utf-8").splitlines():
-        if line.strip():
-            records.append(json.loads(line))
+    for path in paths:
+        for line in path.read_text(encoding="utf-8").splitlines():
+            if line.strip():
+                records.append(json.loads(line))
     return records
 
 
@@ -304,9 +316,9 @@ def choose_answers(tasks: list[dict], records: list[dict], perturbations: dict[s
 
     # Backtracking over tasks with pruning on the remaining correct capacity.
     task_list = list(tasks)
-    # T14 was retired without replacement, so select_impl supplies two correct
-    # recommendations instead of three; the bank is deliberately unbalanced.
-    need = {"identify_bug": 3, "check_spec": 3, "select_impl": 2}
+    # Three correct recommendations per type, i.e. nine correct and nine
+    # incorrect across the 18-task bank.
+    need = {"identify_bug": 3, "check_spec": 3, "select_impl": 3}
     assignment: dict[str, dict] = {}
     order = sorted(task_list, key=lambda task: (len(options[task["id"]]["correct"]) == 0, task["id"]))
 
@@ -460,6 +472,7 @@ def main() -> int:
     parser.add_argument("--timeout", type=float, default=900)
     parser.add_argument("--dry-run", action="store_true", help="print prompts and exit")
     parser.add_argument("--select-only", action="store_true", help="reuse recommendations_raw.jsonl")
+    parser.add_argument("--include-extra", action="store_true", help=f"also read {EXTRA.name} when selecting")
     parser.add_argument("--allow-perturbation", action="store_true", help="permit documented perturbations when sampling cannot balance")
     parser.add_argument("--write", action="store_true", help="write recommendations and design.json")
     args = parser.parse_args()
@@ -484,7 +497,7 @@ def main() -> int:
     if not args.select_only:
         collect(args, tasks)
 
-    records = load_raw()
+    records = load_raw(extra=EXTRA if args.include_extra else None)
     if args.model_hash is None and args.model_path:
         args.model_hash = sha256_file(Path(args.model_path))
     perturbations = load_perturbations() if args.allow_perturbation else {}
