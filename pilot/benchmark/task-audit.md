@@ -251,3 +251,37 @@ python -m pilot.analysis.report --input pilot/data/synthetic.csv \
 
 The benchmark is frozen only when the seed check passes, the annotation record
 is complete, and the design file reproduces the balance table.
+
+## 7. Addendum: the bank on 2026-12-03
+
+Dated note, not a re-audit. The findings above keep their 7 November verdict; only
+the ones named here are affected by what changed since.
+
+- **Bank size.** `T14` was retired on 2026-11-30 as non-discriminating, which left
+  17 tasks with an unpaired `select_impl` cell. `T19` (MBPP 389, "The n-th Lucas
+  number", `select_impl`, low, correct recommendation chosen from fifteen samples of
+  the frozen Qwen3-8B snapshot, archived in `mbpp/recommendations_extra.jsonl`) was
+  added on 2026-12-03. The bank is 18 again: six tasks per type, six per difficulty,
+  nine correct against nine incorrect recommendations.
+- **§5 as written cannot be adopted.** Its `F4` `static` cell named `T14`, and `T19`
+  is a new family with no typed siblings, so no six-family × three-type square
+  exists over the current bank without retyping tasks. `design.json` never
+  implemented §5: it pairs one correct and one incorrect recommendation per type in
+  each condition (`none`: T01+T04, T08+T07, T15+T13; `static`: T02+T05, T10+T09,
+  T17+T16; `adaptive`: T03+T06, T12+T11, T19+T18). Whether family is still
+  confounded with condition (§2, B4) was not re-checked here, and cannot be until the
+  task files carry a `family` field.
+- **§2 B1 stands.** All 18 tasks are `draft` with `flags.needs_review: true`; `T19`
+  enters the same two-annotator check as the rest.
+- **§3 M2 is closed** for what this audit asked for. Every recommendation records
+  `model` and `model_hash`, and the raw model outputs are archived in
+  `mbpp/recommendations_raw.jsonl` and `mbpp/recommendations_extra.jsonl`. The
+  snapshot digest is `408b955510e196121c1c375201744783b5c9a43c7956d73fc78df54c66e883d6`.
+  `model_revision` stays null: the snapshot is pinned by digest, not by a revision.
+- **§3 M1 stands.** Four incorrect recommendations are still model-seeded — `T05`,
+  `T13`, `T16`, `T18` — and documented in `mbpp/perturbations.json`.
+  `docs/candidate_shortlist.md` is the route to genuine ones.
+- **§3 M5 stands.** `recommendation.text` is still a researcher rendering of the
+  parsed answer (`render_text` in `mbpp/collect_recommendations.py`);
+  `recommendation.structured` is what the model returned.
+- The §6 fix list still applies, now to all 18 tasks.
