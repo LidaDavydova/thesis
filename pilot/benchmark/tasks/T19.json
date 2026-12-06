@@ -22,38 +22,10 @@
   ],
   "evidence": [
     {
-      "kind": "execution_table",
-      "title": "Candidate return values on example inputs",
-      "body": "Each candidate was executed on the same calls. The table shows the returned value; compare it with the specification.\n\nTest 1: find_lucas(0)\nTest 2: find_lucas(1)",
-      "table": {
-        "columns": [
-          "Candidate",
-          "Test 1",
-          "Test 2"
-        ],
-        "rows": [
-          [
-            "A",
-            "3",
-            "1"
-          ],
-          [
-            "B",
-            "2",
-            "2"
-          ],
-          [
-            "C",
-            "2",
-            "1"
-          ],
-          [
-            "D",
-            "2",
-            "1"
-          ]
-        ]
-      },
+      "kind": "test_plan",
+      "title": "Tests with expected results",
+      "body": "These tests check the specification. No candidate has been run\nfor you: work out which candidates pass every test.\n\nTest 1: find_lucas(0)\nExpected: 2\nTest 2: find_lucas(1)\nExpected: 1",
+      "table": null,
       "decisiveness": "partial"
     }
   ],

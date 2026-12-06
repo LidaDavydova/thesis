@@ -33,9 +33,9 @@ remapping can occur.
 
 Each task carries a list of verification artifacts. An artifact has:
 
-- `kind`: `test`, `trace`, `spec_case`, or `execution_table`;
+- `kind`: `test`, `trace`, `spec_case`, or `test_plan`;
 - `title`, `body`: rendered in the evidence panel;
-- `table`: optional `{columns, rows}` for execution tables;
+- `table`: optional `{columns, rows}` for execution artifacts;
 - `decisiveness`: `partial` or `decisive`, used only in exploratory analysis.
 
 Evidence is derived from the task specification and reference answer, never

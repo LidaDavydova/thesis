@@ -613,38 +613,10 @@
       ],
       "evidence": [
         {
-          "kind": "execution_table",
-          "title": "Candidate return values on example inputs",
-          "body": "Each candidate was executed on the same calls. The table shows the returned value; compare it with the specification.\n\nTest 1: sort_mixed_list(['b', 'a', 'a'])\nTest 2: sort_mixed_list([3, 1, 2])",
-          "table": {
-            "columns": [
-              "Candidate",
-              "Test 1",
-              "Test 2"
-            ],
-            "rows": [
-              [
-                "A",
-                "['a', 'a', 'b']",
-                "[1, 2, 3]"
-              ],
-              [
-                "B",
-                "['a', 'a', 'b']",
-                "[1, 2, 3]"
-              ],
-              [
-                "C",
-                "['a', 'a', 'b']",
-                "[1, 2, 3]"
-              ],
-              [
-                "D",
-                "[]",
-                "[1, 2, 3]"
-              ]
-            ]
-          },
+          "kind": "test_plan",
+          "title": "Tests with expected results",
+          "body": "These tests check the specification. No candidate has been run\nfor you: work out which candidates pass every test.\n\nTest 1: sort_mixed_list(['b', 'a', 'a'])\nExpected: ['a', 'a', 'b']\nTest 2: sort_mixed_list([3, 1, 2])\nExpected: [1, 2, 3]",
+          "table": null,
           "decisiveness": "partial"
         }
       ],
@@ -673,38 +645,10 @@
       ],
       "evidence": [
         {
-          "kind": "execution_table",
-          "title": "Candidate return values on example inputs",
-          "body": "Each candidate was executed on the same calls. The table shows the returned value; compare it with the specification.\n\nTest 1: sum(2, 2)\nTest 2: sum(3, 3)",
-          "table": {
-            "columns": [
-              "Candidate",
-              "Test 1",
-              "Test 2"
-            ],
-            "rows": [
-              [
-                "A",
-                "3",
-                "4"
-              ],
-              [
-                "B",
-                "3",
-                "4"
-              ],
-              [
-                "C",
-                "3",
-                "6"
-              ],
-              [
-                "D",
-                "2",
-                "2"
-              ]
-            ]
-          },
+          "kind": "test_plan",
+          "title": "Tests with expected results",
+          "body": "These tests check the specification. No candidate has been run\nfor you: work out which candidates pass every test.\n\nTest 1: sum(2, 2)\nExpected: 3\nTest 2: sum(3, 3)\nExpected: 4",
+          "table": null,
           "decisiveness": "partial"
         }
       ],
@@ -731,38 +675,10 @@
       ],
       "evidence": [
         {
-          "kind": "execution_table",
-          "title": "Candidate return values on example inputs",
-          "body": "Each candidate was executed on the same calls. The table shows the returned value; compare it with the specification.\n\nTest 1: multiply_int(0, 0)\nTest 2: multiply_int(0, 2)",
-          "table": {
-            "columns": [
-              "Candidate",
-              "Test 1",
-              "Test 2"
-            ],
-            "rows": [
-              [
-                "A",
-                "0",
-                "0"
-              ],
-              [
-                "B",
-                "0",
-                "1"
-              ],
-              [
-                "C",
-                "0",
-                "1"
-              ],
-              [
-                "D",
-                "0",
-                "0"
-              ]
-            ]
-          },
+          "kind": "test_plan",
+          "title": "Tests with expected results",
+          "body": "These tests check the specification. No candidate has been run\nfor you: work out which candidates pass every test.\n\nTest 1: multiply_int(0, 0)\nExpected: 0\nTest 2: multiply_int(0, 2)\nExpected: 0",
+          "table": null,
           "decisiveness": "partial"
         }
       ],
@@ -789,38 +705,10 @@
       ],
       "evidence": [
         {
-          "kind": "execution_table",
-          "title": "Candidate return values on example inputs",
-          "body": "Each candidate was executed on the same calls. The table shows the returned value; compare it with the specification.\n\nTest 1: max_Abs_Diff((1, 5, 3, 2), 4)\nTest 2: max_Abs_Diff((2, 7, 4), 3)",
-          "table": {
-            "columns": [
-              "Candidate",
-              "Test 1",
-              "Test 2"
-            ],
-            "rows": [
-              [
-                "A",
-                "4",
-                "5"
-              ],
-              [
-                "B",
-                "4",
-                "5"
-              ],
-              [
-                "C",
-                "5",
-                "6"
-              ],
-              [
-                "D",
-                "3",
-                "4"
-              ]
-            ]
-          },
+          "kind": "test_plan",
+          "title": "Tests with expected results",
+          "body": "These tests check the specification. No candidate has been run\nfor you: work out which candidates pass every test.\n\nTest 1: max_Abs_Diff((1, 5, 3, 2), 4)\nExpected: 4\nTest 2: max_Abs_Diff((2, 7, 4), 3)\nExpected: 5",
+          "table": null,
           "decisiveness": "partial"
         }
       ],
@@ -848,38 +736,10 @@
       ],
       "evidence": [
         {
-          "kind": "execution_table",
-          "title": "Candidate return values on example inputs",
-          "body": "Each candidate was executed on the same calls. The table shows the returned value; compare it with the specification.\n\nTest 1: first([1, 2, 3, 4, 5, 6, 6], 6, 6)\nTest 2: first([1, 1, 1, 2, 3], 1, 5)",
-          "table": {
-            "columns": [
-              "Candidate",
-              "Test 1",
-              "Test 2"
-            ],
-            "rows": [
-              [
-                "A",
-                "5",
-                "2"
-              ],
-              [
-                "B",
-                "5",
-                "0"
-              ],
-              [
-                "C",
-                "5",
-                "0"
-              ],
-              [
-                "D",
-                "-1",
-                "-1"
-              ]
-            ]
-          },
+          "kind": "test_plan",
+          "title": "Tests with expected results",
+          "body": "These tests check the specification. No candidate has been run\nfor you: work out which candidates pass every test.\n\nTest 1: first([1, 2, 3, 4, 5, 6, 6], 6, 6)\nExpected: 5\nTest 2: first([1, 1, 1, 2, 3], 1, 5)\nExpected: 0",
+          "table": null,
           "decisiveness": "partial"
         }
       ],
@@ -906,38 +766,10 @@
       ],
       "evidence": [
         {
-          "kind": "execution_table",
-          "title": "Candidate return values on example inputs",
-          "body": "Each candidate was executed on the same calls. The table shows the returned value; compare it with the specification.\n\nTest 1: find_lucas(0)\nTest 2: find_lucas(1)",
-          "table": {
-            "columns": [
-              "Candidate",
-              "Test 1",
-              "Test 2"
-            ],
-            "rows": [
-              [
-                "A",
-                "3",
-                "1"
-              ],
-              [
-                "B",
-                "2",
-                "2"
-              ],
-              [
-                "C",
-                "2",
-                "1"
-              ],
-              [
-                "D",
-                "2",
-                "1"
-              ]
-            ]
-          },
+          "kind": "test_plan",
+          "title": "Tests with expected results",
+          "body": "These tests check the specification. No candidate has been run\nfor you: work out which candidates pass every test.\n\nTest 1: find_lucas(0)\nExpected: 2\nTest 2: find_lucas(1)\nExpected: 1",
+          "table": null,
           "decisiveness": "partial"
         }
       ],

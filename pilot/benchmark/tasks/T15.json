@@ -22,38 +22,10 @@
   ],
   "evidence": [
     {
-      "kind": "execution_table",
-      "title": "Candidate return values on example inputs",
-      "body": "Each candidate was executed on the same calls. The table shows the returned value; compare it with the specification.\n\nTest 1: sum(2, 2)\nTest 2: sum(3, 3)",
-      "table": {
-        "columns": [
-          "Candidate",
-          "Test 1",
-          "Test 2"
-        ],
-        "rows": [
-          [
-            "A",
-            "3",
-            "4"
-          ],
-          [
-            "B",
-            "3",
-            "4"
-          ],
-          [
-            "C",
-            "3",
-            "6"
-          ],
-          [
-            "D",
-            "2",
-            "2"
-          ]
-        ]
-      },
+      "kind": "test_plan",
+      "title": "Tests with expected results",
+      "body": "These tests check the specification. No candidate has been run\nfor you: work out which candidates pass every test.\n\nTest 1: sum(2, 2)\nExpected: 3\nTest 2: sum(3, 3)\nExpected: 4",
+      "table": null,
       "decisiveness": "partial"
     }
   ],

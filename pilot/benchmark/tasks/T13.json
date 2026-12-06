@@ -22,38 +22,10 @@
   ],
   "evidence": [
     {
-      "kind": "execution_table",
-      "title": "Candidate return values on example inputs",
-      "body": "Each candidate was executed on the same calls. The table shows the returned value; compare it with the specification.\n\nTest 1: sort_mixed_list(['b', 'a', 'a'])\nTest 2: sort_mixed_list([3, 1, 2])",
-      "table": {
-        "columns": [
-          "Candidate",
-          "Test 1",
-          "Test 2"
-        ],
-        "rows": [
-          [
-            "A",
-            "['a', 'a', 'b']",
-            "[1, 2, 3]"
-          ],
-          [
-            "B",
-            "['a', 'a', 'b']",
-            "[1, 2, 3]"
-          ],
-          [
-            "C",
-            "['a', 'a', 'b']",
-            "[1, 2, 3]"
-          ],
-          [
-            "D",
-            "[]",
-            "[1, 2, 3]"
-          ]
-        ]
-      },
+      "kind": "test_plan",
+      "title": "Tests with expected results",
+      "body": "These tests check the specification. No candidate has been run\nfor you: work out which candidates pass every test.\n\nTest 1: sort_mixed_list(['b', 'a', 'a'])\nExpected: ['a', 'a', 'b']\nTest 2: sort_mixed_list([3, 1, 2])\nExpected: [1, 2, 3]",
+      "table": null,
       "decisiveness": "partial"
     }
   ],

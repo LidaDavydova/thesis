@@ -155,11 +155,13 @@ Evidence is shown in a panel when verification is available. Supported kinds:
 | `test` | `identify_bug` only: a small test case, expected output, and observed output |
 | `trace` | `identify_bug` only: per-line variable updates for the counterexample call |
 | `spec_case` | `check_spec`: example calls and the values the implementation returned, without a verdict |
-| `execution_table` | `select_impl`: candidate-by-call return values, without a pass/fail column |
+| `test_plan` | `select_impl`: declared calls with their expected values, no candidate results — the participant runs each candidate mentally |
 
-Evidence for `check_spec` and `select_impl` reports observations, not verdicts.
-Do not show `PASS`/`FAIL`, `expected`, or `actual` for these types: the
-participant must compare the returned values with the specification. Only
+Evidence for `check_spec` reports observations, not verdicts; do not show
+`PASS`/`FAIL`, `expected`, or `actual` for it: the participant must compare
+the returned values with the specification. `select_impl` shows no
+observations at all: its `test_plan` states spec-derived expectations, and the
+participant derives each candidate's behaviour from the code. Only
 `identify_bug` may show an expected/actual mismatch, because a failing assertion
 exposes the defect but does not localise the faulty line. Passing tests are
 listed as the executed assertions, without `PASS`/`FAIL` labels. A buggy

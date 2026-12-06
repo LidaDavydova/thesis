@@ -497,30 +497,27 @@ def evidence_for(kind: str, results: list[dict],
                  trace: list[list[str]] | None = None):
     if kind == "select_impl":
         # ``candidate_results`` here holds the display calls, not the scoring
-        # suite: the table must narrow the field without determining it, so it
-        # never shows a call on which the canonical candidate and every
-        # distractor can be told apart (see the display checks in build_one).
+        # suite.  The evidence is a test plan: the calls and their expected
+        # values, never the candidates' actual returns.  Using the plan means
+        # running each candidate mentally; the display checks in build_one
+        # keep the plan consistent for at least two candidates, so it cannot
+        # decide the answer on its own.
         assert candidate_results is not None
         display = list(candidate_results.values())[0]
-        test_labels = [f"Test {index + 1}" for index in range(len(display))]
-        rows = []
-        for candidate, outcome in candidate_results.items():
-            row = [candidate]
-            row.extend(format_value(item["actual"]) for item in outcome)
-            rows.append(row)
-        body = "Each candidate was executed on the same calls. The table shows the "
-        body += "returned value; compare it with the specification.\n\n"
+        lines = [
+            "These tests check the specification. No candidate has been run",
+            "for you: work out which candidates pass every test.",
+            "",
+        ]
         for index, result in enumerate(display, start=1):
-            body += f"Test {index}: {call_of(result['test'])}\n"
+            lines.append(f"Test {index}: {call_of(result['test'])}")
+            lines.append(f"Expected: {format_value(result['expected'])}")
         return [
             {
-                "kind": "execution_table",
-                "title": "Candidate return values on example inputs",
-                "body": body.strip(),
-                "table": {
-                    "columns": ["Candidate", *test_labels],
-                    "rows": rows,
-                },
+                "kind": "test_plan",
+                "title": "Tests with expected results",
+                "body": "\n".join(lines),
+                "table": None,
                 "decisiveness": "partial",
             }
         ]
@@ -659,10 +656,10 @@ def build_one(design: dict, pool: dict[int, dict]) -> tuple[dict, dict]:
         canonical = {"candidate": passing[0]}
         results = candidate_results[passing[0]]
 
-        # The evidence table runs only the declared ``display`` calls.  They
-        # must keep the canonical candidate plus at least one distractor
-        # indistinguishable (the table cannot decide the answer on its own)
-        # while still eliminating at least one distractor (the table stays
+        # The evidence test plan runs only the declared ``display`` calls.
+        # They must keep the canonical candidate plus at least one distractor
+        # indistinguishable (the plan cannot decide the answer on its own)
+        # while still eliminating at least one distractor (the plan stays
         # informative).  A scoring test on which only the canonical candidate
         # agrees with the specification would leak the answer, so display
         # calls are declared separately from the scoring suite.
