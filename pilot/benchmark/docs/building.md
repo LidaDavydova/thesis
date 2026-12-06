@@ -22,7 +22,11 @@ Every mutation is declared in `build_tasks.py` with a reason. The builder
 executes the original MBPP tests against every generated implementation,
 computes the canonical answer, and refuses to write a task set unless every
 `select_impl` has exactly one passing candidate and every bug/non-compliance is
-reproducible.
+reproducible.  The `select_impl` evidence table shows only the declared
+`display` calls, never the scoring suite: the builder requires the table to
+keep the canonical candidate and at least one distractor indistinguishable
+while still eliminating at least one, so no execution table hands out the
+answer (see the M4 note in `../task-audit.md`).
 
 > `build_tasks.py --write` recreates the task files from scratch, resets
 > annotations to `null`, and returns every task to `draft`. Run it **before**

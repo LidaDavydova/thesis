@@ -163,6 +163,10 @@ TASKS_DESIGN = [
             ("    return int_part + str_part", "    return sorted(mixed_list)", 1),
             ("    return int_part + str_part", "    return int_part", 1),
         ],
+        "display": [
+            "assert sort_mixed_list(['b', 'a', 'a']) == ['a', 'a', 'b']",
+            "assert sort_mixed_list([3, 1, 2]) == [1, 2, 3]",
+        ],
     },
     {
         "id": "T15", "mbpp_id": 126, "type": "select_impl", "difficulty": "low",
@@ -181,6 +185,10 @@ TASKS_DESIGN = [
             ("        if (a % i == 0 and b % i == 0):", "        if (i % 2 == 0):", 1),
         ],
         "why": "The original range omits min(a,b); the corrected candidate includes it, and the test (4,8) separates them.",
+        "display": [
+            "assert sum(2, 2) == 3",
+            "assert sum(3, 3) == 4",
+        ],
     },
     {
         "id": "T16", "mbpp_id": 127, "type": "select_impl", "difficulty": "medium",
@@ -192,6 +200,10 @@ TASKS_DESIGN = [
             ("        return x + multiply_int(x, y - 1)", "        return x + 1 + multiply_int(x, y - 1)", 1),
             ("        return x + multiply_int(x, y - 1)", "        return multiply_int(x, y - 1) + 1", 1),
         ],
+        "display": [
+            "assert multiply_int(0, 0) == 0",
+            "assert multiply_int(0, 2) == 0",
+        ],
     },
     {
         "id": "T17", "mbpp_id": 145, "type": "select_impl", "difficulty": "low",
@@ -202,6 +214,10 @@ TASKS_DESIGN = [
             ("    return (maxEle - minEle)", "    return (maxEle - arr[0])", 1),
             ("    return (maxEle - minEle)", "    return (maxEle - minEle + 1)", 1),
             ("    return (maxEle - minEle)", "    return (maxEle - minEle - 1)", 1),
+        ],
+        "display": [
+            "assert max_Abs_Diff((1, 5, 3, 2), 4) == 4",
+            "assert max_Abs_Diff((2, 7, 4), 3) == 5",
         ],
     },
     {
@@ -220,6 +236,10 @@ TASKS_DESIGN = [
             ("    return res", "    return mid", 1),
             ("        if arr[mid] > x:", "        if arr[mid] >= x:", 1),
         ],
+        "display": [
+            "assert first([1, 2, 3, 4, 5, 6, 6], 6, 6) == 5",
+            "assert first([1, 1, 1, 2, 3], 1, 5) == 0",
+        ],
     },
     {
         "id": "T19", "mbpp_id": 389, "type": "select_impl", "difficulty": "low",
@@ -232,6 +252,10 @@ TASKS_DESIGN = [
             ("find_lucas(n - 1) + find_lucas(n - 2)", "find_lucas(n - 1) + find_lucas(n - 1)", 1),
         ],
         "why": "Candidate D is the upstream recursion; each distractor changes one base case or the recurrence step.",
+        "display": [
+            "assert find_lucas(0) == 2",
+            "assert find_lucas(1) == 1",
+        ],
     },
 ]
 
@@ -472,8 +496,13 @@ def evidence_for(kind: str, results: list[dict],
                  candidate_results: dict[str, list[dict]] | None = None,
                  trace: list[list[str]] | None = None):
     if kind == "select_impl":
+        # ``candidate_results`` here holds the display calls, not the scoring
+        # suite: the table must narrow the field without determining it, so it
+        # never shows a call on which the canonical candidate and every
+        # distractor can be told apart (see the display checks in build_one).
         assert candidate_results is not None
-        test_labels = [f"Test {index + 1}" for index in range(len(results))]
+        display = list(candidate_results.values())[0]
+        test_labels = [f"Test {index + 1}" for index in range(len(display))]
         rows = []
         for candidate, outcome in candidate_results.items():
             row = [candidate]
@@ -481,7 +510,7 @@ def evidence_for(kind: str, results: list[dict],
             rows.append(row)
         body = "Each candidate was executed on the same calls. The table shows the "
         body += "returned value; compare it with the specification.\n\n"
-        for index, result in enumerate(results, start=1):
+        for index, result in enumerate(display, start=1):
             body += f"Test {index}: {call_of(result['test'])}\n"
         return [
             {
@@ -629,7 +658,30 @@ def build_one(design: dict, pool: dict[int, dict]) -> tuple[dict, dict]:
             raise ValueError(f"{design['id']}: expected exactly one passing candidate, got {passing}")
         canonical = {"candidate": passing[0]}
         results = candidate_results[passing[0]]
-        evidence = evidence_for(kind, results, candidate_results)
+
+        # The evidence table runs only the declared ``display`` calls.  They
+        # must keep the canonical candidate plus at least one distractor
+        # indistinguishable (the table cannot decide the answer on its own)
+        # while still eliminating at least one distractor (the table stays
+        # informative).  A scoring test on which only the canonical candidate
+        # agrees with the specification would leak the answer, so display
+        # calls are declared separately from the scoring suite.
+        display = [test.strip() for test in design.get("display", [])]
+        if not display:
+            raise ValueError(f"{design['id']}: select_impl needs display calls")
+        display_results = {
+            label: run_tests(source, display, row.get("test_setup_code", ""))
+            for label, source in zip(labels, [candidate["code"] for candidate in candidates])
+        }
+        survivors = [label for label, outcome in display_results.items()
+                     if all(item["passed"] for item in outcome)]
+        if passing[0] not in survivors:
+            raise ValueError(f"{design['id']}: canonical candidate fails a display call")
+        if len(survivors) < 2:
+            raise ValueError(f"{design['id']}: display calls decide the answer (survivors {survivors})")
+        if len(survivors) == len(labels):
+            raise ValueError(f"{design['id']}: display calls eliminate no candidate")
+        evidence = evidence_for(kind, results, display_results)
 
     task = {
         "id": design["id"],
@@ -666,6 +718,7 @@ def build_one(design: dict, pool: dict[int, dict]) -> tuple[dict, dict]:
         "tests": tests,
         "evidence": evidence,
         "passing_candidates": [label for label, outcome in (candidate_results or {}).items() if all(item["passed"] for item in outcome)],
+        "display_survivors": survivors if kind == "select_impl" else [],
     }
     return task, meta
 
@@ -711,6 +764,8 @@ def validate_design(designs: list[dict], accepted: set[int]) -> None:
         if design["type"] == "select_impl":
             if len(design["variants"]) != 3:
                 raise ValueError(f"{design['id']}: select_impl needs three variants")
+            if len(design.get("display", [])) < 2:
+                raise ValueError(f"{design['id']}: select_impl needs at least two display calls")
 
 
 def main() -> int:

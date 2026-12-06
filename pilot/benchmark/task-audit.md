@@ -155,6 +155,13 @@ on line 5". Define decisiveness explicitly:
 Then re-score all 18 evidence blocks and report the distribution. Aim for a
 deliberate mix, not an accident.
 
+> **Update (resolved for `select_impl`).** The execution tables no longer show
+> the scoring suite. Each `select_impl` task declares `display` calls, and the
+> builder rejects any set that decides the answer or eliminates no candidate.
+> The rebuilt tables narrow the field to two (T15-T19) or three (T13)
+> candidates, so `decisiveness: partial` is now accurate. The remaining
+> re-scoring (line-level `identify_bug` judgements) is still open.
+
 ### M5. Recommendation text is authored, not raw model output
 
 The `structured` answers are frozen model outputs, but the participant-facing

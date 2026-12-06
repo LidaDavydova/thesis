@@ -24,38 +24,33 @@
     {
       "kind": "execution_table",
       "title": "Candidate return values on example inputs",
-      "body": "Each candidate was executed on the same calls. The table shows the returned value; compare it with the specification.\n\nTest 1: find_lucas(9)\nTest 2: find_lucas(4)\nTest 3: find_lucas(3)",
+      "body": "Each candidate was executed on the same calls. The table shows the returned value; compare it with the specification.\n\nTest 1: find_lucas(0)\nTest 2: find_lucas(1)",
       "table": {
         "columns": [
           "Candidate",
           "Test 1",
-          "Test 2",
-          "Test 3"
+          "Test 2"
         ],
         "rows": [
           [
             "A",
-            "97",
-            "9",
-            "5"
+            "3",
+            "1"
           ],
           [
             "B",
-            "110",
-            "10",
-            "6"
+            "2",
+            "2"
           ],
           [
             "C",
-            "256",
-            "8",
-            "4"
+            "2",
+            "1"
           ],
           [
             "D",
-            "76",
-            "7",
-            "4"
+            "2",
+            "1"
           ]
         ]
       },

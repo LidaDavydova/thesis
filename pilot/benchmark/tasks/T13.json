@@ -24,7 +24,7 @@
     {
       "kind": "execution_table",
       "title": "Candidate return values on example inputs",
-      "body": "Each candidate was executed on the same calls. The table shows the returned value; compare it with the specification.\n\nTest 1: sort_mixed_list([19, 'red', 12, 'green', 'blue', 10, 'white', 'green', 1])\nTest 2: sort_mixed_list([2, 'b', 1, 'a'])",
+      "body": "Each candidate was executed on the same calls. The table shows the returned value; compare it with the specification.\n\nTest 1: sort_mixed_list(['b', 'a', 'a'])\nTest 2: sort_mixed_list([3, 1, 2])",
       "table": {
         "columns": [
           "Candidate",
@@ -34,23 +34,23 @@
         "rows": [
           [
             "A",
-            "['blue', 'green', 'green', 'red', 'white', 1, 10, 12, 19]",
-            "['a', 'b', 1, 2]"
+            "['a', 'a', 'b']",
+            "[1, 2, 3]"
           ],
           [
             "B",
-            "[1, 10, 12, 19, 'blue', 'green', 'green', 'red', 'white']",
-            "[1, 2, 'a', 'b']"
+            "['a', 'a', 'b']",
+            "[1, 2, 3]"
           ],
           [
             "C",
-            "\"TypeError: '<' not supported between instances of 'str' and 'int'\"",
-            "\"TypeError: '<' not supported between instances of 'str' and 'int'\""
+            "['a', 'a', 'b']",
+            "[1, 2, 3]"
           ],
           [
             "D",
-            "[1, 10, 12, 19]",
-            "[1, 2]"
+            "[]",
+            "[1, 2, 3]"
           ]
         ]
       },

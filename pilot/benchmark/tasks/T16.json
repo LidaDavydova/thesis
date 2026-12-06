@@ -24,38 +24,33 @@
     {
       "kind": "execution_table",
       "title": "Candidate return values on example inputs",
-      "body": "Each candidate was executed on the same calls. The table shows the returned value; compare it with the specification.\n\nTest 1: multiply_int(10, 20)\nTest 2: multiply_int(5, 10)\nTest 3: multiply_int(4, 8)",
+      "body": "Each candidate was executed on the same calls. The table shows the returned value; compare it with the specification.\n\nTest 1: multiply_int(0, 0)\nTest 2: multiply_int(0, 2)",
       "table": {
         "columns": [
           "Candidate",
           "Test 1",
-          "Test 2",
-          "Test 3"
+          "Test 2"
         ],
         "rows": [
           [
             "A",
-            "100",
-            "25",
-            "16"
+            "0",
+            "0"
           ],
           [
             "B",
-            "219",
-            "59",
-            "39"
+            "0",
+            "1"
           ],
           [
             "C",
-            "29",
-            "14",
-            "11"
+            "0",
+            "1"
           ],
           [
             "D",
-            "200",
-            "50",
-            "32"
+            "0",
+            "0"
           ]
         ]
       },
