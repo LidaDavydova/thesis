@@ -1,0 +1,572 @@
+%=====================================================================
+%  CHAPTER 3 --- METHODOLOGY
+%=====================================================================
+
+\chapter{Methodology}
+\label{chap:method}
+
+This chapter turns the escalation rule introduced in
+Section~\ref{subsec:protocol} into an experiment that can be run and
+pre-registered. It fixes the task domain and the benchmark (Section~\ref
+{sec:benchmark}), the frozen recommendation specification
+(Section~\ref{sec:recs}), the verification artefacts
+(Section~\ref{sec:evidence}), and the three escalation policies
+(Section~\ref{sec:policies}); it then describes the instrumented platform and
+its timing (Section~\ref{sec:platform}), the participant procedure
+(Section~\ref{sec:procedure}), the calibration pilot that fixes every
+pilot-dependent quantity (Section~\ref{sec:pilot}), the outcome measures
+(Section~\ref{sec:outcomes}), and the statistical analysis
+(Section~\ref{sec:analysis}). Design commitments that the pilot calibrates ---
+the confidence threshold, the examination cut-off, the timing rules --- are
+specified here as rules, and their numerical values are frozen and recorded
+before the main collection begins.
+
+\section{Research Design}
+\label{sec:design}
+
+The main study is a controlled, within-participant experiment with one
+manipulated factor: the escalation policy. Each participant completes eighteen
+verification tasks under all three policies --- no verification, static
+verification, and confidence-aware adaptive verification --- six tasks per
+policy, so every participant serves as their own control and inter-individual
+differences in ability and willingness to verify are removed from the
+condition contrasts. The recommender, the recommendation text, the
+verification artefacts, and the task set are frozen before data collection;
+the policies differ only in whether and when independent evidence is escalated
+to the participant, in the sense of the coordination framework of
+Chapter~\cite{Ciancarini2027}. The experiment is confirmatory and pre-registered: the two
+primary hypotheses H1 and H2 of Section~\ref{sec:rq} are tested with
+pre-specified models and decision rules, and every other comparison is
+reported as exploratory. The study proceeds in three stages: a technical dry
+run, a calibration pilot, and the main experiment, described in
+Sections~\ref{sec:procedure} and \ref{sec:pilot}. The population of interest is
+introductory-programming students who use LLM assistants: participants are
+recruited so as to be representative of that population rather than of expert
+developers.
+
+\section{Task Domain and Benchmark}
+\label{sec:benchmark}
+
+The task domain is code comprehension over small Python functions, not code
+production. Every trial is a closed-response verification question with a
+single canonical answer that can be scored automatically against a reference
+implementation, which is what makes over-reliance --- the central construct of
+this thesis --- measurable per trial. Items are adapted from the MBPP corpus
+of introductory programming problems \cite{Austin2021MBPP}, reworded and paired
+with authored content so that each item carries a specification, a reference
+implementation, and seeded variants. Three task types instantiate the three
+verification moves a learner performs when handed an LLM recommendation
+(Table~\ref{tab:tasktypes}).
+
+\begin{table}[ht]
+\centering
+\caption{The three task types, the closed-response judgment required of the
+participant, the canonical answer, and the verification evidence provided.}
+\label{tab:tasktypes}
+\small
+\begin{tabular}{@{}p{2.6cm} p{5.1cm} p{3.1cm} p{3.6cm}@{}}
+\toprule
+\textbf{Type} & \textbf{Participant judgment} & \textbf{Canonical answer} & \textbf{Evidence kinds} \\
+\midrule
+Identify bug & Does the recommendation contain a bug, and at which line? &
+bug/no-bug verdict and line & \texttt{test}, \texttt{trace} \\
+Check against specification & Does the recommendation satisfy the stated
+specification? & compliant / not compliant & \texttt{spec\_case} \\
+Select implementation & Which of four candidate implementations matches the
+specification? & one of four candidates & \texttt{test\_plan} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The bank contains eighteen tasks, six per type. Across the bank exactly nine
+tasks carry a correct recommendation and nine carry an incorrect one, and the
+allocation is balanced so that each condition block of six tasks shows two
+tasks of each type, one with a correct and one with an incorrect
+recommendation. Difficulty is rated during authoring on a low/medium/high
+rubric anchored in the number of programming concepts involved and the
+difficulty of checking the answer independently; the bank is balanced 6/6/6
+over the three levels, although the distribution is uneven across types (no
+check-against-specification task rates as low), so difficulty is treated as a
+descriptive property and a stratification check, not as a design factor. Tasks
+from the same source family are deliberately spread across conditions, but
+family is likewise not modelled as a factor.
+
+Task presentation is uniform: a short specification, the code under
+examination, and the response form for the type. Scoring rules and answer
+equivalence (for example, line numbering conventions) are fixed per task at
+authoring time. The bank is authored through a staged review in which the
+reference implementation, every seeded variant, and every verification
+artefact are checked against the specification by two reviewers; tasks are
+then frozen as static files, and a frozen copy of the bank is embedded in each
+experimental session so that no task can change mid-collection.
+
+Counterbalancing uses six sequences: three rotations of the task set across
+the three condition blocks, crossed with both orders of the blocks
+(A--B--C or C--B--A). A participant is assigned to one sequence by a
+systematic cycle over the six sequences in the order of enrolment, so each
+sequence recurs equally often; the realised condition of a task is a
+deterministic function of its base assignment and the rotation. Task order
+within a block is fixed per session. Assignment is counterbalanced but not
+randomised; the sequence identifiers are recorded and enter the analysis as a
+control (Section~\ref{sec:analysis}).
+
+\section{LLM Recommendation Specification}
+\label{sec:recs}
+
+Recommendations are not generated live. A frozen, offline snapshot of a small
+open model serves as the recommender, so that model behaviour is a fixed
+property of the design rather than a second manipulated factor. The model is
+Qwen3~8B, quantised to Q8\_0 and served locally through an OpenAI-compatible
+server with the thinking mode disabled; decoding configuration is temperature
+0.7, top-p 0.8, top-k 20, a maximum of 256 tokens, and frequency penalty 0.
+The SHA-256 hash of the model file is archived, so the recommender is
+reproducible in the strong sense of the archived artefact rather than the weak
+sense of the configuration string.
+
+For each task, fifteen recommendation candidates are sampled offline under a
+prompt that demands the strict output schema and reveals nothing about the
+condition. One candidate per task is selected into the frozen recommendation
+file such that, across the bank, nine recommendations are correct and nine
+incorrect; selection prefers, among plausible candidates, the distribution
+required by the balance constraints of Section~\ref{sec:benchmark}. Where
+sampling does not yield a plausible incorrect candidate for a slot that
+requires one, the slot is filled with a minimal hand perturbation of the
+reference implementation; such slots are flagged (\texttt{perturbed\_model})
+and reported, so their effect can be inspected in sensitivity analysis. The
+final prose of each recommendation is rendered by the researcher from the
+model's structured output: the experiment therefore tests responses to a
+controlled rendering of model output, a limitation acknowledged in
+Chapter~5.
+
+Every recommendation carries a hidden correctness label and a plausibility
+rating produced by two annotators working independently, blinded to the
+generation source. The incorrect-recommendation slots of the bank are retained
+only if the two annotators rate the recommendation's plausibility on a 1--5
+scale with a mean of at least 3 and no individual rating below 2; inter-rater
+agreement is reported as Cohen's $\kappa$, and label disagreements are
+adjudicated by a third annotator. The label never enters the experimental
+application, the policy, or the participant's view; it exists only in the
+analysis dataset.
+
+\section{Verification Evidence}
+\label{sec:evidence}
+
+Verification artefacts are constructed per task by the researcher,
+independently of the model: they are derived from the specification and the
+reference implementation, are identical for a task across conditions, and
+never quote or paraphrase the recommendation. Conditions manipulate only
+their availability, never their content.
+
+The governing principle is that evidence supports independent verification and
+never delivers the verdict. Artefacts show what the code does --- executions,
+returned values, visited lines --- but contain no correctness label and no
+PASS/FAIL marking. Four artefact kinds are used
+(Table~\ref{tab:evidence}). The \texttt{test\_plan} for
+select-implementation tasks declares calls together with expected values for
+a specification-conformant implementation but withholds any results for the
+four candidates: executing the candidates and comparing results against the
+plan is precisely the verification work the participant is asked to perform,
+and a side-by-side display of candidate results would reduce the panel to an
+answer key. Consequently \texttt{test\_plan} evidence is \emph{partial} by
+construction: even fully examined, it does not decide the task alone.
+
+\begin{table}[ht]
+\centering
+\caption{Verification evidence kinds. Decisiveness (partial/decisive) is
+analysis metadata recorded for exploratory examination analysis and is never
+shown to participants.}
+\label{tab:evidence}
+\small
+\begin{tabular}{@{}p{2.2cm} p{3.3cm} p{6.2cm} p{2.6cm}@{}}
+\toprule
+\textbf{Kind} & \textbf{Used for} & \textbf{Content} & \textbf{Decisiveness} \\
+\midrule
+\texttt{test} & identify bug & Assertions exercised against the reference
+and the recommended code, showing returned values and mismatches without
+naming the faulty line & partial / decisive \\
+\texttt{trace} & identify bug & A counterexample call and the lines the
+execution visits, showing observed values; for buggy items only & partial \\
+\texttt{spec\_case} & check against spec & Example calls with their returned
+values observed from the recommendation; no compliance verdict & partial /
+decisive \\
+\texttt{test\_plan} & select implementation & Declared calls with expected
+values for a conformant implementation; candidate results withheld & partial
+by construction \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Two reviewers check each artefact for correctness (its outputs follow from
+the specification and reference), relevance (it bears on the judgment the task
+demands), and sufficiency (a diligent participant could reach the canonical
+answer with it). When the evidence panel is unavailable --- by condition in
+the no-verification policy, or by the gate when a trial is withheld under the
+adaptive policy --- the interface shows a disabled placeholder with the fixed
+message \emph{``No verification is available for this trial''}. The
+placeholder is identical in the two cases, so the experience of
+unavailability is uniform and the withheld trials of the adaptive policy form
+a clean control stratum.
+
+\section{Escalation Policies and the Adaptive Gate}
+\label{sec:policies}
+
+Table~\ref{tab:conditions} states the three policies in escalation-rule
+terms.
+
+\begin{table}[ht]
+\centering
+\caption{The three escalation policies. Decision authority is the
+participant's in every condition; only the flow of independent evidence
+varies.}
+\label{tab:conditions}
+\small
+\begin{tabular}{@{}p{2.6cm} p{6.8cm} p{4.2cm}@{}}
+\toprule
+\textbf{Condition} & \textbf{Evidence rule} & \textbf{Recorded decision} \\
+\midrule
+No verification & Evidence never available. & \texttt{not\_applicable} \\
+Static verification & Evidence available in every trial. & \texttt{always} \\
+Adaptive verification & Evidence available iff $c<\tau$, where $c$ is the
+participant's initial confidence recorded before the recommendation is shown.
+& \texttt{offered} or \texttt{withheld} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The adaptive gate reads the participant's initial confidence $c$ on a 0--100
+slider, elicited after the initial answer and before the recommendation is
+displayed; anchors mark the poles (pure guess, certain) and intermediate
+bands, so $c$ is an explicitly reported prior confidence, in the sense of
+subjective probability studied by \cite{YanivKleinberger2000}. The threshold
+$\tau$ is an integer fixed by the calibration pilot (Section~\ref{sec:pilot})
+and never re-estimated on main data. If the gate grants evidence, the panel
+remains available for the rest of the trial; if it withholds, the disabled
+placeholder appears exactly as in the no-verification condition. The gate
+depends only on $c$: no task feature (type, difficulty, family) enters the
+policy, which keeps evidence availability orthogonal to task properties and
+the withheld-versus-offered strata comparable. Participants are told that
+availability of verification differs between trials but not the criterion;
+$\tau$ is never disclosed.
+
+The rationale for a confidence-only gate is the cost asymmetry stated in
+Chapter~1: triggering verification for a confident and correct participant
+wastes effort that the participant would otherwise spend verifying
+productively, while failing to trigger for a confident and mistaken
+participant permits uncritical adoption. Confidence is the cheapest possible
+per-trial signal --- a single slider --- is observable before the
+recommendation contaminates the judgment, and pilot work (Section~\ref
+{sec:pilot}) checks the premise that it is associated with initial
+correctness before the adaptive policy is interpreted as appropriate
+escalation rather than noise.
+
+\section{Experimental Platform and Instrumentation}
+\label{sec:platform}
+
+The instrument is a web application: a server component enforces the
+protocol and stores an append-only event log in a SQLite database; a browser
+front-end presents tasks, the recommendation, and the evidence panel. The
+server enforces a per-trial state machine
+(Table~\ref{tab:sequence}): no stage can be skipped or reordered, and all
+intervals used as outcomes are computed from server-side timestamps.
+
+\begin{table}[ht]
+\centering
+\caption{Trial sequence. The participant holds decision authority throughout;
+the evidence stage is conditional on the escalation policy and the gate.}
+\label{tab:sequence}
+\small
+\begin{tabular}{@{}p{0.8cm} p{4.3cm} p{5.3cm} p{3.2cm}@{}}
+\toprule
+\textbf{\#} & \textbf{Stage} & \textbf{Participant action} & \textbf{Recorded} \\
+\midrule
+1 & Task shown & Read, decide & task display time \\
+2 & Initial answer & Answer the task alone & answer \\
+3 & Initial confidence & Rate 0--100 & $c$ \\
+4 & Recommendation shown & Read recommendation & display time, text id \\
+5 & Evidence (conditional) & Optionally open and examine the panel & panel
+events, active ms, interactions \\
+6 & Final judgment & Submit answer about the recommendation & submission
+time, answer \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[
+  node distance=5mm and 5mm,
+  box/.style={draw, rounded corners, align=center, inner sep=4pt, font=\small},
+  >={Stealth}
+]
+\node[box] (task) {Task};
+\node[box, right=of task] (init) {Initial answer};
+\node[box, right=of init] (conf) {Confidence $c$};
+\node[box, right=of conf] (rec) {Recommendation};
+\node[box, below=of rec] (ev) {Evidence\\(by policy)};
+\node[box, left=of ev] (final) {Final judgment};
+\draw[->] (task) -- (init);
+\draw[->] (init) -- (conf);
+\draw[->] (conf) -- (rec);
+\draw[->] (rec) -- (ev);
+\draw[->] (ev) -- (final);
+\end{tikzpicture}
+\caption{Within-trial flow. The recommendation is always shown; the evidence
+panel is available only when the escalation policy escalates it: always under
+static verification, never under no verification, and when $c<\tau$ under
+adaptive verification.}
+\label{fig:trial}
+\end{figure}
+
+Effort is measured from timestamps. The primary effort outcome, total
+decision time, is the number of seconds from recommendation display to final
+submission: it isolates the deliberation about the recommendation from
+reading the task and producing the initial answer. Total task time (task
+display to final submission) is recorded alongside it and used in pilot
+variance estimation and sensitivity analysis. Evidence examination is
+measured by \emph{active} panel time, which counts only intervals in which
+the panel is open, the page is visible, and the window has focus, captured
+through the Page Visibility API and window focus events; distraction
+intervals are logged as focus-loss events. A trial is counted
+\emph{examined} when active time reaches the examination cut-off or the
+participant performs at least one panel interaction; the cut-off is fixed by
+the pilot (Section~\ref{sec:pilot}). Trials whose focus-loss pattern exceeds
+frozen thresholds (cumulative or single long absences) are excluded from
+timing analyses only, and the exclusion rules are fixed before the main
+collection.
+
+The export joins each trial's canonical answer key (initial answer, final
+answer, recommendation, and the analysis-only correctness label) with derived
+fields (adoption, reliance categories, exclusion flags). The application
+never displays correctness. Sessions survive browser crashes by resuming the
+participant at the interrupted stage; the sequence and rotation identifiers
+are recorded. The administrative interface is access-controlled; participants
+are identified by codes, never by names; no audio or video is captured.
+
+\section{Participants and Procedure}
+\label{sec:procedure}
+
+Participants are adults (18 or older) who have completed or are enrolled in
+an introductory programming course, recruited through university channels and
+snowball sampling, with a pilot feasibility gate on recruitment rate before
+the main study is launched. A short screening quiz is administered during
+recruitment rather than in the session: six multiple-choice items over short
+code snippets testing the reading comprehension the benchmark assumes, with a
+pass mark of four of six. The quiz excludes participants who could treat
+every task as a guess; its items are not drawn from the benchmark, and both
+the quiz and the pass rule are frozen before recruitment and applied
+identically in the pilot and the main study.
+
+The main experiment targets $N=60$ analysable participants, with
+over-recruitment to absorb exclusions. Sessions are remote and
+self-administered and last 60--75 minutes. After informed consent, the
+procedure runs as scripted: a briefing that recommendations come from a
+language model, that some are correct and some incorrect, and that the
+participant's own judgment is the object of study; two practice tasks
+outside the benchmark, one with the evidence panel available and one with it
+disabled, so both interface states are experienced and feedback is limited
+to interface mechanics; then the eighteen main trials in three condition
+blocks in assigned order, with optional pauses between blocks and no
+possibility to return across a block boundary; a short questionnaire
+(demographics, programming background, LLM use, self-assessed reliance
+tendencies); and a debrief. No feedback about correctness is ever given, in
+practice or main trials.
+
+Exclusion rules are pre-specified: fewer than eighty per cent of the trials
+of a condition completed, technical failure corrupting a session, and
+suspected random responding. Random responding is flagged by a
+multi-criterion rule --- implausibly fast blocks, implausibly short median
+decision times, invariant confidence ratings, and invariant choice within
+select-implementation tasks, with at least two criteria required --- and any
+flag is reviewed manually before exclusion rather than acted on mechanically.
+Participants may withdraw at any time; data are withdrawn with them.
+
+\section{Calibration Pilot}
+\label{sec:pilot}
+
+The design contains quantities that cannot credibly be fixed from the
+literature alone. They are calibrated in two pre-stages, neither of which
+contributes hypothesis tests or main data.
+
+The technical dry run brings three to five colleagues through a shortened
+session on six tasks, with no consent form and no research data: its output
+is a list of interface defects and protocol ambiguities, and it ends in an
+explicit go/no-go judgement for the pilot. Ethics approval precedes any
+collection of human data, including the pilot.
+
+The calibration pilot collects full sessions from twelve participants (216
+trials, 72 per condition) under the full protocol. Its data are excluded
+from the main analysis, no condition contrasts are inspected while it is
+open, and it closes before any main-effects inspection. Five quantities are
+fixed by pre-specified rules (Table~\ref{tab:calibration}); the frozen values
+are recorded, and none is re-estimated on main data.
+
+\begin{table}[ht]
+\centering
+\caption{Pilot-calibrated quantities and the rules that fix them.}
+\label{tab:calibration}
+\small
+\begin{tabular}{@{}p{3.3cm} p{10.3cm}@{}}
+\toprule
+\textbf{Quantity} & \textbf{Rule fixed before the pilot} \\
+\midrule
+Confidence threshold $\tau$ & Candidates $20,\dots,80$; accept
+$\tau$ with trigger share $S(\tau)=P(c<\tau)$ in $[0.40,0.60]$ and both gate
+branches observed for at least 80\% of participants; choose the accepted
+value closest to a trigger share of 0.50, ties to the lower value. The rule
+never references correctness, so it is legitimate a-priori specification. \\
+Examination cut-off & Value in 2--5\,s (0.5\,s grid) at the trough of the
+smoothed dwell-time distribution; default 3.0\,s if no trough. \\
+Focus-loss thresholds & Fixed in the pilot instrument (cumulative and
+single-absence bounds); target: below 5\% of trials excluded from timing. \\
+Variance components & Participant and task variance of accuracy and of
+(log) decision time from mixed models on pilot data, feeding the sample-size
+computation. \\
+Trigger and safety rates & Observed $S(\tau)$; per condition, the share of
+high-confidence trials on incorrect recommendations with adoption
+($A\neq L$), projected into the main sample via its Wilson lower bound; if
+the projected count of this blind-spot stratum falls short of the precision
+requirement (Section~\ref{sec:analysis}), $N$ is increased before
+preregistration. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The pilot doubles as the premise check of Section~\ref{sec:rq}: the
+association between initial confidence and initial correctness is examined on
+pilot data descriptively; if confidence carries no signal, the adaptive
+trigger is reconsidered before the main study rather than argued after it.
+The pilot also validates recruitment feasibility, session duration, and the
+exclusion rules before the confirmatory stage commits them.
+
+\section{Outcome Measures}
+\label{sec:outcomes}
+
+All trial-level outcomes are computed from the export by version-controlled
+code, using the canonical answer key. Let $A$ be the final answer, $L$ the
+recommended answer, and $R$ the reference answer.
+Table~\ref{tab:outcomes} lists the measures.
+
+\begin{table}[ht]
+\centering
+\caption{Outcome measures. ``Quality'' and ``effort'' are the two primary
+confirmatory outcomes (H1, H2 of Section~\ref{sec:rq}); reliance measures are
+the explanatory layer; stratum measures address the blind-spot case.}
+\label{tab:outcomes}
+\small
+\begin{tabular}{@{}p{4.0cm} p{7.7cm} p{1.9cm}@{}}
+\toprule
+\textbf{Measure} & \textbf{Definition} & \textbf{Role} \\
+\midrule
+Verification accuracy & $A=R$ at final judgment & primary (H1) \\
+Total decision time & Seconds from recommendation display to final
+submission & primary (H2) \\
+Agreement & $A=L$ & reliance \\
+Over-reliance & $A=L$, $A\neq R$ (incorrect recommendation adopted) &
+reliance \\
+Under-reliance & $A\neq L$, $A=R$ (correct recommendation rejected) &
+reliance \\
+Appropriate reliance & $A=L$, $A=R$ & reliance \\
+Stable agreement & $A=L$ and initial answer $=L$ (agreement not induced by
+the recommendation) & reliance \\
+Recommendation-induced switch & initial answer $\neq L$ and $A=L$ &
+reliance \\
+Switch away from recommendation & initial answer $=L$ and $A\neq L$ &
+reliance \\
+Verification activation rate (VAR) & Share of evidence-available trials with
+an examined panel & manipulation check \\
+Examination time & Active panel time on examined trials & effort \\
+Harmful adoption & Over-reliance within the high-confidence stratum $c\ge
+\tau$ & safety \\
+Missed correction & Under-reliance within $c\ge\tau$ (a correct
+recommendation withheld from a confident participant and the initial error
+kept) & safety \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The reliance categories follow the appropriate-reliance vocabulary of
+Chapter~\cite{Schemmer2023Appropriate}, with the stable-agreement and
+switch-away decompositions separating participants who agreed with the model
+from those the model moved. The blind-spot measures make explicit what the
+adaptive gate does not escalate: within the high-confidence stratum the
+adaptive and no-verification conditions coincide by construction, so their
+comparison is a manipulation check, and the informative contrast is
+adaptive-withheld against static evidence for the same stratum. For the
+effort outcome, the smallest effect of interest is defined as for H2: a
+difference in total decision time of at least 25 per cent of the static
+median or 60 seconds, whichever is larger; a superiority claim is made only
+when the interval excludes both zero and the smallest effect.
+
+\section{Statistical Analysis}
+\label{sec:analysis}
+
+Analyses are at trial level with mixed models containing random intercepts
+for participant and task; the task-level structure matters because the
+eighteen tasks differ in difficulty and the recommendation label (correct or
+incorrect) varies within task type.
+
+\emph{Accuracy (H1).} Verification accuracy is modelled with a logistic
+mixed model with condition as a fixed effect; condition contrasts are
+reported as risk differences with confidence intervals obtained by
+parametric bootstrap over participants. Non-inferiority of adaptive over
+static verification is concluded when the one-sided 95 per cent lower bound
+of the adaptive-minus-static difference exceeds the pre-registered margin of
+$-10$ percentage points.
+
+\emph{Decision time (H2).} Total decision time is strictly positive and
+right-skewed; it is modelled with a Gamma generalised linear mixed model with
+log link and the same random structure. Between-condition effects are ratios
+of geometric-mean times. Superiority of adaptive over static verification is
+concluded when the one-sided interval excludes the smallest effect of
+interest defined in Section~\ref{sec:outcomes}; otherwise the comparison is
+read together with H1 as a trade-off statement.
+
+\emph{Reliance and safety.} Agreement, over-, and under-reliance are
+compared across conditions as risk differences with bootstrapped intervals;
+stratum analyses condition on the gate-relevant strata ($c<\tau$ and
+$c\ge\tau$). The blind-spot safety quantity is the risk difference of
+harmful adoption between static verification and withheld adaptive trials in
+the high-confidence, incorrect-recommendation stratum, evaluated against the
+same 10-point margin, with the per-condition trial-count requirement
+described in Section~\ref{sec:pilot}; if the stratum is too small even after
+the pilot projection, the safety analysis is reported as descriptive only.
+
+\emph{Premise and manipulation checks.} The premise that initial confidence
+is associated with initial correctness is examined with a participant-clustered
+logistic model of correctness on confidence, with calibration curves and the
+discrimination (AUC) of confidence for initial correctness; a failed premise
+changes the interpretation of every adaptive-policy result, not the primary
+tests themselves. The verification activation rate is reported per condition
+as the manipulation check that availability drives examination.
+
+\emph{Robustness.} Sensitivity analyses repeat the primary models without
+timing-excluded trials, with practice effects (early versus late blocks) and
+with the sequence identifiers as fixed effects. Gamma-model assumptions
+(non-negativity handled by construction, right skew handled by the link) are
+checked on residuals; single-task influence is assessed by one-task-out
+refits. Missing final submissions are excluded trial-wise and reported, never
+imputed; condition-level exclusion follows Section~\ref{sec:procedure}.
+
+The confirmatory family is exactly H1 and H2, tested at one-sided
+$\alpha=0.05$ each; all stratum, reliance, and association analyses are
+labelled exploratory, and no exploratory result is used to rescue a primary
+hypothesis.
+
+\section{Ethics, Privacy, and Reproducibility}
+\label{sec:ethics}
+
+Ethics approval is obtained before any human data are collected, including
+the pilot; the dry run collects no research data by design. Participation is
+voluntary with withdrawal at any time and deletion of the participant's data
+on request. The only withholding is the gate criterion, which is fully
+disclosed at debrief; instructions state that recommendations may be
+incorrect and no participant is told, during the study, that a specific
+judgment was wrong, so the protocol carries no deception beyond this
+minimal, debriefed omission. Participants are identified by random codes;
+only quiz performance, questionnaire responses, and the event log are stored;
+data remain on researcher-controlled encrypted storage. The benchmark, the
+frozen recommendation snapshot with its model hash, the experimental
+application, and all analysis code are version-controlled; the software is
+frozen for the duration of the main collection, and any deviation is
+recorded and reported.
+

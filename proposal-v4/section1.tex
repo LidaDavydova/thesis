@@ -1,0 +1,64 @@
+%=====================================================================
+\section{Introduction and Research Problem}
+%=====================================================================
+
+
+Large language models (LLMs) are increasingly used in programming education
+and software engineering to generate, explain, and debug code and to propose
+answers to tasks \cite{Ma2024,Cambaz2024,Denny2024}. Because such systems can
+produce plausible but incorrect outputs, the quality of the joint human--AI
+outcome depends not only on model accuracy but on \emph{appropriate reliance}
+\cite{LeeSee2004}: accepting correct recommendations and rejecting incorrect
+ones. Over-reliance and under-reliance are the corresponding failures
+\cite{PoursabziSangdeh2021,Vasconcelos2022}.
+
+
+Verification support can help users evaluate recommendations, and programming
+tasks suit it well: correctness can often be checked independently through
+execution, tests, traces, or counterexamples---evidence grounded in the task
+itself rather than in another LLM-generated justification. This matters
+because explanations assist only when users can interpret them and connect
+them to the recommendation, and simply providing more information does not
+automatically reduce over-reliance
+\cite{Bucinca2021,Vasconcelos2022,Bo2025,Schemmer2022}. Moreover, one can
+only verify an answer one has the grounding to check \cite{Zhang2024Verify};
+introductory programming provides exactly such grounding. However,
+verification on every trial introduces unnecessary interaction cost, which
+motivates providing verification evidence \emph{selectively}
+\cite{CascadedLM2025}.
+
+
+\subsection{Research Problem}
+
+The research problem is how to provide verification support selectively, using
+only information available before the correctness of the LLM recommendation is
+known. The thesis investigates whether a simple adaptive policy, based
+primarily on the user's \emph{prior-answer confidence}, can provide independent
+verification support at lower effort than always-available verification, and
+how verification effort trades off against decision quality. The focus is a
+simple, interpretable policy---not a new LLM, a new verification algorithm, or
+an optimisation method. The contribution is therefore not the threshold rule
+itself; it is the controlled empirical evaluation of whether a simple
+confidence gate can reduce verification exposure while preserving final-answer
+accuracy and appropriate reliance compared with always-available and
+no-verification baselines.
+
+\subsection{Analytical Framing}
+\label{subsec:framing}
+
+The human--AI interaction is specified through an explicit \emph{escalation
+rule} \cite{Ciancarini2027}: who recommends, who supplies independent
+verification evidence, who decides, and what is recorded. The three
+experimental conditions are three escalation policies within that single
+specification, so the recommender, the evidence provider, the decider, and the
+audit record are held fixed and only the routing of evidence changes.
+Section~\ref{subsec:design} states the rule and its instantiation in the
+study; Section~\ref{subsec:policy} states the confidence gate.
+
+The rule is used as a specification device, not as a claim that the study
+instantiates a full coordination model. There is a single decision-maker, a
+frozen recommender that neither negotiates nor reallocates work, and no
+multi-agent task allocation. The empirical question is when independently
+produced evidence reaches the person who decides.
+
+

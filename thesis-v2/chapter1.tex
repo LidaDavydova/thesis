@@ -1,0 +1,267 @@
+%=====================================================================
+%  CHAPTER 1 --- INTRODUCTION
+%=====================================================================
+\chapter{Introduction}
+\label{chap:intro}
+
+\section{Motivation}
+\label{sec:motivation}
+
+Large language models (LLMs) are increasingly used in programming education and
+software engineering to generate, explain, and debug code and to propose
+answers to programming tasks \cite{Ma2024,Cambaz2024,Denny2024}. They can lower
+the cost of producing a first attempt, suggest alternative implementations, and
+explain unfamiliar concepts. At the same time, such systems can produce
+plausible but incorrect outputs: fluent code that fails to compile, passes some
+tests but not others, or satisfies the letter of a specification while missing
+its intent.
+
+Because of this, the quality of the joint human--AI outcome depends not only on
+the accuracy of the model but on how the human partner responds to it. This is
+captured by the notion of \emph{appropriate reliance} \cite{LeeSee2004}:
+relying on correct recommendations and refraining from relying on incorrect
+ones, judged relative to the answer the user already holds
+\cite{Schemmer2023Appropriate}. Its two failure modes are well documented.
+\emph{Over-reliance} occurs when a user who was initially correct accepts an
+incorrect recommendation; \emph{under-reliance} occurs when a user who was
+initially incorrect rejects a correct one. Both can persist even when additional
+information about the model is made available
+\cite{PoursabziSangdeh2021,Vasconcelos2022,Bo2025}.
+
+Verification support is a natural remedy: rather than asking users to trust or
+distrust the model on the basis of fluency, it lets them check a recommendation
+against independent evidence. Programming tasks suit this approach particularly
+well, because correctness can often be checked independently through execution,
+tests, traces, or counterexamples---evidence grounded in the task itself rather
+than in another LLM-generated justification. This distinction matters, because
+explanations help only when they sufficiently reduce the effort of checking the
+recommendation, and simply providing more information does not automatically
+improve appropriate reliance
+\cite{Bucinca2021,Vasconcelos2022,Bo2025,Schemmer2022}.
+Moreover, feature-based explanations reduce over-reliance mainly for decisions
+that users can already evaluate themselves and lose their benefit as difficulty
+rises
+\cite{Zhang2024Verify}; introductory programming provides exactly such checkable
+grounding.
+
+The remaining difficulty is cost. Verification on every trial introduces
+unnecessary interaction effort: if evidence is displayed when it is not needed,
+it slows users down and consumes attention that could be spent elsewhere. This
+motivates providing support selectively: escalating verification effort when
+the system's confidence in the current answer is low \cite{CascadedLM2025}, or
+when a user-side signal such as trust indicates that support is needed
+\cite{SrinivasanAdjustForTrust}, using only information that is available before
+the correctness of the recommendation is known.
+
+\section{Research Problem}
+\label{sec:problem}
+
+The research problem is how to provide verification support selectively, using
+only information available before the correctness of the LLM recommendation is
+known. This thesis investigates whether a simple adaptive policy, based
+primarily on the user's initial confidence, can provide independent verification
+support at lower effort than always-available verification, and how verification
+effort trades off against decision quality.
+
+The focus is a simple, interpretable policy---not a new LLM, a new verification
+algorithm, or an optimisation method. The contribution is therefore not the
+threshold rule itself; it is the controlled empirical evaluation of whether a
+simple confidence gate can reduce verification exposure while preserving
+appropriate reliance compared with always-available and no-verification
+baselines.
+
+The problem is important because verification cost is paid on every trial, while
+its benefit is concentrated on the trials where the user is uncertain or wrong.
+Introductory programming amplifies both sides: novices are likely to over-rely
+on fluent but incorrect code, yet they are also the users least able to afford
+repeated checking. A policy that spends verification effort only where it is
+needed would make independent evidence practical in ordinary learning settings,
+not only in controlled studies.
+
+\section{Research Gap}
+\label{sec:gap}
+
+Prior work has examined confidence mainly as an outcome to be calibrated, as an
+AI-side uncertainty signal for routing a case to stronger processing
+\cite{CascadedLM2025}, or as a user-side trust signal for adapting explanations
+\cite{SrinivasanAdjustForTrust}. It has also shown that explanations and
+cognitive forcing can reduce over-reliance
+\cite{Bucinca2021,Bo2025,Schemmer2022}. What is not known is whether the
+participant's own initial confidence can serve as a per-trial trigger for
+independent, execution-based verification, and whether such a gate preserves
+decision quality while reducing verification effort. Studies that offer support
+on every trial do not measure the cost of unnecessary verification, while
+studies that manipulate AI-side signals do not test a user-side gate. Direct
+evidence on this effort--quality trade-off is therefore missing, especially for
+novices in introductory programming, where confident errors are common and
+independent evidence is cheap to produce.
+
+The gap matters because a confidence-gated policy would be a lightweight,
+model-agnostic way to reduce interruption cost without weakening decisions. If
+the policy is not non-inferior, the result identifies when confidence should not
+be used as a gate, which is equally important for safe deployment. In
+introductory programming the stakes are concrete: novices are prone to
+over-reliance on plausible but incorrect code, and uncorrected errors can
+entrench misconceptions. The question therefore has to be answered empirically
+before such a policy is recommended in practice.
+
+\section{Conceptual Framework: An Explicit Escalation Rule}
+\label{subsec:protocol}
+
+Coordination, in the account of Ciancarini \cite{Ciancarini2027}, concerns who
+decides, with what evidence, and under whose authority, so that correct and
+incorrect recommendations can be managed by the surrounding system rather than
+by conversation alone. This thesis adopts that element in an explicit
+\emph{escalation rule}: a specification of who supplies evidence, who decides,
+and when the evidence reaches the decider. The rule does not add any
+implementation; it makes the responsibilities already present in the design
+explicit. It has five parts:
+
+\begin{itemize}
+    \item \textbf{Recommender.} A fixed, offline LLM snapshot produces the
+    candidate answer for each task. The recommender has no access to the
+    experimental condition, the verification policy, or the participant.
+    \item \textbf{Evidence provider.} The researchers supply independent,
+    execution-based verification artefacts (tests, traces, counterexamples)
+    derived from the task specification and reference answer, not from the
+    recommender. The evidence provider never states whether the recommendation
+    is correct.
+    \item \textbf{Decider.} The participant holds decision authority: they
+    record an initial answer, a confidence rating, and a final judgment.
+    \item \textbf{Escalation rule.} The rule specifies when the evidence
+    provider's output is escalated to the decider. Decision authority is never
+    reassigned: the participant decides in every condition, and only the flow
+    of evidence is conditional. Under the adaptive policy the escalation
+    condition is $c<\tau$ on the participant's initial confidence; under the
+    static policy evidence is always escalated; under no-verification it never
+    is.
+    \item \textbf{Audit and record.} The instrumented prototype records the
+    task, condition, escalation decision, evidence availability and examination,
+    timestamps, and the correctness label. The correctness label is kept only in
+    the analysis dataset and is never shown to the decider.
+\end{itemize}
+
+The three experimental conditions are therefore \emph{three escalation
+policies within the same specification}: only the escalation rule is changed,
+while the recommender, the evidence provider, the decider, and the audit record
+are held fixed. This keeps the implementation unchanged and makes
+the comparison a comparison of escalation policies rather than of different
+systems.
+
+\section{Research Questions}
+\label{sec:rq}
+
+\textbf{Primary RQ.} Does confidence-aware adaptive verification reduce
+verification effort relative to always-available (static) verification in
+introductory programming tasks, while preserving decision quality relative to
+static verification (non-inferiority) and final-answer accuracy relative to no
+verification?
+
+\textbf{RQ1 (primary).} How do no, static, and adaptive verification affect
+final-answer accuracy?
+
+\textbf{RQ2 (primary).} How does the verification effort of adaptive
+verification (verification availability, evidence-examination rate,
+evidence-examination time) compare with static verification, and is decision
+quality preserved?
+
+\textbf{RQ3 (exploratory).} How do the effort and effectiveness of the adaptive
+policy differ across initial confidence levels, task types, and the
+confident-but-mistaken stratum?
+
+The primary hypotheses follow from the research questions.
+
+\begin{itemize}
+\item \textbf{H1 (quality).} Adaptive verification is non-inferior to static
+verification on final-answer accuracy within the pre-specified margin
+$\delta_Q$.
+\item \textbf{H2 (effort).} Adaptive verification reduces total decision time
+relative to static verification.
+\end{itemize}
+
+Reliance measures are reported as secondary outcomes, distinguishing true
+reliance on the LLM from agreement with an answer the participant already held.
+Neither task type nor task difficulty is an input to the adaptive policy; both
+are analysed only as exploratory moderators of policy effectiveness. A policy
+premise check examines whether initial confidence is associated with initial
+answer correctness, and a non-inferiority test establishes whether adaptive
+verification preserves decision quality relative to static verification.
+
+\section{Approach}
+\label{sec:approach}
+
+The thesis uses a within-subject experiment in which each participant completes
+eighteen introductory Python tasks under three escalation policies: no
+verification, static verification, and confidence-gated adaptive verification.
+Condition order is counterbalanced. Recommendations are produced offline by a
+frozen LLM snapshot and pre-validated so that each condition contains a balanced
+mix of correct and incorrect advice; verification artefacts are derived from the
+task specification and executed independently. The two primary outcomes are
+final-answer accuracy and total decision time, with reliance measures reported
+as secondary outcomes. Trial-level mixed-effects models account for the nesting
+of trials within participants and tasks, and accuracy is assessed by a
+non-inferiority test while effort is assessed by a superiority test. The
+instrumented prototype records evidence availability and examination so that the
+policy can be reproduced and audited.
+
+\section{Contributions and Scope}
+\label{sec:contributions}
+
+The novelty is \emph{not} the observation that confidence relates to reliance on
+AI---miscalibration is well documented \cite{KrugerDunning1999,Bo2025} and taken
+here as a premise---but the combination of elements usually studied in
+isolation: (i)~confidence as a per-trial \emph{trigger} deciding \emph{when}
+support is shown, rather than an outcome to be calibrated or an AI-side
+uncertainty signal; (ii)~\emph{independent, execution-based} evidence (tests,
+traces, counterexamples) rather than additional AI-generated explanations;
+(iii)~a programming setting in which recommendations are pre-validated and
+objective evidence exists; and (iv)~an explicit effort--quality trade-off
+evaluation, treating verification effort as a first-class outcome---in contrast
+to prior work that measures accuracy, reliance, or system cost
+\cite{CascadedLM2025,Zhang2024Verify}.
+
+The thesis is expected to contribute: (1)~trial-level empirical evidence,
+analysed with mixed-effects models, on whether a simple confidence-based policy
+reduces verification effort while preserving decision quality (RQ1--RQ2);
+(2)~an explicit escalation rule that states who recommends, who provides
+evidence, who decides, and what is recorded, and that treats the three
+conditions as three escalation policies within one specification
+\cite{Ciancarini2027}; (3)~a validated benchmark of introductory Python tasks
+with fixed, pre-validated LLM recommendations (balanced correct/incorrect),
+task-type and difficulty labels, and verification data; (4)~a reproducible
+prototype of the three conditions with complete logging, including evidence
+examination; and (5)~an analysis pipeline for the primary outcome and effort
+measures.
+
+The contribution is deliberately not a new LLM, a new algorithm, or a tutoring
+system: the confidence gate is intentionally simple, and its value lies in the
+controlled empirical comparison against always-available and no-verification
+baselines in a reproducible human--AI interaction experiment.
+
+Taken together, these contributions show how a minimal user-side signal can
+govern when independent evidence is worth its cost. If the policy is supported,
+it offers programming environments a model-agnostic way to reduce interruption
+without weakening decisions; if it is not, the boundary conditions delimit when
+confidence gating is unsafe. Either outcome informs the design of verification
+support for novice programmers.
+
+\section{Structure of the Thesis}
+\label{sec:structure}
+
+The remainder of the thesis is organised as follows.
+Chapter~2 reviews the literature on trust and appropriate reliance,
+explanation-based, cognitive-forcing, and selective interventions, verification
+and its cost, confidence as a signal for adaptive support, the coordination and
+governance of LLM-based systems, and LLM assistance in programming education, and
+derives the research gap addressed here.
+Chapter~3 presents the methodology: the benchmark and task domain, the
+recommendation specification, the verification artefacts, the three escalation
+policies, the experimental procedure, the calibration pilot that fixes the
+adaptive threshold and the timing rules, and the outcome measures.
+Chapter~4 describes the implementation of the instrumented prototype and its
+logging.
+Chapter~5 reports the evaluation, the statistical analysis, the discussion of
+results, threats to validity, and implications.
+Chapter~6 concludes and outlines future work.
+
+

@@ -1,0 +1,44 @@
+%=====================================================================
+\section{Research Questions}
+%=====================================================================
+
+
+\textbf{RQ1 (accuracy, primary).} What is the effect of confidence-gated
+adaptive verification on final-answer accuracy relative to (a)~always-available
+static verification and (b)~no verification?
+
+\textbf{RQ2 (effort, primary).} What is the effect of confidence-gated
+adaptive verification on participant-level verification effort---primarily
+total decision time, with evidence-examination rate and examination time as
+secondary measures---relative to always-available static verification?
+
+\textbf{RQ3 (exploratory).} How do the accuracy and effort effects of the
+adaptive policy vary with prior-answer confidence, task type, and task
+difficulty?
+
+The thesis has two confirmatory tests. RQ1 is evaluated with a one-sided
+non-inferiority test of adaptive versus static verification on final-answer
+accuracy, against the pre-specified margin $\delta_Q$
+(Section~\ref{subsec:quality}); the adaptive-versus-no-verification accuracy
+contrast is reported as a supporting contrast with a 95\% confidence interval.
+RQ2 is a one-sided superiority test of reduced total decision time for adaptive
+versus static verification. Each primary test is conducted at one-sided
+$\alpha=0.05$. The static-versus-no-verification contrast is reported
+descriptively as a benchmark.
+
+Reliance measures (Section~\ref{subsec:metrics}) are secondary and are used to
+separate true reliance on the LLM from agreement with an answer the participant
+already held. RQ3 is exploratory: task type, task difficulty, confidence
+strata, and the premise check are reported with unadjusted estimates and
+interpreted as hypothesis-generating rather than as confirmatory moderators.
+Neither task type nor task difficulty is an input to the adaptive policy
+(Section~\ref{subsec:policy}).
+
+In addition, the \emph{confident-but-mistaken} case receives a dedicated
+pre-specified secondary safety analysis (Section~\ref{subsec:blindspot}). It is
+not an exploratory afterthought: because the gate withholds evidence exactly
+when confidence is high, this is the boundary condition under which the policy
+could cause harm, and it is examined with explicit estimands and a decision
+rule for interpreting the result.
+
+

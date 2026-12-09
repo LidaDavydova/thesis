@@ -1,0 +1,107 @@
+%=====================================================================
+\section{State-of-the-Art}
+%=====================================================================
+
+\paragraph{Trust and appropriate reliance.}
+Trust in automation is classically defined as the attitude that an agent will
+help an individual achieve a goal under uncertainty and in risky situations,
+and the design goal is \emph{appropriate} reliance rather than maximal trust
+\cite{LeeSee2004}. In AI-assisted decision-making, users frequently fail to
+calibrate reliance to recommendation quality: over-reliance on incorrect
+advice and under-reliance on correct advice persist even when additional
+information about the model is available
+\cite{PoursabziSangdeh2021,Chen2023}. Comparable miscalibration between
+confidence and correctness is documented for human judgment itself
+\cite{KrugerDunning1999}.
+
+\paragraph{Explanations and cognitive forcing.}
+Cognitive forcing functions, which compel deliberate engagement with AI
+advice before it is accepted, can reduce over-reliance \cite{Bucinca2021}.
+However, meta-analytic evidence finds no reliable benefit of explanations
+over AI predictions alone \cite{Schemmer2022}, and experimental work shows
+that explanations reduce over-reliance only when they are interpretable and
+help users anticipate AI errors \cite{Vasconcelos2022}; interventions
+evaluated with LLM advice similarly reduced over-reliance without improving
+appropriate reliance overall \cite{Bo2025}. Because explanation-based
+support may itself provide additional AI-generated information, this
+motivates verification support grounded in independent, execution-based
+evidence rather than additional AI text.
+
+\paragraph{Verification and its cost.}
+Correctness alone is an insufficient evaluation criterion: human scrutiny of
+AI outputs is valuable but consumes time and effort, which motivates
+frameworks that invoke human input selectively \cite{CascadedLM2025}.
+Introductory programming supplies the grounding that verification requires:
+executable reference answers, tests, and traces make objective evidence
+available at decision time \cite{Zhang2024Verify}.
+
+\paragraph{Confidence as a signal for adaptive support.}
+Closest to this thesis, \cite{Bo2025} evaluate interventions for reliance on
+LLM advice and find that interventions reduce over-reliance but generally
+fail to improve appropriate reliance, while users' confidence is poorly
+calibrated. The authors discuss confidence calibration as a design
+implication. Related work adapts support to the user's trust state
+\cite{SrinivasanAdjustForTrust}. Here, prior-answer confidence is instead an
+\emph{input signal}: a lightweight trigger deciding \emph{when} independent
+support is shown, leaving the user's internal state unchanged. The documented
+relationship between confidence and correctness is taken as a premise: if
+confidence carries information about correctness, it can also inform when
+verification is worth its interaction cost---an effort dimension absent from
+calibration-oriented work and a primary outcome here (RQ2).
+
+\begin{table}[t]
+\centering
+\caption{Positioning relative to the closest lines of work.}
+\label{tab:positioning}
+\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.7cm}>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{3.5cm}>{\raggedright\arraybackslash}p{2.7cm}@{}}
+\toprule
+Work & Signal & What is gated & Evidence & Primary outcome \\
+\midrule
+Bo2025 & None (intervention type) & Reliance intervention &
+Accuracy or explanation & Appropriate reliance \\
+Srinivasan et al. & User trust state & Explanation type; forced pause &
+AI explanations & Inappropriate reliance \\
+Zhang2024Verify & Decision difficulty & Feature explanation &
+Feature attributions & Over-reliance \\
+CascadedLM2025 & Model confidence and cost & Human review &
+Model cascade & Cost and accuracy \\
+This thesis & Prior-answer confidence & Independent execution evidence &
+Tests, traces, counterexamples & Accuracy and effort \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:positioning} makes the combination claimed as novel explicit:
+each element exists separately, but no prior study gates \emph{independent,
+execution-based} evidence on the decider's own prior confidence and treats
+interaction effort as a primary outcome.
+
+\paragraph{Coordination and governance of LLM-based systems.}
+Because a language model can produce a fluent answer without guaranteeing that
+it is correct, in scope, or compatible with other decisions, plausible but
+unsupported output must be managed by the surrounding system rather than
+trusted on fluency alone \cite{Ciancarini2027}. Recent work on agentic software
+engineering argues that autonomy increases, rather than reduces, the need for
+coordination: claims may need to be checked against artefacts, actions against
+permissions, and decisions against explicitly assigned authority, and shared
+artefacts, logs, tests, and approval points make decisions traceable
+\cite{Ciancarini2027}. Coordination determines, among other things, the
+escalation paths of a system: who supplies evidence, who decides, and under
+whose authority. This motivates the explicit escalation rule adopted here
+(Section~\ref{subsec:design}), in which independent execution-based evidence
+replaces reliance on conversational
+output alone.
+
+\paragraph{LLM assistance in programming and research gap.}
+LLMs are increasingly used for code generation, debugging, and explanation in
+computing education \cite{Ma2024,Cambaz2024,Denny2024}, but can be plausible
+yet incorrect, so users must evaluate recommendations critically. Prior work
+establishes that intuition, explanation design, and decision difficulty shape
+reliance \cite{Chen2023,Vasconcelos2022,Zhang2024Verify}; what remains
+unknown is whether a participant's prior-answer confidence can serve as a
+lightweight trigger for selectively displaying \emph{independent verification
+evidence} after an LLM recommendation in introductory programming
+tasks---the gap addressed here.
+
+

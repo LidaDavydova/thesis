@@ -1,0 +1,36 @@
+%=====================================================================
+%  ABSTRACT
+%=====================================================================
+\chapter*{Abstract}
+\addcontentsline{toc}{chapter}{Abstract}
+
+Large language models (LLMs) are increasingly used in programming education,
+but their recommendations can be plausible yet incorrect, so the quality of
+human--AI collaboration depends on \emph{appropriate reliance}: accepting
+correct recommendations and rejecting incorrect ones. Verification support can
+help users evaluate recommendations, and introductory programming is well
+suited to it because correctness can be checked through independent,
+execution-based evidence such as tests, traces, and counterexamples. Providing
+such evidence on every trial, however, introduces unnecessary interaction cost.
+This thesis investigates whether a simple, interpretable adaptive policy---gating
+verification availability on the participant's initial confidence---can reduce
+verification effort relative to always-available verification while preserving
+decision quality. The human--AI interaction is specified through an explicit
+\emph{escalation rule} that fixes who recommends, who supplies independent
+verification evidence, who decides, and what is recorded; the three
+experimental conditions are three escalation policies within that single
+specification. A within-subject
+experiment compares no-verification, static, and adaptive conditions on a
+benchmark of introductory Python tasks with frozen, pre-validated LLM
+recommendations balanced between correct and incorrect. The two primary
+outcomes are final-answer accuracy and verification effort; reliance measures
+are secondary. Reliance on the LLM is distinguished from agreement with an
+answer the participant already held, and adaptive verification is tested for
+non-inferiority in decision quality against static verification, including the
+boundary case of confident but mistaken participants. Expected contributions
+include trial-level evidence on the effort--quality trade-off of
+confidence-gated verification, a validated reproducible benchmark with an
+instrumented prototype, and a complete analysis pipeline.
+
+\newpage
+

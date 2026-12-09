@@ -1,0 +1,137 @@
+%=====================================================================
+\section{Detailed Work Plan and Schedule}
+\label{sec:workplan}
+%=====================================================================
+
+
+The work is planned from October 2026 to mid-May 2027. The required
+deliverable is the bachelor's thesis. Publication of a research paper is an
+optional aspiration that would build on the thesis if time permits, but it is
+not a required outcome of the project.
+
+
+\small
+\begin{longtable}{>{\raggedright\arraybackslash}p{7.4cm}>{\raggedright\arraybackslash}p{2.0cm}>{\raggedright\arraybackslash}p{5.2cm}}
+\caption{Work plan and schedule}
+\label{tab:workplan} \\
+\toprule
+\textbf{Phase and activities} & \textbf{Period} &
+\textbf{Deliverable / milestone} \\
+\midrule
+\endfirsthead
+
+
+\toprule
+\textbf{Phase and activities} & \textbf{Period} &
+\textbf{Deliverable / milestone} \\
+\midrule
+\endhead
+
+
+\bottomrule
+\endfoot
+
+
+1. Literature review and research design:
+systematic study of appropriate reliance, verification cost, human--AI
+interaction, confidence-aware support, and LLM assistance in programming;
+completion of the bibliography &
+October 2026 &
+Annotated bibliography; refined research gap and research questions \\
+
+
+2. Finalisation of the experimental design:
+operational definitions, hypotheses, primary and secondary metrics,
+confidence-based policy, and statistical analysis plan &
+1--15 November 2026 &
+Draft protocol and analysis plan \\
+
+
+3. Benchmark construction and LLM recommendations:
+selection of 18 introductory Python tasks, categorisation, difficulty
+assessment, reference-answer validation, offline generation and validation of
+recommendations (9 correct / 9 incorrect), and task-specific verification
+evidence &
+1--30 November 2026 &
+Validated benchmark with frozen recommendations (M2) \\
+
+
+4. Prototype implementation:
+participant interface, task manager, fixed recommendation module, verification
+module, adaptive policy, counterbalancing procedure, and experiment logger
+including evidence-examination logging &
+December 2026 &
+Functional experimental prototype (M3) \\
+
+
+5. Ethics approval, pilot, and protocol freeze:
+ethics submission in early November and written approval before any pilot or
+main data; confirmation of at least three recruitment channels with documented
+combined reach of 2,000 learners and an expression-of-interest survey of 200;
+15 December go/no-go review; pilot testing
+of task clarity, interface usability, logging quality, confidence elicitation,
+and calibration of the confidence threshold $\tau$ and the examination cut-off;
+precision check for the primary contrasts and the high-confidence error count;
+pre-registration &
+November 2026--January 2027 &
+Ethics approval; confirmed recruitment pool; frozen configuration
+($\tau$, $\delta_Q$, $N$) and registered protocol (M4) \\
+
+
+6. Main experiment:
+online recruitment until the preregistered target sample is reached
+(provisionally $N=60$ analysable), counterbalanced assignment, remote data
+collection, recruitment log, monitoring of exclusions, quality control &
+February 2027 &
+Complete and anonymised trial dataset (M5) \\
+
+
+7. Data analysis:
+data cleaning, descriptive statistics, mixed-effects models for accuracy and
+total decision time, descriptive secondary examination, reliance, and
+blind-spot safety analyses, plus exploratory premise and confidence-drift
+checks &
+March 2027 &
+Reproducible analysis scripts and preliminary results (M6) \\
+
+
+8. Thesis writing:
+writing the methods, results, discussion, limitations, and conclusion;
+tables and figures; internal revision and proofreading &
+March--April 2027 &
+Complete thesis draft (M7) \\
+
+
+9. Thesis finalisation:
+final revision, formatting, reference checking, documentation of the software
+artefacts, and supplementary materials &
+By 15 May 2027 &
+Submitted bachelor's thesis (M8) \\
+
+
+10. Optional extension:
+if time permits, preparation of a research paper from the thesis (an
+aspiration, not a required outcome) &
+After 15 May 2027 &
+Optional paper draft \\
+
+
+\end{longtable}
+\normalsize
+
+\paragraph{Principal risks.}
+Recruitment is the largest risk. The design mitigates it with multi-channel
+online recruitment across Russian universities and student communities,
+documented combined reach of at least 2,000 learners, a pre-study
+expression-of-interest survey of 200, rolling recruitment across two terms, and a
+recruitment log; if the target is not met, the achieved precision is reported
+rather than the intended precision. Ethics approval is the other schedule risk:
+submission is in early November, approval is required before any pilot or main
+data, and a go/no-go review on 15 December triggers a schedule shift rather than
+data collection without approval. Benchmark construction and
+annotation may take longer than planned; the four-week slot has no dependent
+downstream task until the prototype is complete. Technical logging failures are
+mitigated by a pilot and by server-side logging of every trial. If the pilot
+indicates that the threshold is poorly placed, $\tau$ is recalibrated before
+preregistration and the change is documented.
+

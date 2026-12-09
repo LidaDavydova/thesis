@@ -1,0 +1,35 @@
+%=====================================================================
+\section{Novelty and Contributions}
+%=====================================================================
+
+
+The novelty is \emph{not} the observation that confidence relates to reliance
+on AI---miscalibration is well documented \cite{KrugerDunning1999,Bo2025} and
+taken here as a premise---but the combination of elements usually studied in
+isolation: (i)~confidence as a per-trial \emph{trigger} deciding \emph{when}
+support is shown, rather than an outcome to be calibrated or an AI-side
+uncertainty signal; (ii)~\emph{independent, execution-based} evidence (tests,
+traces, counterexamples) rather than additional AI-generated explanations;
+(iii)~a programming setting in which recommendations are pre-validated and
+objective evidence exists; and (iv)~an explicit effort--quality trade-off
+evaluation, treating verification effort as a first-class outcome
+\cite{CascadedLM2025,Zhang2024Verify}.
+
+
+The thesis is expected to contribute: (1)~trial-level empirical evidence,
+analysed with mixed-effects models, on whether a simple confidence-based
+policy reduces verification effort while preserving final-answer accuracy
+(RQ1--RQ2); (2)~an explicit escalation rule that states who recommends, who
+provides evidence, who decides, and what is recorded, and that treats the three
+conditions as three escalation policies within one specification
+\cite{Ciancarini2027}; (3)~a validated benchmark of 18 introductory Python
+tasks with fixed, pre-validated LLM recommendations (balanced
+correct/incorrect), task-type and difficulty labels, and verification data;
+(4)~a reproducible prototype of the three conditions with complete logging,
+including evidence examination; (5)~an analysis pipeline for the primary
+outcome and effort measures.
+The contribution is deliberately not a new LLM, a new algorithm, or a
+tutoring system: the confidence gate is intentionally simple, and its value
+lies in the controlled empirical comparison against always-available and
+no-verification baselines in a reproducible human--AI interaction experiment.
+
