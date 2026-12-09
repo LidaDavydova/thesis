@@ -1,18 +1,55 @@
 # Verification log
 
 Every load-bearing claim in `insights/` (each number, each quote, each "X shows Y") gets one
-row before it reaches the thesis. Check deterministically first: grep the converted text,
-resolve the DOI. A second model from another vendor only for what grep cannot settle.
-
-One fact per row: a number and the definition of its metric are two rows, each with its
-own page. Grep the claim's number or key word to find the passage, then read the hit:
-`verbatim` (the passage says it as written) · `partial` (paraphrased or rounded: fix the
-wording to match the source) · `not found` (no passage: give a second model the section the
-summary cites, or reread it, then rewrite or drop). Result of a DOI lookup: `match` or `mismatch` (authors,
-title, year). Nothing `not found` or `mismatch` is kept on trust.
+row before it reaches the thesis, and so does every number `scripts/check_numbers.py` flags
+in a summary. Check deterministically first: grep the converted text, resolve the DOI.
 
 | # | Claim | Key | Check | Result | Where | Action |
 |---|-------|-----|-------|--------|-------|--------|
-| V1 | Code Complexity +41.64% after Cursor adoption | `he2025speed` | `grep -n "41.64" lit/converted/aiqa_16_he2025_*.md` | verbatim | line 220, p. 7 Table 2 | none |
-| V2 | Code Complexity: "Overall cognitive complexity", per SonarQube | `he2025speed` | `grep -n "cognitive" lit/converted/aiqa_16_he2025_*.md` | verbatim | line 144, p. 5 | name the metric in the insight |
-| V3 | draft reference: authors Muske, Serebrenik | `guo2023falsepositives` | `get_crossref_paper_by_doi` 10.1109/TSE.2023.3329667 | mismatch | CrossRef: Guo, Tan, Liu et al. | authors corrected in the draft and `references.bib` |
+| V1 | Bib entry authors/title/year match the record | LeeSee2004 | CrossRef DOI 10.1518/hfes.46.1.50_30392 | match | CrossRef | none |
+| V2 | Bib entry authors/title/year match the record | KrugerDunning1999 | CrossRef DOI 10.1037/0022-3514.77.6.1121 | match | CrossRef | none |
+| V3 | Bib entry authors/title/year match the record | PoursabziSangdeh2021 | CrossRef DOI 10.1145/3411764.3445315 | match | CrossRef | none |
+| V4 | Bib entry authors/title/year match the record | Schemmer2023Appropriate | CrossRef DOI 10.1145/3581641.3584066 | match | CrossRef | none |
+| V5 | Bib entry authors/title/year match the record | Bo2025 | CrossRef DOI 10.1145/3706598.3714097 | match | CrossRef | none |
+| V6 | Bib entry authors/title/year match the record | Chen2023 | CrossRef DOI 10.1145/3610219 | match | CrossRef | none |
+| V7 | Bib entry authors/title/year match the record | Bansal2021 | CrossRef DOI 10.1145/3411764.3445717 | match | CrossRef | none |
+| V8 | Bib entry authors/title/year match the record | Wang2019 | CrossRef DOI 10.1145/3290605.3300831 | match | CrossRef | none |
+| V9 | Bib entry authors/title/year match the record | Kocielnik2019 | CrossRef DOI 10.1145/3290605.3300641 | match | CrossRef | none |
+| V10 | Bib entry authors/title/year match the record | Bucinca2021 | CrossRef DOI 10.1145/3449287 | match | CrossRef | none |
+| V11 | Published version is IMWUT 7 (CSCW1) Article 129, April 2023; bib year was 2022 | Vasconcelos2022 | CrossRef DOI 10.1145/3579605 + PDF header p. 1 (`lit/converted/Vasconcelos2022.md`) | mismatch → corrected | CrossRef + PDF p. 1 | year set to 2023, number/articleno added in `references.bib`; citation key still reads `Vasconcelos2022` — rename awaits Lidia's approval |
+| V12 | Bib entry authors/title/year match the record | Schemmer2022 | CrossRef DOI 10.1145/3514094.3534128 | match | CrossRef | none |
+| V13 | Bib entry authors/title/year match the record | SrinivasanAdjustForTrust | CrossRef DOI 10.1145/3742413.3789136 | match | CrossRef | none |
+| V14 | Bib entry authors/title/year match the record | Zhang2024Verify | CrossRef DOI 10.1145/3670653.3670660 | match | CrossRef | none |
+| V15 | Bib entry authors/title/year match the record | CascadedLM2025 | CrossRef DOI 10.52202/085713-0388 | match | CrossRef | none |
+| V16 | Bib entry authors/title/year match the record | Liu2023EvalPlus | CrossRef DOI 10.52202/075280-0943 | match | CrossRef | PDF fetched from arXiv 2305.01210 v3 |
+| V17 | Bib entry authors/title/year match the record | Ciancarini2027 | CrossRef DOI 10.1016/j.jlamp.2026.101192 | match | CrossRef | year 2027 confirmed: JLAMP assigns the article to the 2027 issue |
+| V18 | Bib entry authors/title/year match the record | Cambaz2024 | CrossRef DOI 10.1145/3626252.3630958 | match | CrossRef | none |
+| V19 | Bib entry authors/title/year match the record | Denny2024 | CrossRef DOI 10.1145/3624720 | match | CrossRef | none |
+| V20 | Bib entry authors/title/year match the record | Ma2024 | CrossRef DOI 10.1007/978-3-031-64302-6_19 | match | CrossRef | none |
+| V21 | Entry was malformed (volume `{115 2}`, pages `502-17`, no DOI); correct record is Psychological Review 115(2) 502-517 | MooreHealy2008 | CrossRef DOI 10.1037/0033-295X.115.2.502 | mismatch → corrected | CrossRef | entry rewritten in `references.bib` with DOI |
+| V22 | Bib entry authors/title/year match the record | YanivKleinberger2000 | CrossRef DOI 10.1006/obhd.2000.2909 | match | CrossRef | none |
+| V23 | Bib entry authors/title/year match the record | Baayen2008 | CrossRef DOI 10.1016/j.jml.2007.12.005 | match | CrossRef | none |
+| V24 | Bib entry authors/title/year match the record | Piaggio2006 | CrossRef DOI 10.1001/jama.295.10.1152 | match | CrossRef | none |
+| V25 | Bib entry authors/title/year match the record | Lakens2017 | CrossRef DOI 10.1177/1948550617697177 | match | CrossRef | none |
+| V26 | Bib entry authors/title/year match the record | Kazemitabaar2023 | CrossRef DOI 10.1145/3544548.3580919 | match | CrossRef | none |
+| V27 | Bib entry authors/title/year match the record | Prather2024 | CrossRef DOI 10.1145/3632620.3671116 | match | CrossRef | none |
+| V28 | Bib entry authors/title/year match the record | Suresh2021 | CrossRef DOI 10.1145/3465416.3483305 | match | CrossRef | none |
+| V29 | MBPP task set comes from this paper | Austin2021MBPP | arXiv abs page 2108.07732 | match | arXiv | no DOI (arXiv-only); cited in ch3 |
+
+## Conversion provenance
+
+All 19 PDFs in `lit/pdfs/` were converted to `lit/converted/<key>.md` with `<!-- page N -->`
+markers by `scripts/convert_pdf.py` (per-page anydoc). Eight pages that anydoc falsely
+rejected as ImageBased (they carry a text layer) were filled in-place with
+`pdftotext -layout`: PoursabziSangdeh2021 p. 9, Cambaz2024 p. 1, Bo2025 pp. 18-21,
+Chen2023 pp. 30-31. Page numbers
+in those passages are exact; reading order inside a page may differ from the visual column
+order — quote from neighbouring converted pages, not from patched ones, where possible.
+
+## Insight claims
+
+No `insights/` file exists yet, so there is nothing to log here beyond the entry checks above.
+Each Chapter 2 claim in the thesis must get its own row once summaries and insights exist:
+the 21 keys marked `Summary: no` in `status.md` are Phase 3 work, and the three keys without
+a PDF (Bansal2021, Ciancarini2027, MooreHealy2008) are cited in Chapter 2 **unread at
+source** — their Chapter 2 claims cannot be verified until the PDFs arrive (see download.md).
