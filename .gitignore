@@ -43,3 +43,6 @@ pilot/data/report-*/
 *.swo
 *~
 *.tmp
+
+# Publisher PDFs are copyrighted: keep them local (lit-review starter)
+lit/pdfs/*.pdf
