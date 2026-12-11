@@ -78,6 +78,7 @@ order — quote from neighbouring converted pages, not from patched ones, where 
 | S18 | Liu2023EvalPlus full summary (all numbers, quotes, page cites) | Liu2023EvalPlus | check_numbers.py vs converted | 1 fix (venue 'pp. 21558-21572' misparsed as page-cite range → 'pages'), rerun 34 numbers 0 to fix | summaries/Liu2023EvalPlus.md | notes via subagent; paper's own 764.1/774.8 inconsistency handled by citing 764.1 (p. 6) only; scrambled table cells excluded |
 | S19 | Denny2024 full summary (all numbers, quotes, page cites) | Denny2024 | check_numbers.py vs converted | match, 4 numbers 0 to fix | summaries/Denny2024.md | notes via subagent; numbers deliberately sparse — secondary-sourced figures kept in words with primaries named (Finnie-Ansley, Sarsa, Perry); venue corrected CACM 67(2) viewpoint, not ITiCSE |
 | S20 | Cambaz2024 full summary (all numbers, quotes, page cites) | Cambaz2024 | check_numbers.py vs converted | match, 0 numeric page-cites (counts kept in words) | summaries/Cambaz2024.md | bachelor-thesis-derived SLR — cited as secondary synthesis; load-bearing numbers belong to primaries (Prather, Kazemitabaar2023, Sarsa, Finnie-Ansley) |
+| S21 | Ma2024 full summary (all numbers, quotes, page cites) | Ma2024 | check_numbers.py vs converted | match, 4 numbers 0 to fix | summaries/Ma2024.md | exact p-values obfuscated by Springer italics — significance cited in words; headline percentages deliberately not repeated |
 
 ## Insight claims
 

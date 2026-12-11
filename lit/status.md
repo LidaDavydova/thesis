@@ -32,7 +32,7 @@ relevance dimensions in `topic.md`; summaries are the next phase.
 | 18 | `Ciancarini2027` | Who is in charge? Coordination and governance in agentic software engineering | 2.6 | yes | yes | yes | yes | HIGH 11/20 — governance/escalation vocabulary for 2.6 and O1 (position paper, no evidence) (dimensions tentative until topic.md confirmed) |
 | 19 | `Cambaz2024` | Use of AI-driven Code Generation Models in Teaching and Learning Programming: a Systematic Literature Review | 2.7 | yes | yes | yes | yes | MEDIUM 14/20 — 2.7 synthesis anchor: over-reliance in 8 of 21 papers; bachelor-thesis SLR, cite as secondary |
 | 20 | `Denny2024` | Computing Education in the Era of Generative AI | 2.7 | yes | yes | yes | yes | MEDIUM 14/20 — 2.7 framing anchor: code literacy = read/test/verify; Perry-via-p.5 confidence-inverse warrant; CACM viewpoint, numbers secondary |
-| 21 | `Ma2024` | How to Teach Programming in the AI Era? Using LLMs as a Teachable Agent for Debugging | 2.7 | yes | yes | no | yes | pending — debugging with LLMs, 2.7 |
+| 21 | `Ma2024` | How to Teach Programming in the AI Era? Using LLMs as a Teachable Agent for Debugging | 2.7 | yes | yes | yes | yes | HIGH 15/20 — train-verification-skills pole: curated LLM-bug practice vs our per-trial gate; what-to-offload question |
 
 ## Foundational references, BibTeX only
 
