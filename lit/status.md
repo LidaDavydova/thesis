@@ -47,7 +47,7 @@ Standards, books and classics cited without a PDF in the repo.
 | 5 | `Lakens2017` | Equivalence Tests: A Practical Primer | planned ch3 | method citation |
 | 6 | `Kazemitabaar2023` | Studying the effect of AI Code Generators on Supporting Novice Learners | uncited yet | strong 2.7 candidate — snowball target |
 | 7 | `Prather2024` | The Widening Gap: The Benefits and Harms of Generative AI for Novice Programmers | uncited yet | strong 2.7 candidate — snowball target |
-| 8 | `Suresh2021` | A Framework for Understanding Sources of Harm throughout the ML Life Cycle | uncited yet | PDF in lit/pdfs; use TBD |
+| 8 | `Suresh2021` | A Framework for Understanding Sources of Harm throughout the ML Life Cycle | uncited yet | converted + summarised; not cited in Chapter 2 — candidates: introduction motivation frame, methodology benchmark-bias caveat; use TBD |
 
 <!--
 Relevance is HIGH / MED / LOW followed by a reason and the RQ it serves. A bare "HIGH"

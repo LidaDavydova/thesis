@@ -79,6 +79,7 @@ order — quote from neighbouring converted pages, not from patched ones, where 
 | S19 | Denny2024 full summary (all numbers, quotes, page cites) | Denny2024 | check_numbers.py vs converted | match, 4 numbers 0 to fix | summaries/Denny2024.md | notes via subagent; numbers deliberately sparse — secondary-sourced figures kept in words with primaries named (Finnie-Ansley, Sarsa, Perry); venue corrected CACM 67(2) viewpoint, not ITiCSE |
 | S20 | Cambaz2024 full summary (all numbers, quotes, page cites) | Cambaz2024 | check_numbers.py vs converted | match, 0 numeric page-cites (counts kept in words) | summaries/Cambaz2024.md | bachelor-thesis-derived SLR — cited as secondary synthesis; load-bearing numbers belong to primaries (Prather, Kazemitabaar2023, Sarsa, Finnie-Ansley) |
 | S21 | Ma2024 full summary (all numbers, quotes, page cites) | Ma2024 | check_numbers.py vs converted | match, 4 numbers 0 to fix | summaries/Ma2024.md | exact p-values obfuscated by Springer italics — significance cited in words; headline percentages deliberately not repeated |
+| S22 | Suresh2021 full summary (all numbers, quotes, page cites) | Suresh2021 | check_numbers.py vs converted | match, 1 number 0 to fix | summaries/Suresh2021.md | framework paper — taxonomy sentences only are citable; all figures inherited from cited examples |
 
 ## Insight claims
 
