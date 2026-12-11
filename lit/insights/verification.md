@@ -63,6 +63,7 @@ order — quote from neighbouring converted pages, not from patched ones, where 
 | S8 | PoursabziSangdeh2021 full summary (all numbers, quotes, page cites) | PoursabziSangdeh2021 | check_numbers.py vs converted | 3 flags fixed (section token; r2 page; multi-page N list form), rerun 4 numbers 0 to fix | summaries/PoursabziSangdeh2021.md | statistics deliberately cited in words — ACM italics obfuscate digits |
 | S9 | Bo2025 full summary (all numbers, quotes, page cites) | Bo2025 | check_numbers.py vs converted | match, 6 numbers 0 to fix | summaries/Bo2025.md | significance levels cited in words; Appendix E stats (pp. 18-19 patched region) not cited numerically |
 | S10 | Bucinca2021 full summary (all numbers, quotes, page cites) | Bucinca2021 | check_numbers.py vs converted | 1 fix (demographics p. 8 → p. 9), rerun 3 numbers 0 to fix | summaries/Bucinca2021.md | F/p statistics obfuscated by ACM italics — significance cited in words |
+| S11 | Kocielnik2019 full summary (all numbers, quotes, page cites) | Kocielnik2019 | check_numbers.py vs converted | match, 4 numbers 0 to fix | summaries/Kocielnik2019.md | statistics cited sparingly; M-values verified on pp. 8-11 before writing |
 
 ## Insight claims
 
