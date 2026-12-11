@@ -18,7 +18,7 @@ relevance dimensions in `topic.md`; summaries are the next phase.
 | 4 | `PoursabziSangdeh2021` | Manipulating and Measuring Model Interpretability | 2.2 | yes | yes | no | yes | pending — explanations ≠ reliance, 2.3.1 |
 | 5 | `Schemmer2023Appropriate` | Appropriate Reliance on AI Advice: Conceptualization and the Effect of Explanations | 2.2 | yes | yes | no | yes | pending — defines the construct, all RQs |
 | 6 | `Bo2025` | To Rely or Not to Rely? Evaluating Interventions for Appropriate Reliance on LLMs | 2.2 | yes | yes | no | yes | pending — LLM-specific interventions, RQ1 |
-| 7 | `Chen2023` | Understanding the Role of Human Intuition on Reliance in Human-AI Decision-Making with Explanations | 2.2 | yes | yes | no | yes | pending — intuition/confidence link, RQ3 |
+| 7 | `Chen2023` | Understanding the Role of Human Intuition on Reliance in Human-AI Decision-Making with Explanations | 2.2 | yes | yes | yes | yes | HIGH 13/20 — reliance-formation mechanism, warrant for evidence-gate + confidence-adaptive call |
 | 8 | `Bansal2021` | Does the Whole Exceed its Parts? The Effect of AI Explanations on Complementary Team Performance | 2.3 | yes | yes | yes | yes | HIGH 12/20 — null result on explanations, anchor for 2.3.1 (dimensions tentative until topic.md confirmed) |
 | 9 | `Wang2019` | Designing Theory-Driven User-Centric Explainable AI | 2.3 | yes | yes | no | yes | pending — XAI design theory, 2.3.1 |
 | 10 | `Kocielnik2019` | Will You Accept an Imperfect AI? Exploring Designs for Adjusting End-user Expectations | 2.3 | yes | yes | no | yes | pending — expectation setting, 2.3.2 |

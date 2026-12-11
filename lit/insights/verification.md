@@ -58,6 +58,7 @@ order — quote from neighbouring converted pages, not from patched ones, where 
 | S3 | Ciancarini2027 full summary (all numbers, quotes, page cites) | Ciancarini2027 | check_numbers.py vs converted (5 numbers) | 1 wrong-page (section number 2.6 mistaken for page claim), rephrased; rerun 5 checked 0 to fix | summaries/Ciancarini2027.md | verification-burden sentence confirmed on p. 9 (converter page markers) |
 | S4 | LeeSee2004 full summary (all numbers, quotes, page cites) | LeeSee2004 | check_numbers.py vs converted (2 numbers after rewording) | match, rerun 0 to fix | summaries/LeeSee2004.md | pass 1 flagged section tokens '2.2' on two lines — reworded per S3 lesson |
 | S5 | KrugerDunning1999 full summary (all numbers, quotes, page cites) | KrugerDunning1999 | check_numbers.py vs converted | match, 9 numbers 0 to fix | summaries/KrugerDunning1999.md | none |
+| S6 | Chen2023 full summary (all numbers, quotes, page cites) | Chen2023 | check_numbers.py vs converted | match, 12 numbers 0 to fix | summaries/Chen2023.md | none |
 
 ## Insight claims
 
