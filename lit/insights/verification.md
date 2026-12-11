@@ -53,7 +53,9 @@ order — quote from neighbouring converted pages, not from patched ones, where 
 
 | # | Claim | Key | Check | Result | Where | Action |
 |---|-------|-----|-------|--------|-------|--------|
-| S1 | Bansal2021 full summary (all numbers, quotes, page cites) | Bansal2021 | check_numbers.py vs converted (24 numbers) | 1 mismatch, fixed | summaries/Bansal2021.md | "22% self-reported using confidence" moved p. 12 → p. 11 (Table 3 is on p. 11); rerun clean |
+| S1 | Bansal2021 full summary (all numbers, quotes, page cites) | Bansal2021 | check_numbers.py vs converted (24 numbers) | 1 mismatch, fixed | summaries/Bansal2021.md | "22% self-reported using confidence" moved p. 12 → p. 11 (Table 3 is on p. 11); rerun 2026-12-11 clean: 24 checked, 0 to fix |
+| S2 | MooreHealy2008 full summary (all numbers, quotes, page cites) | MooreHealy2008 | check_numbers.py vs converted (26 numbers) | match, rerun 0 to fix | summaries/MooreHealy2008.md | none |
+| S3 | Ciancarini2027 full summary (all numbers, quotes, page cites) | Ciancarini2027 | check_numbers.py vs converted (5 numbers) | 1 wrong-page (section number 2.6 mistaken for page claim), rephrased; rerun 5 checked 0 to fix | summaries/Ciancarini2027.md | verification-burden sentence confirmed on p. 9 (converter page markers) |
 
 ## Insight claims
 
