@@ -59,7 +59,8 @@ order — quote from neighbouring converted pages, not from patched ones, where 
 | S4 | LeeSee2004 full summary (all numbers, quotes, page cites) | LeeSee2004 | check_numbers.py vs converted (2 numbers after rewording) | match, rerun 0 to fix | summaries/LeeSee2004.md | pass 1 flagged section tokens '2.2' on two lines — reworded per S3 lesson |
 | S5 | KrugerDunning1999 full summary (all numbers, quotes, page cites) | KrugerDunning1999 | check_numbers.py vs converted | match, 9 numbers 0 to fix | summaries/KrugerDunning1999.md | none |
 | S6 | Chen2023 full summary (all numbers, quotes, page cites) | Chen2023 | check_numbers.py vs converted | match, 12 numbers 0 to fix | summaries/Chen2023.md | none |
-| S7 | Schemmer2023Appropriate full summary (all numbers, quotes, page cites) | Schemmer2023Appropriate | check_numbers.py vs converted | 2 fixed ("50%" down-sampling fact lives on p. 9 not p. 7 → reworded without digit; "1% level" collided with 0.01/0.1 digits → words), rerun 8 checked 0 to fix | summaries/Schemmer2023Appropriate.md | italics-obfuscated statistics (t/p values as 1*.*95) deliberately not cited numerically |
+| S7 | Schemmer2023Appropriate full summary (all numbers, quotes, page cites) | Schemmer2023Appropriate | check_numbers.py vs converted | 2 mismatches fixed, rerun 8 numbers 0 to fix | summaries/Schemmer2023Appropriate.md | down-sampling fact moved to p. 9; significance phrased in words (ACM italic obfuscation) |
+| S8 | PoursabziSangdeh2021 full summary (all numbers, quotes, page cites) | PoursabziSangdeh2021 | check_numbers.py vs converted | 3 flags fixed (section token; r2 page; multi-page N list form), rerun 4 numbers 0 to fix | summaries/PoursabziSangdeh2021.md | statistics deliberately cited in words — ACM italics obfuscate digits |
 
 ## Insight claims
 
