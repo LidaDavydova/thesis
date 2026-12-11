@@ -38,3 +38,13 @@ Read 2026-12-12 from `lit/converted/Bucinca2021.md` (21 pp ACM layout; body pp. 
 - NFC moderation: effort-inducing interventions unequally effective by cognitive motivation — parallels the thesis's initial-confidence strata (who benefits from forcing?) and the IGI audit template (disaggregate trial results by stratum).
 - The unclosed gap (their own conclusion): forcing reduces but never eliminates overreliance, and never makes teams beat AI-alone → the thesis's escalation idea: not more deliberation pressure, but independent evidence (execution) delivered conditionally.
 - Not for: code, LLMs, education field, verification TIME measurement (they measured no time), confidence elicitation.
+
+## Evidence-format findings (2026-12-11) — verification-evidence design for benchmark `select_impl`
+
+- Where friction belongs: if the goal is more engagement, put it in a REQUIRED ACTION, not in
+  harder-to-read evidence — the acceptability trade-off quote (p. 3) shows effectiveness
+  rising with difficulty users disliked. Relevant if the benchmark tasks turn out too easy:
+  add a forcing step (predict the failing candidate before opening the evidence), not an
+  opaque evidence format.
+- CF3 never eliminated overreliance (p. 3), so forcing alone is not the answer either; it is
+  the fallback lever, ranked below instance difficulty and non-decisiveness.

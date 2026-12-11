@@ -43,3 +43,39 @@ Read 2026-12-12 from `lit/converted/Vasconcelos2022.md` (38 pp IMWUT layout; bod
 - "we observe that people will not overrely if they know the AI is wrong" (pp. 20-21)
 - "simply did not have time to engage with feature-based explanations ... requested evidence that the tool had been clinically validated" (p. 31, summarizing [37])
 - "explanations are especially beneficial when tasks are hard" (p. 28)
+
+## Evidence-format findings (2026-12-11) — verification-evidence design for benchmark `select_impl`
+
+Used to settle a benchmark design question: the author judged the `test_plan` evidence
+(concrete calls + expected values) "too easy — you can just run the test in your head" and
+considered replacing it with prose behavioural constraints. The cost-benefit framework says
+the opposite: cheap verification is the mechanism, not a flaw.
+
+- Verification-cost parity kills verification: "If it takes roughly as much effort to verify
+  an AI's explanation as it does to complete the task manually, then we should expect people
+  to sometimes forego verifying the explanation (either by overrelying or by completing the
+  task alone)" (p. 3).
+- Prediction 1: "As tasks increase in difficulty, there will be greater reductions in
+  overreliance with explanations, compared to only getting predictions" (p. 6); supported —
+  "overreliance does not change with explanations in easy tasks; and overreliance decreases
+  with explanations in hard tasks" (p. 15).
+- Prediction 2: "As the effort to understand the explanation decreases, overreliance
+  decreases" (p. 7); H2a supported — "as explanations increase in difficulty to understand,
+  overreliance on the AI increases" (p. 18). This is the direct warrant AGAINST making
+  benchmark evidence harder to parse (prose constraints, invariants, long mental simulation).
+- The saliency ladder of Study 2 is a format ladder at fixed content: the same path is shown
+  as a highlighted route or as a written sequence of turns (p. 17) — representation, not
+  information, moves the cost of verification. `test_plan` (executable) sits at the cheap end,
+  prose spec constraints at the expensive end.
+
+### For the benchmark
+
+- Keep concrete, executable evidence; regulate difficulty through the *instance* and through
+  non-decisiveness, never through evidence opacity.
+- Cost bound for the pilot: evidence must verify far cheaper than solving the task alone
+  (p. 3), but not for free, or the static-vs-adaptive effort contrast has no room to appear.
+
+### Quotes
+
+- "explanations that are easier to parse are thus easier to discern when they are correct or
+  incorrect" (p. 7)

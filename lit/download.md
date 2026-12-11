@@ -2,12 +2,16 @@
 
 Missing PDFs, highest priority first. Fetch from the top down.
 
-Nothing to download: every paper cited in `thesis-v2/chapter2.tex` now has a PDF in
-`lit/pdfs/`. The three publisher-paid ones below were downloaded by Lidia in a browser
-on 2026-12-11 after automated open-access download failed.
+Every paper cited in `thesis-v2/chapter2.tex` has a PDF in `lit/pdfs/`. The three
+publisher-paid ones below were downloaded by Lidia in a browser on 2026-12-11 after automated
+open-access download failed. The one new acquisition below is not cited yet: it was found
+while reading the reference lists of `Zhang2024Verify` and `Vasconcelos2022` and is the
+primary source for the §2.4 claim that verification, not explanation, is what makes advice
+usable.
 
 | Author | Year | Title | URL |
 |--------|------|-------|-----|
+| Fok, Weld | 2023 | In Search of Verifiability: Explanations Rarely Enable Complementary Performance in AI-Advised Decision Making (v4, 2024-02-01) | https://arxiv.org/abs/2305.07722 (arXiv, working paper; DOI 10.48550/arXiv.2305.07722) |
 
 ## Got it
 

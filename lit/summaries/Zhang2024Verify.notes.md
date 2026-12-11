@@ -40,3 +40,27 @@ Read 2026-12-12 from `lit/converted/Zhang2024Verify.md` (15 pp ACM layout; body 
 - Not for: LLMs, code, education, adaptive policy, verification TIME.
 
 Scoring plan: construct 5 (overreliance × difficulty × verifiability, the gate's exact moderating structure), verif-cost 4 (verifiability as the causal mechanism, Fok-Weld framing), code/LLM 0, method 4 (n=200, mixed models, controlled instance selection; single task family caps at 4), education 0 = HIGH 13/20.
+
+## Evidence-format findings (2026-12-11) — verification-evidence design for benchmark `select_impl`
+
+- Verification needs a pre-existing answer: "for easy decisions, explanations can reduce
+  overreliance, likely because users can easily make the decision themselves and hence verify
+  the AI using the explanations" (p. 8). Evidence cannot substitute for competence.
+- Difficulty dissolves the effect: "With increasing decision difficulty, this positive effect
+  of explanations became smaller and disappeared entirely for the most difficult decisions"
+  (p. 7). Consequence for the benchmark: evidence type is a weak lever inside a difficulty
+  stratum; difficulty itself is the strong one.
+- Their reconciliation of the Vasconcelos/Zhang disagreement on direction: Vasconcelos varies
+  task complexity so that verification cost changes with it, while Zhang varies instance
+  difficulty at fixed explanation cost (p. 2). Useful for §2.4: "task difficulty" and
+  "verification cost" are separate axes and the corpus conflates them.
+- Instance-selection method worth copying: instances kept only where the AI is (1) wrong and
+  (2) different from what the participant would decide alone (p. 3) — maps onto the seeded
+  perturbed recommendations; and difficulty is MEASURED, not labelled — preliminary decision
+  difficulty scores from a volunteer labelling panel, then 14 of 19 instances chosen for even
+  coverage of the score range (p. 4). The benchmark currently assigns `difficulty` by blind
+  annotator rating; this is a precedent for measuring it instead.
+
+### Quotes
+
+- "You can only verify when you know the answer" (title, p. 1)
