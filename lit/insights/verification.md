@@ -59,6 +59,7 @@ order — quote from neighbouring converted pages, not from patched ones, where 
 | S4 | LeeSee2004 full summary (all numbers, quotes, page cites) | LeeSee2004 | check_numbers.py vs converted (2 numbers after rewording) | match, rerun 0 to fix | summaries/LeeSee2004.md | pass 1 flagged section tokens '2.2' on two lines — reworded per S3 lesson |
 | S5 | KrugerDunning1999 full summary (all numbers, quotes, page cites) | KrugerDunning1999 | check_numbers.py vs converted | match, 9 numbers 0 to fix | summaries/KrugerDunning1999.md | none |
 | S6 | Chen2023 full summary (all numbers, quotes, page cites) | Chen2023 | check_numbers.py vs converted | match, 12 numbers 0 to fix | summaries/Chen2023.md | none |
+| S7 | Schemmer2023Appropriate full summary (all numbers, quotes, page cites) | Schemmer2023Appropriate | check_numbers.py vs converted | 2 fixed ("50%" down-sampling fact lives on p. 9 not p. 7 → reworded without digit; "1% level" collided with 0.01/0.1 digits → words), rerun 8 checked 0 to fix | summaries/Schemmer2023Appropriate.md | italics-obfuscated statistics (t/p values as 1*.*95) deliberately not cited numerically |
 
 ## Insight claims
 
