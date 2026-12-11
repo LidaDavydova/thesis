@@ -13,7 +13,7 @@ relevance dimensions in `topic.md`; summaries are the next phase.
 | # | Key | Title | Section | PDF | Converted | Summary | BibTeX | Relevance |
 |---|-----|-------|---------|-----|-----------|---------|--------|-----------|
 | 1 | `LeeSee2004` | Trust in Automation: Designing for Appropriate Reliance | 2.1 | yes | yes | yes | yes | MEDIUM 9/20 — framing anchor: calibration vocabulary, verification-cost lineage, adaptive-automation precedent |
-| 2 | `KrugerDunning1999` | Unskilled and Unaware of It | 2.1 | yes | yes | no | yes | pending — confidence–competence premise, RQ3 |
+| 2 | `KrugerDunning1999` | Unskilled and Unaware of It | 2.1 | yes | yes | yes | yes | HIGH 13/20 — confidence–competence premise, primary warrant for RQ3 stratum |
 | 3 | `MooreHealy2008` | The Trouble with Overconfidence | 2.2 | yes | yes | yes | yes | HIGH 11/20 — confidence taxonomy + hard-task asymmetry; basis for 2.2/2.5 and RQ3 (dimensions tentative until topic.md confirmed) |
 | 4 | `PoursabziSangdeh2021` | Manipulating and Measuring Model Interpretability | 2.2 | yes | yes | no | yes | pending — explanations ≠ reliance, 2.3.1 |
 | 5 | `Schemmer2023Appropriate` | Appropriate Reliance on AI Advice: Conceptualization and the Effect of Explanations | 2.2 | yes | yes | no | yes | pending — defines the construct, all RQs |
