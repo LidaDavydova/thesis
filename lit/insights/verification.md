@@ -38,18 +38,21 @@ in a summary. Check deterministically first: grep the converted text, resolve th
 
 ## Conversion provenance
 
-All 19 PDFs in `lit/pdfs/` were converted to `lit/converted/<key>.md` with `<!-- page N -->`
-markers by `scripts/convert_pdf.py` (per-page anydoc). Eight pages that anydoc falsely
-rejected as ImageBased (they carry a text layer) were filled in-place with
+All 22 PDFs in `lit/pdfs/` have been converted to `lit/converted/<key>.md` with
+`<!-- page N -->` markers by `scripts/convert_pdf.py` (per-page anydoc). Eight pages that
+anydoc falsely rejected as ImageBased (they carry a text layer) were filled in-place with
 `pdftotext -layout`: PoursabziSangdeh2021 p. 9, Cambaz2024 p. 1, Bo2025 pp. 18-21,
 Chen2023 pp. 30-31. Page numbers
 in those passages are exact; reading order inside a page may differ from the visual column
 order — quote from neighbouring converted pages, not from patched ones, where possible.
 
+2026-12-11: Lidia added Bansal2021 (16 pp.), Ciancarini2027 (13 pp.) and MooreHealy2008
+(16 pp., APA version); all three converted clean from their text layer, no patches.
+
 ## Insight claims
 
 No `insights/` file exists yet, so there is nothing to log here beyond the entry checks above.
 Each Chapter 2 claim in the thesis must get its own row once summaries and insights exist:
-the 21 keys marked `Summary: no` in `status.md` are Phase 3 work, and the three keys without
-a PDF (Bansal2021, Ciancarini2027, MooreHealy2008) are cited in Chapter 2 **unread at
-source** — their Chapter 2 claims cannot be verified until the PDFs arrive (see download.md).
+the 21 keys marked `Summary: no` in `status.md` are Phase 3 work. All 21 now have a PDF and
+a converted text (Bansal2021, Ciancarini2027, MooreHealy2008 added 2026-12-11), so every
+Chapter 2 citation is readable at source.
