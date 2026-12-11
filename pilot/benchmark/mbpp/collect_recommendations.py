@@ -401,8 +401,12 @@ def apply_selection(tasks: list[dict], assignment: dict[str, dict], args, pertur
             "model_hash": args.model_hash,
         }
         task["flags"]["model_seeded"] = perturbed
+        # Idempotent: a re-selection strips the sentence a previous run added,
+        # so running this script twice does not repeat it in the notes.
+        notes = task["annotations"].get("notes", "").split(" Recommendation pending")[0]
+        notes = notes.split(" Recommendation selected from offline")[0]
         task["annotations"]["notes"] = (
-            task["annotations"].get("notes", "").split(" Recommendation pending")[0]
+            notes
             + " Recommendation selected from offline Qwen3-8B samples; correctness is analysis-only."
         )
     (HERE / "recommendations_selection.json").write_text(

@@ -155,13 +155,21 @@ on line 5". Define decisiveness explicitly:
 Then re-score all 18 evidence blocks and report the distribution. Aim for a
 deliberate mix, not an accident.
 
-> **Update (resolved for `select_impl`).** The evidence is now a `test_plan`:
-> declared `display` calls with their expected values and no candidate
-> results. The builder rejects any plan that decides the answer or eliminates
-> no candidate, so a participant who simulates the plan mentally still faces
-> two (T15-T19) or three (T13) consistent candidates and `decisiveness:
-> partial` is accurate. The remaining re-scoring (line-level `identify_bug`
-> judgements) is still open.
+> **Update (resolved for `select_impl`).** The evidence is a `test_plan` of
+> declared `display` calls with **no expected values** and no candidate results:
+> printing the value let a participant trace code against given numbers without
+> consulting the specification. The builder rejects a plan that decides the
+> answer, eliminates nobody, or states a value, and `validate_plans.py` also
+> checks that a wrong recommendation is eliminated. Participants still face two
+> consistent candidates (T15-T19) and `decisiveness: partial` is accurate.
+> **Open exception, T13:** its distractors cannot host non-decisive evidence — A
+> (`str + int`) fails exactly the mixed-type calls, and every mixed-type call
+> also fails C (`sorted` raises `TypeError` on a mixed list) and D (drops the
+> strings), while a single-type call eliminates at most D. Any plan that
+> eliminates the wrong recommendation A therefore leaves only the canonical
+> candidate, so T13 fails the "a wrong recommendation must be catchable" guard.
+> Fixing it means replacing a distractor, i.e. changing task content. The
+> remaining re-scoring (line-level `identify_bug` judgements) is still open.
 
 ### M5. Recommendation text is authored, not raw model output
 

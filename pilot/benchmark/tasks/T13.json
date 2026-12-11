@@ -23,8 +23,8 @@
   "evidence": [
     {
       "kind": "test_plan",
-      "title": "Tests with expected results",
-      "body": "These tests check the specification. No candidate has been run\nfor you: work out which candidates pass every test.\n\nTest 1: sort_mixed_list(['b', 'a', 'a'])\nExpected: ['a', 'a', 'b']\nTest 2: sort_mixed_list([3, 1, 2])\nExpected: [1, 2, 3]",
+      "title": "Specification calls to check against every candidate",
+      "body": "The specification decides these calls, not the candidates.\nFor each call work out what the specification requires, then\ncheck every candidate against all of them: a candidate is\nacceptable only if it satisfies every call. None of them has\nbeen run for you.\n\nTest 1: sort_mixed_list(['b', 'a', 'a'])\nTest 2: sort_mixed_list([3, 1, 2])",
       "table": null,
       "decisiveness": "partial"
     }

@@ -41,10 +41,13 @@ Each task carries a list of verification artifacts. An artifact has:
 Evidence is derived from the task specification and reference answer, never
 from the recommendation. It never states whether the recommendation is correct.
 The builder executes every MBPP test (plus task-specific boundary tests) and
-records the observed return values in the evidence body. For `check_spec` and
-`select_impl` the panel shows inputs and returned values only — no `PASS`/`FAIL`
-and no `expected`/`actual` labels — so the participant must compare the values
-with the specification. `identify_bug` may still show an expected/actual
+records the observed return values in the evidence body. For `check_spec` the
+panel shows inputs and returned values only — no `PASS`/`FAIL` and no
+`expected`/`actual` labels — so the participant must compare the values with the
+specification. `select_impl` shows no values at all: its `test_plan` lists the
+calls and leaves the requirement to the specification, because printing the
+expected value would let a participant trace code against given numbers without
+ever reading the specification. `identify_bug` may still show an expected/actual
 mismatch, because a failing assertion exposes the defect without localising the
 faulty line. A buggy task carries two artifacts: the counterexample and a
 variable trace of that call, listing each source line where a local variable

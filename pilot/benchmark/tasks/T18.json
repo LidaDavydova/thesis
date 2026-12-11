@@ -23,8 +23,8 @@
   "evidence": [
     {
       "kind": "test_plan",
-      "title": "Tests with expected results",
-      "body": "These tests check the specification. No candidate has been run\nfor you: work out which candidates pass every test.\n\nTest 1: first([1, 2, 3, 4, 5, 6, 6], 6, 6)\nExpected: 5\nTest 2: first([1, 1, 1, 2, 3], 1, 5)\nExpected: 0",
+      "title": "Specification calls to check against every candidate",
+      "body": "The specification decides these calls, not the candidates.\nFor each call work out what the specification requires, then\ncheck every candidate against all of them: a candidate is\nacceptable only if it satisfies every call. None of them has\nbeen run for you.\n\nTest 1: first([1, 2, 3, 4, 5, 6, 6], 6, 6)\nTest 2: first([1, 1, 1, 2, 3], 1, 5)",
       "table": null,
       "decisiveness": "partial"
     }

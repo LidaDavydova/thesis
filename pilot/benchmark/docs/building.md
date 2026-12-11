@@ -23,15 +23,42 @@ executes the original MBPP tests against every generated implementation,
 computes the canonical answer, and refuses to write a task set unless every
 `select_impl` has exactly one passing candidate and every bug/non-compliance is
 reproducible.  The `select_impl` evidence is a `test_plan` built from the
-declared `display` calls, never the scoring suite: it lists the calls and
-their expected values with no candidate results, and the builder requires the
-plan to keep the canonical candidate and at least one distractor
-indistinguishable while still eliminating at least one, so no evidence hands
-out the answer (see the M4 note in `../task-audit.md`).
+declared `display` calls, never the scoring suite: it lists the calls only — no
+expected values, no candidate results — so the participant derives each
+requirement from the specification and every behaviour from the code.  The
+builder refuses a plan that breaks a guard:
+
+* **G1** the canonical candidate passes every display call;
+* **G2** at least two and not all candidates pass the plan, so it neither
+  decides the answer nor eliminates nobody;
+* **G5** the plan states no expected value (no `Expected:` line, no `==`, and
+  each printed line is exactly the call of a display test).
+
+`validate_plans.py` re-checks those guards on the built artifacts, recomputes the
+plan independently, and adds **G6**, which needs the frozen recommendation: when
+the recommendation is wrong the plan must eliminate it, when it is right the plan
+must keep it.  The same script reports the plan metrics stored in
+`selection.json` (`display_matrix`, `decorative_calls`, `duplicate_kill_calls`,
+`single_call_min_survivors`).  Two metrics are deliberately not guards: a call
+whose elimination set repeats another's (T16, T17) and a call that eliminates
+nobody (T13) — making them hard would force a decisive plan or a rewritten
+distractor.  T13 currently fails G6 for a structural reason recorded in
+`../task-audit.md` and listed in `validate_plans.py`.
 
 > `build_tasks.py --write` recreates the task files from scratch, resets
-> annotations to `null`, and returns every task to `draft`. Run it **before**
-> annotating, never mid-review.
+> annotations to `null`, and returns every task to `draft`, so the frozen
+> recommendations have to be re-attached afterwards from the archived raw
+> samples.  The whole rebuild is reproducible offline:
+>
+> ```bash
+> python3 build_tasks.py --write
+> python3 collect_recommendations.py --select-only --include-extra \
+>     --allow-perturbation --model qwen3-8b-q8_0 \
+>     --model-hash 408b955510e196121c1c375201744783b5c9a43c7956d73fc78df54c66e883d6 --write
+> python3 validate_plans.py
+> ```
+>
+> Run it **before** annotating, never mid-review.
 
 ## Collecting recommendations
 

@@ -201,8 +201,12 @@ TASKS_DESIGN = [
             ("        return x + multiply_int(x, y - 1)", "        return multiply_int(x, y - 1) + 1", 1),
         ],
         "display": [
-            "assert multiply_int(0, 0) == 0",
-            "assert multiply_int(0, 2) == 0",
+            # ``x == 1`` is the only input family that keeps a second candidate
+            # standing: distractor C (``recurse(y - 1) + 1``) agrees with the
+            # specification there, while A (recursing by 2) and B (``+ 1`` per
+            # step) do not.  ``y == 0`` calls eliminate nobody at all.
+            "assert multiply_int(1, 4) == 4",
+            "assert multiply_int(1, 5) == 5",
         ],
     },
     {
@@ -497,25 +501,29 @@ def evidence_for(kind: str, results: list[dict],
                  trace: list[list[str]] | None = None):
     if kind == "select_impl":
         # ``candidate_results`` here holds the display calls, not the scoring
-        # suite.  The evidence is a test plan: the calls and their expected
-        # values, never the candidates' actual returns.  Using the plan means
-        # running each candidate mentally; the display checks in build_one
-        # keep the plan consistent for at least two candidates, so it cannot
-        # decide the answer on its own.
+        # suite.  The evidence is a test plan: the calls only, never their
+        # expected values and never the candidates' actual returns.  Stating a
+        # value would let a participant trace code against given numbers and
+        # never consult the specification, so the plan asks for the calls and
+        # leaves the requirement to the specification.  The display checks in
+        # build_one keep the plan consistent for at least two candidates, so it
+        # cannot decide the answer on its own.
         assert candidate_results is not None
         display = list(candidate_results.values())[0]
         lines = [
-            "These tests check the specification. No candidate has been run",
-            "for you: work out which candidates pass every test.",
+            "The specification decides these calls, not the candidates.",
+            "For each call work out what the specification requires, then",
+            "check every candidate against all of them: a candidate is",
+            "acceptable only if it satisfies every call. None of them has",
+            "been run for you.",
             "",
         ]
         for index, result in enumerate(display, start=1):
             lines.append(f"Test {index}: {call_of(result['test'])}")
-            lines.append(f"Expected: {format_value(result['expected'])}")
         return [
             {
                 "kind": "test_plan",
-                "title": "Tests with expected results",
+                "title": "Specification calls to check against every candidate",
                 "body": "\n".join(lines),
                 "table": None,
                 "decisiveness": "partial",
@@ -672,13 +680,43 @@ def build_one(design: dict, pool: dict[int, dict]) -> tuple[dict, dict]:
         }
         survivors = [label for label, outcome in display_results.items()
                      if all(item["passed"] for item in outcome)]
+        # G1: the canonical candidate passes the plan.
         if passing[0] not in survivors:
             raise ValueError(f"{design['id']}: canonical candidate fails a display call")
+        # G2: the plan neither decides the answer nor eliminates nobody.
         if len(survivors) < 2:
             raise ValueError(f"{design['id']}: display calls decide the answer (survivors {survivors})")
         if len(survivors) == len(labels):
             raise ValueError(f"{design['id']}: display calls eliminate no candidate")
         evidence = evidence_for(kind, results, display_results)
+        # G5: the plan prints calls, never the values they must return.  A
+        # value check on the body text would be useless (``3`` occurs inside
+        # ``sum(3, 3)``), so the guard checks the shape of the body and that
+        # every printed line is exactly the call of a display test.
+        body_lines = evidence[0]["body"].splitlines()
+        if any(line.strip().startswith("Expected:") for line in body_lines) \
+                or any("==" in line for line in body_lines):
+            raise ValueError(f"{design['id']}: the test plan states an expected value")
+        printed = [line.split(": ", 1)[1] for line in body_lines if line.startswith("Test ")]
+        if printed != [call_of(test) for test in display]:
+            raise ValueError(f"{design['id']}: the test plan does not print the display calls")
+        # Metrics, not guards: a call that eliminates nobody, a call whose
+        # elimination set repeats another call's, and how thin the plan gets
+        # after a single call.  Enforcing the first two as guards would force a
+        # decisive plan or a rewritten distractor on some tasks (see
+        # .agent/tasks/select-impl-plan-hardening/spec.md).
+        display_matrix = {
+            label: [item["passed"] for item in outcome]
+            for label, outcome in display_results.items()
+        }
+        kills = [frozenset(label for label in labels if not display_matrix[label][index])
+                 for index in range(len(display))]
+        decorative_calls = sum(1 for kill in kills if not kill)
+        duplicate_kill_calls = len(kills) - len(set(kills))
+        single_call_min_survivors = min(
+            sum(1 for label in labels if display_matrix[label][index])
+            for index in range(len(display))
+        )
 
     task = {
         "id": design["id"],
@@ -716,6 +754,10 @@ def build_one(design: dict, pool: dict[int, dict]) -> tuple[dict, dict]:
         "evidence": evidence,
         "passing_candidates": [label for label, outcome in (candidate_results or {}).items() if all(item["passed"] for item in outcome)],
         "display_survivors": survivors if kind == "select_impl" else [],
+        "display_matrix": display_matrix if kind == "select_impl" else {},
+        "decorative_calls": decorative_calls if kind == "select_impl" else None,
+        "duplicate_kill_calls": duplicate_kill_calls if kind == "select_impl" else None,
+        "single_call_min_survivors": single_call_min_survivors if kind == "select_impl" else None,
     }
     return task, meta
 

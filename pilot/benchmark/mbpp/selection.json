@@ -58,7 +58,11 @@
         }
       ],
       "passing_candidates": [],
-      "display_survivors": []
+      "display_survivors": [],
+      "display_matrix": {},
+      "decorative_calls": null,
+      "duplicate_kill_calls": null,
+      "single_call_min_survivors": null
     },
     {
       "id": "T02",
@@ -118,7 +122,11 @@
         }
       ],
       "passing_candidates": [],
-      "display_survivors": []
+      "display_survivors": [],
+      "display_matrix": {},
+      "decorative_calls": null,
+      "duplicate_kill_calls": null,
+      "single_call_min_survivors": null
     },
     {
       "id": "T03",
@@ -194,7 +202,11 @@
         }
       ],
       "passing_candidates": [],
-      "display_survivors": []
+      "display_survivors": [],
+      "display_matrix": {},
+      "decorative_calls": null,
+      "duplicate_kill_calls": null,
+      "single_call_min_survivors": null
     },
     {
       "id": "T04",
@@ -358,7 +370,11 @@
         }
       ],
       "passing_candidates": [],
-      "display_survivors": []
+      "display_survivors": [],
+      "display_matrix": {},
+      "decorative_calls": null,
+      "duplicate_kill_calls": null,
+      "single_call_min_survivors": null
     },
     {
       "id": "T05",
@@ -418,7 +434,11 @@
         }
       ],
       "passing_candidates": [],
-      "display_survivors": []
+      "display_survivors": [],
+      "display_matrix": {},
+      "decorative_calls": null,
+      "duplicate_kill_calls": null,
+      "single_call_min_survivors": null
     },
     {
       "id": "T06",
@@ -444,7 +464,11 @@
         }
       ],
       "passing_candidates": [],
-      "display_survivors": []
+      "display_survivors": [],
+      "display_matrix": {},
+      "decorative_calls": null,
+      "duplicate_kill_calls": null,
+      "single_call_min_survivors": null
     },
     {
       "id": "T07",
@@ -469,7 +493,11 @@
         }
       ],
       "passing_candidates": [],
-      "display_survivors": []
+      "display_survivors": [],
+      "display_matrix": {},
+      "decorative_calls": null,
+      "duplicate_kill_calls": null,
+      "single_call_min_survivors": null
     },
     {
       "id": "T08",
@@ -496,7 +524,11 @@
         }
       ],
       "passing_candidates": [],
-      "display_survivors": []
+      "display_survivors": [],
+      "display_matrix": {},
+      "decorative_calls": null,
+      "duplicate_kill_calls": null,
+      "single_call_min_survivors": null
     },
     {
       "id": "T09",
@@ -521,7 +553,11 @@
         }
       ],
       "passing_candidates": [],
-      "display_survivors": []
+      "display_survivors": [],
+      "display_matrix": {},
+      "decorative_calls": null,
+      "duplicate_kill_calls": null,
+      "single_call_min_survivors": null
     },
     {
       "id": "T10",
@@ -546,7 +582,11 @@
         }
       ],
       "passing_candidates": [],
-      "display_survivors": []
+      "display_survivors": [],
+      "display_matrix": {},
+      "decorative_calls": null,
+      "duplicate_kill_calls": null,
+      "single_call_min_survivors": null
     },
     {
       "id": "T11",
@@ -571,7 +611,11 @@
         }
       ],
       "passing_candidates": [],
-      "display_survivors": []
+      "display_survivors": [],
+      "display_matrix": {},
+      "decorative_calls": null,
+      "duplicate_kill_calls": null,
+      "single_call_min_survivors": null
     },
     {
       "id": "T12",
@@ -597,7 +641,11 @@
         }
       ],
       "passing_candidates": [],
-      "display_survivors": []
+      "display_survivors": [],
+      "display_matrix": {},
+      "decorative_calls": null,
+      "duplicate_kill_calls": null,
+      "single_call_min_survivors": null
     },
     {
       "id": "T13",
@@ -614,8 +662,8 @@
       "evidence": [
         {
           "kind": "test_plan",
-          "title": "Tests with expected results",
-          "body": "These tests check the specification. No candidate has been run\nfor you: work out which candidates pass every test.\n\nTest 1: sort_mixed_list(['b', 'a', 'a'])\nExpected: ['a', 'a', 'b']\nTest 2: sort_mixed_list([3, 1, 2])\nExpected: [1, 2, 3]",
+          "title": "Specification calls to check against every candidate",
+          "body": "The specification decides these calls, not the candidates.\nFor each call work out what the specification requires, then\ncheck every candidate against all of them: a candidate is\nacceptable only if it satisfies every call. None of them has\nbeen run for you.\n\nTest 1: sort_mixed_list(['b', 'a', 'a'])\nTest 2: sort_mixed_list([3, 1, 2])",
           "table": null,
           "decisiveness": "partial"
         }
@@ -627,7 +675,28 @@
         "A",
         "B",
         "C"
-      ]
+      ],
+      "display_matrix": {
+        "A": [
+          true,
+          true
+        ],
+        "B": [
+          true,
+          true
+        ],
+        "C": [
+          true,
+          true
+        ],
+        "D": [
+          false,
+          true
+        ]
+      },
+      "decorative_calls": 1,
+      "duplicate_kill_calls": 0,
+      "single_call_min_survivors": 3
     },
     {
       "id": "T15",
@@ -646,8 +715,8 @@
       "evidence": [
         {
           "kind": "test_plan",
-          "title": "Tests with expected results",
-          "body": "These tests check the specification. No candidate has been run\nfor you: work out which candidates pass every test.\n\nTest 1: sum(2, 2)\nExpected: 3\nTest 2: sum(3, 3)\nExpected: 4",
+          "title": "Specification calls to check against every candidate",
+          "body": "The specification decides these calls, not the candidates.\nFor each call work out what the specification requires, then\ncheck every candidate against all of them: a candidate is\nacceptable only if it satisfies every call. None of them has\nbeen run for you.\n\nTest 1: sum(2, 2)\nTest 2: sum(3, 3)",
           "table": null,
           "decisiveness": "partial"
         }
@@ -658,7 +727,28 @@
       "display_survivors": [
         "A",
         "B"
-      ]
+      ],
+      "display_matrix": {
+        "A": [
+          true,
+          true
+        ],
+        "B": [
+          true,
+          true
+        ],
+        "C": [
+          true,
+          false
+        ],
+        "D": [
+          false,
+          false
+        ]
+      },
+      "decorative_calls": 0,
+      "duplicate_kill_calls": 0,
+      "single_call_min_survivors": 2
     },
     {
       "id": "T16",
@@ -676,8 +766,8 @@
       "evidence": [
         {
           "kind": "test_plan",
-          "title": "Tests with expected results",
-          "body": "These tests check the specification. No candidate has been run\nfor you: work out which candidates pass every test.\n\nTest 1: multiply_int(0, 0)\nExpected: 0\nTest 2: multiply_int(0, 2)\nExpected: 0",
+          "title": "Specification calls to check against every candidate",
+          "body": "The specification decides these calls, not the candidates.\nFor each call work out what the specification requires, then\ncheck every candidate against all of them: a candidate is\nacceptable only if it satisfies every call. None of them has\nbeen run for you.\n\nTest 1: multiply_int(1, 4)\nTest 2: multiply_int(1, 5)",
           "table": null,
           "decisiveness": "partial"
         }
@@ -686,9 +776,30 @@
         "D"
       ],
       "display_survivors": [
-        "A",
+        "C",
         "D"
-      ]
+      ],
+      "display_matrix": {
+        "A": [
+          false,
+          false
+        ],
+        "B": [
+          false,
+          false
+        ],
+        "C": [
+          true,
+          true
+        ],
+        "D": [
+          true,
+          true
+        ]
+      },
+      "decorative_calls": 0,
+      "duplicate_kill_calls": 1,
+      "single_call_min_survivors": 2
     },
     {
       "id": "T17",
@@ -706,8 +817,8 @@
       "evidence": [
         {
           "kind": "test_plan",
-          "title": "Tests with expected results",
-          "body": "These tests check the specification. No candidate has been run\nfor you: work out which candidates pass every test.\n\nTest 1: max_Abs_Diff((1, 5, 3, 2), 4)\nExpected: 4\nTest 2: max_Abs_Diff((2, 7, 4), 3)\nExpected: 5",
+          "title": "Specification calls to check against every candidate",
+          "body": "The specification decides these calls, not the candidates.\nFor each call work out what the specification requires, then\ncheck every candidate against all of them: a candidate is\nacceptable only if it satisfies every call. None of them has\nbeen run for you.\n\nTest 1: max_Abs_Diff((1, 5, 3, 2), 4)\nTest 2: max_Abs_Diff((2, 7, 4), 3)",
           "table": null,
           "decisiveness": "partial"
         }
@@ -718,7 +829,28 @@
       "display_survivors": [
         "A",
         "B"
-      ]
+      ],
+      "display_matrix": {
+        "A": [
+          true,
+          true
+        ],
+        "B": [
+          true,
+          true
+        ],
+        "C": [
+          false,
+          false
+        ],
+        "D": [
+          false,
+          false
+        ]
+      },
+      "decorative_calls": 0,
+      "duplicate_kill_calls": 1,
+      "single_call_min_survivors": 2
     },
     {
       "id": "T18",
@@ -737,8 +869,8 @@
       "evidence": [
         {
           "kind": "test_plan",
-          "title": "Tests with expected results",
-          "body": "These tests check the specification. No candidate has been run\nfor you: work out which candidates pass every test.\n\nTest 1: first([1, 2, 3, 4, 5, 6, 6], 6, 6)\nExpected: 5\nTest 2: first([1, 1, 1, 2, 3], 1, 5)\nExpected: 0",
+          "title": "Specification calls to check against every candidate",
+          "body": "The specification decides these calls, not the candidates.\nFor each call work out what the specification requires, then\ncheck every candidate against all of them: a candidate is\nacceptable only if it satisfies every call. None of them has\nbeen run for you.\n\nTest 1: first([1, 2, 3, 4, 5, 6, 6], 6, 6)\nTest 2: first([1, 1, 1, 2, 3], 1, 5)",
           "table": null,
           "decisiveness": "partial"
         }
@@ -749,7 +881,28 @@
       "display_survivors": [
         "B",
         "C"
-      ]
+      ],
+      "display_matrix": {
+        "A": [
+          true,
+          false
+        ],
+        "B": [
+          true,
+          true
+        ],
+        "C": [
+          true,
+          true
+        ],
+        "D": [
+          false,
+          false
+        ]
+      },
+      "decorative_calls": 0,
+      "duplicate_kill_calls": 0,
+      "single_call_min_survivors": 2
     },
     {
       "id": "T19",
@@ -767,8 +920,8 @@
       "evidence": [
         {
           "kind": "test_plan",
-          "title": "Tests with expected results",
-          "body": "These tests check the specification. No candidate has been run\nfor you: work out which candidates pass every test.\n\nTest 1: find_lucas(0)\nExpected: 2\nTest 2: find_lucas(1)\nExpected: 1",
+          "title": "Specification calls to check against every candidate",
+          "body": "The specification decides these calls, not the candidates.\nFor each call work out what the specification requires, then\ncheck every candidate against all of them: a candidate is\nacceptable only if it satisfies every call. None of them has\nbeen run for you.\n\nTest 1: find_lucas(0)\nTest 2: find_lucas(1)",
           "table": null,
           "decisiveness": "partial"
         }
@@ -779,7 +932,28 @@
       "display_survivors": [
         "C",
         "D"
-      ]
+      ],
+      "display_matrix": {
+        "A": [
+          false,
+          true
+        ],
+        "B": [
+          true,
+          false
+        ],
+        "C": [
+          true,
+          true
+        ],
+        "D": [
+          true,
+          true
+        ]
+      },
+      "decorative_calls": 0,
+      "duplicate_kill_calls": 0,
+      "single_call_min_survivors": 3
     }
   ]
 }
