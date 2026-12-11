@@ -76,6 +76,7 @@ order — quote from neighbouring converted pages, not from patched ones, where 
 | S16 | SrinivasanAdjustForTrust full summary (all numbers, quotes, page cites) | SrinivasanAdjustForTrust | check_numbers.py vs converted | 1 fix (71%/64% accuracy cite p. 4 → p. 5), rerun 10 numbers 0 to fix | summaries/SrinivasanAdjustForTrust.md | §5 correlations and F1 obfuscated by ACM italics — cited in words |
 | S17 | CascadedLM2025 full summary (all numbers, quotes, page cites) | CascadedLM2025 | check_numbers.py vs converted | match, 2 numbers 0 to fix | summaries/CascadedLM2025.md | notes via subagent; numbers deliberately sparse (Tables 1-7 partially scrambled in conversion — only legible cells trusted) |
 | S18 | Liu2023EvalPlus full summary (all numbers, quotes, page cites) | Liu2023EvalPlus | check_numbers.py vs converted | 1 fix (venue 'pp. 21558-21572' misparsed as page-cite range → 'pages'), rerun 34 numbers 0 to fix | summaries/Liu2023EvalPlus.md | notes via subagent; paper's own 764.1/774.8 inconsistency handled by citing 764.1 (p. 6) only; scrambled table cells excluded |
+| S19 | Denny2024 full summary (all numbers, quotes, page cites) | Denny2024 | check_numbers.py vs converted | match, 4 numbers 0 to fix | summaries/Denny2024.md | notes via subagent; numbers deliberately sparse — secondary-sourced figures kept in words with primaries named (Finnie-Ansley, Sarsa, Perry); venue corrected CACM 67(2) viewpoint, not ITiCSE |
 
 ## Insight claims
 
