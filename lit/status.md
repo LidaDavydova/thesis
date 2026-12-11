@@ -22,7 +22,7 @@ relevance dimensions in `topic.md`; summaries are the next phase.
 | 8 | `Bansal2021` | Does the Whole Exceed its Parts? The Effect of AI Explanations on Complementary Team Performance | 2.3 | yes | yes | yes | yes | HIGH 12/20 — null result on explanations, anchor for 2.3.1 (dimensions tentative until topic.md confirmed) |
 | 9 | `Wang2019` | Designing Theory-Driven User-Centric Explainable AI | 2.3 | yes | yes | no | yes | pending — XAI design theory, 2.3.1 |
 | 10 | `Kocielnik2019` | Will You Accept an Imperfect AI? Exploring Designs for Adjusting End-user Expectations | 2.3 | yes | yes | no | yes | pending — expectation setting, 2.3.2 |
-| 11 | `Bucinca2021` | To Trust or to Think? Cognitive Forcing Functions Can Reduce Overreliance on AI | 2.3 | yes | yes | no | yes | pending — cognitive forcing, 2.3.2 |
+| 11 | `Bucinca2021` | To Trust or to Think? Cognitive Forcing Functions Can Reduce Overreliance on AI | 2.3 | yes | yes | yes | yes | HIGH 13/20 — cognitive-forcing class anchor: static arm lineage, on-demand gating ancestor, acceptability trade-off |
 | 12 | `Vasconcelos2022` | Explanations Can Reduce Overreliance on AI Systems During Decision-Making | 2.3 | yes | yes | no | yes | pending — entry fixed to the 2023 IMWUT version |
 | 13 | `Schemmer2022` | A Meta-Analysis of the Utility of Explainable AI in Human-AI Decision-Making | 2.3 | yes | yes | no | yes | pending — XAI utility meta-evidence, 2.3.4 |
 | 14 | `SrinivasanAdjustForTrust` | Adjust for Trust: Mitigating Trust-Induced Inappropriate Reliance on AI Assistants | 2.3 | yes | yes | no | yes | pending — trust-adjusted advice, 2.3.3 |
