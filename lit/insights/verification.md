@@ -64,6 +64,7 @@ order — quote from neighbouring converted pages, not from patched ones, where 
 | S9 | Bo2025 full summary (all numbers, quotes, page cites) | Bo2025 | check_numbers.py vs converted | match, 6 numbers 0 to fix | summaries/Bo2025.md | significance levels cited in words; Appendix E stats (pp. 18-19 patched region) not cited numerically |
 | S10 | Bucinca2021 full summary (all numbers, quotes, page cites) | Bucinca2021 | check_numbers.py vs converted | 1 fix (demographics p. 8 → p. 9), rerun 3 numbers 0 to fix | summaries/Bucinca2021.md | F/p statistics obfuscated by ACM italics — significance cited in words |
 | S11 | Kocielnik2019 full summary (all numbers, quotes, page cites) | Kocielnik2019 | check_numbers.py vs converted | match, 4 numbers 0 to fix | summaries/Kocielnik2019.md | statistics cited sparingly; M-values verified on pp. 8-11 before writing |
+| S12 | Wang2019 full summary (all numbers, quotes, page cites) | Wang2019 | check_numbers.py vs converted | match, 0 numeric page-cites (qualitative paper) | summaries/Wang2019.md | authors taken verbatim from references.bib entry, not from memory |
 
 ## Insight claims
 
