@@ -49,6 +49,12 @@ order — quote from neighbouring converted pages, not from patched ones, where 
 2026-12-11: Lidia added Bansal2021 (16 pp.), Ciancarini2027 (13 pp.) and MooreHealy2008
 (16 pp., APA version); all three converted clean from their text layer, no patches.
 
+## Summary claims
+
+| # | Claim | Key | Check | Result | Where | Action |
+|---|-------|-----|-------|--------|-------|--------|
+| S1 | Bansal2021 full summary (all numbers, quotes, page cites) | Bansal2021 | check_numbers.py vs converted (24 numbers) | 1 mismatch, fixed | summaries/Bansal2021.md | "22% self-reported using confidence" moved p. 12 → p. 11 (Table 3 is on p. 11); rerun clean |
+
 ## Insight claims
 
 No `insights/` file exists yet, so there is nothing to log here beyond the entry checks above.
