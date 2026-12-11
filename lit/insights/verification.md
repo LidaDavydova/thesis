@@ -61,6 +61,7 @@ order — quote from neighbouring converted pages, not from patched ones, where 
 | S6 | Chen2023 full summary (all numbers, quotes, page cites) | Chen2023 | check_numbers.py vs converted | match, 12 numbers 0 to fix | summaries/Chen2023.md | none |
 | S7 | Schemmer2023Appropriate full summary (all numbers, quotes, page cites) | Schemmer2023Appropriate | check_numbers.py vs converted | 2 mismatches fixed, rerun 8 numbers 0 to fix | summaries/Schemmer2023Appropriate.md | down-sampling fact moved to p. 9; significance phrased in words (ACM italic obfuscation) |
 | S8 | PoursabziSangdeh2021 full summary (all numbers, quotes, page cites) | PoursabziSangdeh2021 | check_numbers.py vs converted | 3 flags fixed (section token; r2 page; multi-page N list form), rerun 4 numbers 0 to fix | summaries/PoursabziSangdeh2021.md | statistics deliberately cited in words — ACM italics obfuscate digits |
+| S9 | Bo2025 full summary (all numbers, quotes, page cites) | Bo2025 | check_numbers.py vs converted | match, 6 numbers 0 to fix | summaries/Bo2025.md | significance levels cited in words; Appendix E stats (pp. 18-19 patched region) not cited numerically |
 
 ## Insight claims
 
