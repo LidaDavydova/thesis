@@ -65,6 +65,7 @@ order — quote from neighbouring converted pages, not from patched ones, where 
 | S10 | Bucinca2021 full summary (all numbers, quotes, page cites) | Bucinca2021 | check_numbers.py vs converted | 1 fix (demographics p. 8 → p. 9), rerun 3 numbers 0 to fix | summaries/Bucinca2021.md | F/p statistics obfuscated by ACM italics — significance cited in words |
 | S11 | Kocielnik2019 full summary (all numbers, quotes, page cites) | Kocielnik2019 | check_numbers.py vs converted | match, 4 numbers 0 to fix | summaries/Kocielnik2019.md | statistics cited sparingly; M-values verified on pp. 8-11 before writing |
 | S12 | Wang2019 full summary (all numbers, quotes, page cites) | Wang2019 | check_numbers.py vs converted | match, 0 numeric page-cites (qualitative paper) | summaries/Wang2019.md | authors taken verbatim from references.bib entry, not from memory |
+| S13 | Schemmer2022 full summary (all numbers, quotes, page cites) | Schemmer2022 | check_numbers.py vs converted | 1 fix (subgroup-sample sentence: 4,702 stated on p. 4, analysis on p. 6 → split cites), rerun 23 numbers 0 to fix | summaries/Schemmer2022.md | venue is AIES '22 per paper header (earlier queue note said IUI — wrong); abstract-only figures (automation-bias shares) excluded as not present in converted text |
 
 ## Insight claims
 

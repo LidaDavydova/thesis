@@ -24,7 +24,7 @@ relevance dimensions in `topic.md`; summaries are the next phase.
 | 10 | `Kocielnik2019` | Will You Accept an Imperfect AI? Exploring Designs for Adjusting End-user Expectations | 2.3 | yes | yes | yes | yes | MEDIUM 9/20 — expectation-setting anchor: attitude≠performance warrant, FP/FN cost asymmetry for escalation thresholds |
 | 11 | `Bucinca2021` | To Trust or to Think? Cognitive Forcing Functions Can Reduce Overreliance on AI | 2.3 | yes | yes | yes | yes | HIGH 13/20 — cognitive-forcing class anchor: static arm lineage, on-demand gating ancestor, acceptability trade-off |
 | 12 | `Vasconcelos2022` | Explanations Can Reduce Overreliance on AI Systems During Decision-Making | 2.3 | yes | yes | no | yes | pending — entry fixed to the 2023 IMWUT version |
-| 13 | `Schemmer2022` | A Meta-Analysis of the Utility of Explainable AI in Human-AI Decision-Making | 2.3 | yes | yes | no | yes | pending — XAI utility meta-evidence, 2.3.4 |
+| 13 | `Schemmer2022` | A Meta-Analysis of the Utility of Explainable AI in Human-AI Decision-Making | 2.3 | yes | yes | yes | yes | MEDIUM 10/20 — meta-analytic backbone: explanations add nothing over predictions, acceptance rises |
 | 14 | `SrinivasanAdjustForTrust` | Adjust for Trust: Mitigating Trust-Induced Inappropriate Reliance on AI Assistants | 2.3 | yes | yes | no | yes | pending — trust-adjusted advice, 2.3.3 |
 | 15 | `Zhang2024Verify` | You Can Only Verify When You Know the Answer: Feature-Based Explanations Reduce Overreliance | 2.3 | yes | yes | no | yes | pending — verification capacity, 2.3.4/RQ2 |
 | 16 | `CascadedLM2025` | Cascaded Language Models for Cost-Effective Human-AI Decision-Making | 2.3 | yes | yes | no | yes | pending — cost-aware cascades vs our escalation, 2.3.3 |
