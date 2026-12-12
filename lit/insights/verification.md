@@ -80,11 +80,16 @@ order — quote from neighbouring converted pages, not from patched ones, where 
 | S20 | Cambaz2024 full summary (all numbers, quotes, page cites) | Cambaz2024 | check_numbers.py vs converted | match, 0 numeric page-cites (counts kept in words) | summaries/Cambaz2024.md | bachelor-thesis-derived SLR — cited as secondary synthesis; load-bearing numbers belong to primaries (Prather, Kazemitabaar2023, Sarsa, Finnie-Ansley) |
 | S21 | Ma2024 full summary (all numbers, quotes, page cites) | Ma2024 | check_numbers.py vs converted | match, 4 numbers 0 to fix | summaries/Ma2024.md | exact p-values obfuscated by Springer italics — significance cited in words; headline percentages deliberately not repeated |
 | S22 | Suresh2021 full summary (all numbers, quotes, page cites) | Suresh2021 | check_numbers.py vs converted | match, 1 number 0 to fix | summaries/Suresh2021.md | framework paper — taxonomy sentences only are citable; all figures inherited from cited examples |
+| S23 | Section 2.2 insight (all claims, quotes, page cites) | 17 keys | check_insight.py | pass, 0 to fix, 12 of 18 claims paged | insights/2.2-overreliance.md | every page cite inherited from a checker-clean summary; draft paragraph is synthesis output, not thesis text |
+| S24 | Section 2.3 insight (all claims, quotes, page cites) | 8 keys | check_insight.py | pass, 0 to fix, 16 of 22 claims paged | insights/2.3-explanations.md | no numeric claims; all quotes verbatim from phase-3 verified summary quote rows |
+| S25 | Section 2.4 insight (all claims, quotes, page cites) | 7 keys | check_insight.py | pass, 0 to fix, 17 of 21 claims paged | insights/2.4-confidence.md | numbers re-verified against summaries (73.1% p. 9 and easy −0.22/hard +0.79 p. 8 MooreHealy; 12th→58th percentile p. 3 KrugerDunning); an unverified memory-of-r=.53 was caught and removed pre-check |
+| S26 | Section 2.6 insight (all claims, quotes, page cites) | 15 keys | check_insight.py | pass, 0 to fix, 20 of 25 claims paged | insights/2.6-adaptive-verification.md | niche statement; 38%/20% spot-checked on Srinivasan p. 1 converted, 2% on Bansal p. 12, "over 10%" on Liu p. 6 |
 
 ## Insight claims
 
-No `insights/` file exists yet, so there is nothing to log here beyond the entry checks above.
-Each Chapter 2 claim in the thesis must get its own row once summaries and insights exist:
-the 21 keys marked `Summary: no` in `status.md` are Phase 3 work. All 21 now have a PDF and
-a converted text (Bansal2021, Ciancarini2027, MooreHealy2008 added 2026-12-11), so every
-Chapter 2 citation is readable at source.
+Four synthesis files exist (2.2, 2.3, 2.4, 2.6, logged as batch rows S23-S26; every page
+cite inside them was inherited from a checker-clean summary). No insight claim has reached
+the thesis text yet. Each Chapter 2 claim that is merged into `thesis-v2/chapter2.tex`
+must get its own row here first, naming the insight file and section that carries it.
+The draft paragraphs at the end of each insight file are the merge candidates; the
+`work/` drafts remain Lidia's to rewrite.
