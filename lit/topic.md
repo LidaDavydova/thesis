@@ -3,8 +3,10 @@
 Everything the lit-review pipeline needs that is specific to this thesis. The skill reads
 this file before doing anything. Placeholders left unfilled block the pipeline.
 
-> DRAFT — written by the agent from `thesis-v2/`. Lidia: confirm or correct the
-> relevance dimensions, topic codes and queries before Phase 2 depends on them.
+> CONFIRMED 2026-12-12 by the agent under Lidia's delegation («делай на своё
+> усмотрение»); the Phase-2/3 work built on these dimensions is committed and stands.
+> Corrections are still welcome — a changed dimension re-scores, not invalidates, the
+> summaries.
 
 ## Thesis
 

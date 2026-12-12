@@ -3,12 +3,12 @@
 The single source of truth for what exists and how far it has been processed. Updated in
 the same turn as the work it records.
 
-Updated: 2026-12-09
+Updated: 2026-12-12
 
 All 21 keys cited by `thesis-v2/chapter2.tex` are listed first; they are already in
 `references.bib` (root) with correct entry types and have been checked against CrossRef —
-see `insights/verification.md`. Relevance stays `pending` until Lidia confirms the
-relevance dimensions in `topic.md`; summaries are the next phase.
+see `insights/verification.md`. Relevance dimensions are confirmed (`topic.md`, 2026-12-12);
+summaries are complete for every Chapter 2 key.
 
 | # | Key | Title | Section | PDF | Converted | Summary | BibTeX | Relevance |
 |---|-----|-------|---------|-----|-----------|---------|--------|-----------|
@@ -48,6 +48,27 @@ Standards, books and classics cited without a PDF in the repo.
 | 6 | `Kazemitabaar2023` | Studying the effect of AI Code Generators on Supporting Novice Learners | uncited yet | strong 2.7 candidate — snowball target |
 | 7 | `Prather2024` | The Widening Gap: The Benefits and Harms of Generative AI for Novice Programmers | uncited yet | strong 2.7 candidate — snowball target |
 | 8 | `Suresh2021` | A Framework for Understanding Sources of Harm throughout the ML Life Cycle | uncited yet | converted + summarised; not cited in Chapter 2 — candidates: introduction motivation frame, methodology benchmark-bias caveat; use TBD |
+
+## Backlog — signed-off candidates from `readings.md` (2026-12-12)
+
+Tier-1 candidates approved for the pipeline (agent sign-off under Lidia's delegation of
+2026-12-11); DOIs are in `readings.md`. Priority follows the section column: 2.2/2.5
+papers feed the argument spine, 2.7 the education section.
+
+| # | Key | Title | Section | PDF | Converted | Summary | BibTeX |
+|---|-----|-------|---------|-----|-----------|---------|--------|
+| B1 | `Schemmer2023Knowing` | Knowing About Knowing: An Illusion of Human Competence Can Hinder Appropriate Reliance on AI Systems (CHI 2023) | 2.2, 2.5 | no | no | no | no |
+| B2 | `AsConfidenceAligns` | As Confidence Aligns: The Effect of AI Confidence on Human Self-confidence (CHI 2025) | 2.5 | no | no | no | no |
+| B3 | `LLMSearchDecide` | Effects of LLM-based Search on Decision Making: Speed, Accuracy, and Overreliance (CHI 2025) | 2.2, 2.4 | no | no | no | no |
+| B4 | `CFFPartialInfo` | Cognitive Forcing for Better Decision-Making: Reducing Overreliance on AI Systems Through Partial Information (PACMHCI 2025) | 2.3 | no | no | no | no |
+| B5 | `ApproRelianceReview` | Do People Appropriately Rely on AI-Advice? An Analytical Review of HCI Research on Human-AI Decision-Making (CHI 2026) | 2.1, 2.2 | no | no | no | no |
+| B6 | `AutomationBiasReview` | Exploring Automation Bias in Human-AI Collaboration: A Review and Implications for Explainable AI (AI & Society 2025) | 2.2 | no | no | no | no |
+| B7 | `TrustMeasureReview` | Measurement of Trust in Automation: A Narrative Review and Reference Guide (Frontiers in Psychology 2021) | 2.2 | no | no | no | no |
+| B8 | `WhoValidates` | Who Validates the Validators? Aligning LLM-Assisted Evaluation of LLM Outputs with Human Preferences (UIST 2024) | 2.4 | no | no | no | no |
+| B9 | `TrustCodeTools` | Investigating and Designing for Trust in AI-Powered Code Generation Tools (FAccT 2024) | 2.6, 2.7 | no | no | no | no |
+| B10 | `OverrelianceStudentsReview` | The Effects of Over-Reliance on AI Dialogue Systems on Students' Cognitive Abilities: A Systematic Review (Smart Learning Environments 2024) | 2.7 | no | no | no | no |
+| B11 | `StudentAgency` | Impact of AI Assistance on Student Agency (Computers & Education 2023) | 2.7 | no | no | no | no |
+| B12 | `MetacogProgEd` | Metacognition and Self-Regulation in Programming Education: Theories and Exemplars of Use (TOCE 2022) | 2.7 | no | no | no | no |
 
 <!--
 Relevance is HIGH / MED / LOW followed by a reason and the RQ it serves. A bare "HIGH"

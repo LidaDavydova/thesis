@@ -2,6 +2,9 @@
 
 What to read next, and how deeply. Tier decides which summary template applies.
 
+Signed off 2026-12-12 (agent, under Lidia's delegation): the 12 Tier-1 rows below are
+promoted to the backlog in `status.md`; Tier 2/3 stay as the reading wish-list.
+
 Updated: 2026-12-09
 
 All rows are **proposals from the agent, pending Lidia's sign-off** — drop,
