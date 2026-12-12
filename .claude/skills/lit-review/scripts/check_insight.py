@@ -41,7 +41,7 @@ spec = importlib.util.spec_from_file_location("check_numbers", HERE / "check_num
 cn = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(cn)
 
-KEY = re.compile(r"\b[a-z]+(?:19|20)\d\d[a-z]+\b")
+KEY = re.compile(r"\b[A-Za-z]+(?:19|20)\d\d[A-Za-z]*\b")
 LOG_REF = re.compile(r"[\[(]\s*[VC]\d+\b[^\])]*[\])]")
 QUOTE = re.compile(r"[\"“][^\"”]{12,}[\"”]")
 ABBREV = re.compile(r"(?:\bp|\bpp|\bal|e\.g|i\.e|\bvs|\bcf|\bFig|\bNo|\bEq)\.$")
@@ -61,7 +61,7 @@ def converted_file(key: str, folder: Path) -> Path | None:
 
 def author_pattern(key: str) -> re.Pattern:
     """'cotroneo2025human' -> matches 'Cotroneo et al.' or 'Cotroneo and', spaces allowed."""
-    name = re.match(r"[a-z]+", key).group(0)
+    name = re.match(r"[A-Za-z]+", key).group(0)
     return re.compile(r"\b" + r"\s?".join(name) + r"\s+(?:et\s+al|and\b|\(\d{4})", re.I)
 
 
@@ -131,7 +131,7 @@ def main() -> int:
     units = claims(insight)
     body = "\n".join(c for _, _, c in units)
     known = bib_keys | summary_keys
-    keys = sorted(k for k in set(KEY.findall(body)) if not known or k in known)
+    keys = sorted(k for k in known if k in body) or sorted(set(KEY.findall(body)))
     authors = {k: author_pattern(k) for k in keys}
 
     problems = 0
