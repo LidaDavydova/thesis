@@ -3,7 +3,7 @@
   "mcp": {
     "paper_search_server": {
       "type": "local",
-      "command": ["uvx", "--with", "mcp<2", "paper-search-mcp"],
+      "command": ["paper-search-mcp"],
       "environment": {
         "SEMANTIC_SCHOLAR_API_KEY": "{env:SEMANTIC_SCHOLAR_API_KEY}"
       },

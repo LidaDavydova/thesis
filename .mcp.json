@@ -2,12 +2,8 @@
   "mcpServers": {
     "paper_search_server": {
       "type": "stdio",
-      "command": "uvx",
-      "args": [
-        "--with",
-        "mcp<2",
-        "paper-search-mcp"
-      ],
+      "command": "paper-search-mcp",
+      "args": [],
       "env": {
         "SEMANTIC_SCHOLAR_API_KEY": "${SEMANTIC_SCHOLAR_API_KEY:-}"
       }
