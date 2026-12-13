@@ -403,7 +403,7 @@ def apply_selection(tasks: list[dict], assignment: dict[str, dict], args, pertur
         task["flags"]["model_seeded"] = perturbed
         # Idempotent: a re-selection strips the sentence a previous run added,
         # so running this script twice does not repeat it in the notes.
-        notes = task["annotations"].get("notes", "").split(" Recommendation pending")[0]
+        notes = (task["annotations"].get("notes") or "").split(" Recommendation pending")[0]
         notes = notes.split(" Recommendation selected from offline")[0]
         task["annotations"]["notes"] = (
             notes

@@ -1,10 +1,10 @@
 # Task schema, scoring and design
 
-A task is one file in `tasks/T01.json ... T18.json`, validated against
-`schema.json`. This page describes the response spaces, how answers are scored
-as correct, the evidence artifacts, and how conditions are balanced. For how the
-files are produced see [`building.md`](building.md); for the review see
-[`annotation.md`](annotation.md).
+A task is one file in `tasks/` — `T01`-`T13` and `T15`-`T19`, eighteen in all —
+validated against `schema.json`. This page describes the response spaces, how
+answers are scored as correct, the evidence artifacts, and how conditions are
+balanced. For how the files are produced see [`building.md`](building.md); for
+the review see [`annotation.md`](annotation.md).
 
 ## Task types and response spaces
 
@@ -33,7 +33,7 @@ remapping can occur.
 
 Each task carries a list of verification artifacts. An artifact has:
 
-- `kind`: `test`, `trace`, `spec_case`, or `test_plan`;
+- `kind`: `test`, `trace`, `spec_case`, `execution_table`, or `test_plan`;
 - `title`, `body`: rendered in the evidence panel;
 - `table`: optional `{columns, rows}` for execution artifacts;
 - `decisiveness`: `partial` or `decisive`, used only in exploratory analysis.

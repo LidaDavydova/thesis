@@ -246,7 +246,7 @@ pragmatic choice for this thesis.
 
 | Priority | Action | Owner | Done |
 |---|---|---|---|
-| Blocking | Rewrite T13 evidence; replace its false `[9,9,9]` row | | [ ] |
+| Blocking | Rewrite T13 evidence; replace its false `[9,9,9]` row — closed by the rebuild, not by an edit: the hand-authored bank this audit describes was replaced by the MBPP-adapted one, where T13 is `select_impl` with a value-free `test_plan` and no table at all. Separate, newer matter: that T13 fails `G6` (no plan of its can eliminate its wrong recommendation and keep a second candidate) is an accepted exception of 2026-12-13, see §3 M4 and `validate_plans.py` | | [x] |
 | Blocking | Resolve T09 line 4 vs 5; update `accepted_equivalence` or task | | [ ] |
 | Blocking | Rewrite T08 as F4 `identify_bug`; T13 as F6 `check_spec` | | [ ] |
 | Blocking | Replace `design.json` with the 6-family Latin square above | | [ ] |
@@ -303,4 +303,5 @@ the ones named here are affected by what changed since.
 - **§3 M5 stands.** `recommendation.text` is still a researcher rendering of the
   parsed answer (`render_text` in `mbpp/collect_recommendations.py`);
   `recommendation.structured` is what the model returned.
-- The §6 fix list still applies, now to all 18 tasks.
+- The §6 fix list still applies, now to all 18 tasks, except the T13 evidence
+  row: closed 2026-12-13, its residual `G6` failure is an accepted exception.
