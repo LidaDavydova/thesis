@@ -1,0 +1,138 @@
+{
+  "T13": {
+    "difficulty": "low",
+    "calls_pool_size": 3,
+    "canonical": "B",
+    "recommendation": {
+      "candidate": "A",
+      "correct": false
+    },
+    "current_guards": {
+      "strict": "G4",
+      "target": "G4"
+    },
+    "feasible_strict": null,
+    "feasible_target": null,
+    "strict_blockers": null
+  },
+  "T15": {
+    "difficulty": "low",
+    "calls_pool_size": 5,
+    "canonical": "A",
+    "recommendation": {
+      "candidate": "A",
+      "correct": true
+    },
+    "current_guards": {
+      "strict": "G3",
+      "target": "ok"
+    },
+    "feasible_strict": null,
+    "feasible_target": {
+      "calls": [
+        "assert sum(2, 2) == 3",
+        "assert sum(3, 3) == 4"
+      ],
+      "size": 2,
+      "survivors": [
+        "A",
+        "B"
+      ]
+    },
+    "strict_blockers": 1
+  },
+  "T16": {
+    "difficulty": "medium",
+    "calls_pool_size": 5,
+    "canonical": "D",
+    "recommendation": {
+      "candidate": "A",
+      "correct": false
+    },
+    "current_guards": {
+      "strict": "G3",
+      "target": "G4"
+    },
+    "feasible_strict": null,
+    "feasible_target": null,
+    "strict_blockers": 1
+  },
+  "T17": {
+    "difficulty": "low",
+    "calls_pool_size": 5,
+    "canonical": "B",
+    "recommendation": {
+      "candidate": "B",
+      "correct": true
+    },
+    "current_guards": {
+      "strict": "G3",
+      "target": "G4"
+    },
+    "feasible_strict": null,
+    "feasible_target": null,
+    "strict_blockers": 1
+  },
+  "T18": {
+    "difficulty": "high",
+    "calls_pool_size": 5,
+    "canonical": "C",
+    "recommendation": {
+      "candidate": "A",
+      "correct": false
+    },
+    "current_guards": {
+      "strict": "G3",
+      "target": "ok"
+    },
+    "feasible_strict": null,
+    "feasible_target": {
+      "calls": [
+        "assert first([1,2,3,4,5,6,6],6,6) == 5",
+        "assert first([1, 1, 1, 2, 3], 1, 5) == 0"
+      ],
+      "size": 2,
+      "survivors": [
+        "B",
+        "C"
+      ]
+    },
+    "strict_blockers": 6
+  },
+  "T19": {
+    "difficulty": "low",
+    "calls_pool_size": 5,
+    "canonical": "D",
+    "recommendation": {
+      "candidate": "D",
+      "correct": true
+    },
+    "current_guards": {
+      "strict": "ok",
+      "target": "ok"
+    },
+    "feasible_strict": {
+      "calls": [
+        "assert find_lucas(0) == 2",
+        "assert find_lucas(1) == 1"
+      ],
+      "size": 2,
+      "survivors": [
+        "C",
+        "D"
+      ]
+    },
+    "feasible_target": {
+      "calls": [
+        "assert find_lucas(3) == 4",
+        "assert find_lucas(0) == 2"
+      ],
+      "size": 2,
+      "survivors": [
+        "C",
+        "D"
+      ]
+    },
+    "strict_blockers": 2
+  }
+}

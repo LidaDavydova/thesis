@@ -21,20 +21,6 @@ venv/
 *.toc
 *.xdv
 
-# Generated / participant data (see pilot/data/README.md)
-pilot/data/*.db
-pilot/data/*.sqlite3
-pilot/data/synthetic.csv
-pilot/data/calibration/
-pilot/data/report/
-pilot/data/report-*/
-
-# Agent task artefacts (proof-loop scratch: specs, evidence, verdicts)
-.agent/
-
-# Local agent guide (proof-loop block plus project conventions)
-/AGENTS.md
-
 # Annotator review state (blind task ratings, no participant data) is tracked
 # so it is recoverable; see pilot/benchmark/docs/annotation.md.
 # Editor and OS noise
@@ -43,6 +29,3 @@ pilot/data/report-*/
 *.swo
 *~
 *.tmp
-
-# Publisher PDFs are copyrighted: keep them local (lit-review starter)
-lit/pdfs/*.pdf

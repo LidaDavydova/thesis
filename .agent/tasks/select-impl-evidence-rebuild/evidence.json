@@ -1,0 +1,74 @@
+{
+  "T13": {
+    "canonical": "B",
+    "agrees_with_canonical_row": [
+      "A",
+      "B",
+      "C"
+    ],
+    "eliminated": [
+      "D"
+    ],
+    "decisiveness": "partial"
+  },
+  "T15": {
+    "canonical": "A",
+    "agrees_with_canonical_row": [
+      "A",
+      "B"
+    ],
+    "eliminated": [
+      "C",
+      "D"
+    ],
+    "decisiveness": "partial"
+  },
+  "T16": {
+    "canonical": "D",
+    "agrees_with_canonical_row": [
+      "A",
+      "D"
+    ],
+    "eliminated": [
+      "B",
+      "C"
+    ],
+    "decisiveness": "partial"
+  },
+  "T17": {
+    "canonical": "B",
+    "agrees_with_canonical_row": [
+      "A",
+      "B"
+    ],
+    "eliminated": [
+      "C",
+      "D"
+    ],
+    "decisiveness": "partial"
+  },
+  "T18": {
+    "canonical": "C",
+    "agrees_with_canonical_row": [
+      "B",
+      "C"
+    ],
+    "eliminated": [
+      "A",
+      "D"
+    ],
+    "decisiveness": "partial"
+  },
+  "T19": {
+    "canonical": "D",
+    "agrees_with_canonical_row": [
+      "C",
+      "D"
+    ],
+    "eliminated": [
+      "A",
+      "B"
+    ],
+    "decisiveness": "partial"
+  }
+}

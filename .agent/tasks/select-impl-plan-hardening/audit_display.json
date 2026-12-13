@@ -1,0 +1,329 @@
+[
+  {
+    "id": "T13",
+    "difficulty": "low",
+    "calls": 2,
+    "matrix": {
+      "A": [
+        true,
+        true
+      ],
+      "B": [
+        true,
+        true
+      ],
+      "C": [
+        true,
+        true
+      ],
+      "D": [
+        false,
+        true
+      ]
+    },
+    "survivors": [
+      "A",
+      "B",
+      "C"
+    ],
+    "per_call_pass": [
+      3,
+      4
+    ],
+    "per_call_eliminate": {
+      "0": [
+        "D"
+      ],
+      "1": []
+    },
+    "per_call_unique_kill": {
+      "0": [
+        "D"
+      ],
+      "1": []
+    },
+    "canonical": "B",
+    "recommended": null,
+    "recommendation_kind": null,
+    "recommendation_correct": false,
+    "recommendation_survives": false,
+    "expected_values_in_body": [
+      "['a', 'a', 'b']",
+      "[1, 2, 3]"
+    ]
+  },
+  {
+    "id": "T15",
+    "difficulty": "low",
+    "calls": 2,
+    "matrix": {
+      "A": [
+        true,
+        true
+      ],
+      "B": [
+        true,
+        true
+      ],
+      "C": [
+        true,
+        false
+      ],
+      "D": [
+        false,
+        false
+      ]
+    },
+    "survivors": [
+      "A",
+      "B"
+    ],
+    "per_call_pass": [
+      3,
+      2
+    ],
+    "per_call_eliminate": {
+      "0": [
+        "D"
+      ],
+      "1": [
+        "C",
+        "D"
+      ]
+    },
+    "per_call_unique_kill": {
+      "0": [],
+      "1": [
+        "C"
+      ]
+    },
+    "canonical": "A",
+    "recommended": null,
+    "recommendation_kind": null,
+    "recommendation_correct": false,
+    "recommendation_survives": false,
+    "expected_values_in_body": [
+      "3",
+      "4"
+    ]
+  },
+  {
+    "id": "T16",
+    "difficulty": "medium",
+    "calls": 2,
+    "matrix": {
+      "A": [
+        true,
+        true
+      ],
+      "B": [
+        true,
+        false
+      ],
+      "C": [
+        true,
+        false
+      ],
+      "D": [
+        true,
+        true
+      ]
+    },
+    "survivors": [
+      "A",
+      "D"
+    ],
+    "per_call_pass": [
+      4,
+      2
+    ],
+    "per_call_eliminate": {
+      "0": [],
+      "1": [
+        "B",
+        "C"
+      ]
+    },
+    "per_call_unique_kill": {
+      "0": [],
+      "1": [
+        "B",
+        "C"
+      ]
+    },
+    "canonical": "D",
+    "recommended": null,
+    "recommendation_kind": null,
+    "recommendation_correct": false,
+    "recommendation_survives": false,
+    "expected_values_in_body": [
+      "0",
+      "0"
+    ]
+  },
+  {
+    "id": "T17",
+    "difficulty": "low",
+    "calls": 2,
+    "matrix": {
+      "A": [
+        true,
+        true
+      ],
+      "B": [
+        true,
+        true
+      ],
+      "C": [
+        false,
+        false
+      ],
+      "D": [
+        false,
+        false
+      ]
+    },
+    "survivors": [
+      "A",
+      "B"
+    ],
+    "per_call_pass": [
+      2,
+      2
+    ],
+    "per_call_eliminate": {
+      "0": [
+        "C",
+        "D"
+      ],
+      "1": [
+        "C",
+        "D"
+      ]
+    },
+    "per_call_unique_kill": {
+      "0": [],
+      "1": []
+    },
+    "canonical": "B",
+    "recommended": null,
+    "recommendation_kind": null,
+    "recommendation_correct": false,
+    "recommendation_survives": false,
+    "expected_values_in_body": [
+      "4",
+      "5"
+    ]
+  },
+  {
+    "id": "T18",
+    "difficulty": "high",
+    "calls": 2,
+    "matrix": {
+      "A": [
+        true,
+        false
+      ],
+      "B": [
+        true,
+        true
+      ],
+      "C": [
+        true,
+        true
+      ],
+      "D": [
+        false,
+        false
+      ]
+    },
+    "survivors": [
+      "B",
+      "C"
+    ],
+    "per_call_pass": [
+      3,
+      2
+    ],
+    "per_call_eliminate": {
+      "0": [
+        "D"
+      ],
+      "1": [
+        "A",
+        "D"
+      ]
+    },
+    "per_call_unique_kill": {
+      "0": [],
+      "1": [
+        "A"
+      ]
+    },
+    "canonical": "C",
+    "recommended": null,
+    "recommendation_kind": null,
+    "recommendation_correct": false,
+    "recommendation_survives": false,
+    "expected_values_in_body": [
+      "5",
+      "0"
+    ]
+  },
+  {
+    "id": "T19",
+    "difficulty": "low",
+    "calls": 2,
+    "matrix": {
+      "A": [
+        false,
+        true
+      ],
+      "B": [
+        true,
+        false
+      ],
+      "C": [
+        true,
+        true
+      ],
+      "D": [
+        true,
+        true
+      ]
+    },
+    "survivors": [
+      "C",
+      "D"
+    ],
+    "per_call_pass": [
+      3,
+      3
+    ],
+    "per_call_eliminate": {
+      "0": [
+        "A"
+      ],
+      "1": [
+        "B"
+      ]
+    },
+    "per_call_unique_kill": {
+      "0": [
+        "A"
+      ],
+      "1": [
+        "B"
+      ]
+    },
+    "canonical": "D",
+    "recommended": null,
+    "recommendation_kind": null,
+    "recommendation_correct": false,
+    "recommendation_survives": false,
+    "expected_values_in_body": [
+      "2",
+      "1"
+    ]
+  }
+]

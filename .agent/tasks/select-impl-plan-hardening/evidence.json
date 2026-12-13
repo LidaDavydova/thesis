@@ -1,0 +1,55 @@
+{
+  "task": "select-impl-plan-hardening",
+  "date": "2026-12-11",
+  "baseline_commit": "08a1e04",
+  "environment_note": "pytest broken environment-wide (pre-existing); all checks are plain scripts or static inspection",
+  "criteria": {
+    "AC1": {
+      "verdict": "PASS",
+      "check": "python3 validate_plans.py; direct scan of the six select_impl bodies",
+      "observed": "0 of 6 bodies contain 'Expected:' or '=='; every printed line equals call_of(test)"
+    },
+    "AC2": {
+      "verdict": "PASS",
+      "check": "PYTHONPATH=pilot/benchmark/mbpp python3 .agent/tasks/select-impl-plan-hardening/test_guards.py",
+      "observed": "G1, G2-decisive, G2-uninformative and G5 each raise ValueError naming the task; exit 0",
+      "deviation": "G6 cannot be enforced in build_one: the recommendation is attached after the build by collect_recommendations.py. It is enforced by validate_plans.py over the built artifacts."
+    },
+    "AC3": {
+      "verdict": "PASS",
+      "check": "python3 pilot/benchmark/mbpp/validate_plans.py",
+      "observed": {
+        "T13": {"guards_failed": ["G6"], "status": "known exception", "survivors": ["A", "B", "C"], "decorative_calls": 1, "duplicate_kill_calls": 0, "single_call_min_survivors": 3},
+        "T15": {"survivors": ["A", "B"], "decorative_calls": 0, "duplicate_kill_calls": 0, "single_call_min_survivors": 2},
+        "T16": {"survivors": ["C", "D"], "decorative_calls": 0, "duplicate_kill_calls": 1, "single_call_min_survivors": 2},
+        "T17": {"survivors": ["A", "B"], "decorative_calls": 0, "duplicate_kill_calls": 1, "single_call_min_survivors": 2},
+        "T18": {"survivors": ["B", "C"], "decorative_calls": 0, "duplicate_kill_calls": 0, "single_call_min_survivors": 2},
+        "T19": {"survivors": ["C", "D"], "decorative_calls": 0, "duplicate_kill_calls": 0, "single_call_min_survivors": 3}
+      },
+      "exit_code": 0
+    },
+    "AC4": {
+      "verdict": "PASS",
+      "check": "jsonschema validation of all 18 task files against pilot/benchmark/schema.json",
+      "observed": "kind enum ['test','trace','spec_case','execution_table','test_plan']; 18 tasks OK",
+      "docs": ["pilot/benchmark/docs/schema.md", "pilot/benchmark/docs/building.md", "pilot/docs/benchmark-spec.md", "pilot/benchmark/task-audit.md"]
+    },
+    "AC5": {
+      "verdict": "PASS",
+      "check": "python3 build_tasks.py --write + collect_recommendations.py --select-only --include-extra --allow-perturbation --model qwen3-8b-q8_0 --model-hash 408b9555... --write, run twice, sha256sum of tasks/*.json, design.json, selection.json",
+      "observed": "hashes identical across the two runs; git diff touches only evidence[0].title and evidence[0].body of T13,T15,T16,T17,T18,T19; the other 12 task files and review_state.json are unmodified"
+    },
+    "AC6": {
+      "verdict": "PASS",
+      "check": "annotator_app.py:328-346, pilot/app/benchmark.py:135-150; grep 'Expected' in annotator_app.py, app/benchmark.py, review.py",
+      "observed": "renderers pass kind/title/body/table through, no new field, 0 occurrences of 'Expected'"
+    }
+  },
+  "not_guards": {
+    "G3_no_single_call_decisive": "feasible for T19 only over the available call pool (probe_display.json); kept as metric single_call_min_survivors",
+    "G4_every_call_informative_and_distinct": "holds for T15, T18, T19; for T16 and T17 the only non-decisive call sets repeat an elimination set; kept as metrics"
+  },
+  "accepted_exceptions": {
+    "T13": "structurally cannot host non-decisive evidence; distractor replacement declined by the owner on 2026-12-13, task kept as built; consequence - the evidence cannot falsify the recommendation on T13"
+  }
+}

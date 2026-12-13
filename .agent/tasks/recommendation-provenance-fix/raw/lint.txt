@@ -1,0 +1,10 @@
+AC1: perturbed=['T05', 'T13', 'T16', 'T18'] seeded=['T05', 'T13', 'T16', 'T18'] -> PASS
+AC1: unexpected sources=[] -> PASS
+AC5: T05 rationale fixed, T08 provenance entry present -> PASS
+AC3: building.md separates genuine/perturbed and documents T08 -> PASS
+AC4: report has provenance section -> PASS
+AC7: sensitivity-analysis exclusion documented -> PASS
+AC2: T08 mismatch documented in data + docs -> PASS
+AC6: extra samples {'T05@1.0': (30, 30), 'T08@0.7': (15, 15), 'T13@1.0': (30, 30), 'T16@1.0': (30, 30), 'T18@1.0': (30, 30)}
+AC6: replacement attempt performed and documented -> PASS
+constraint: frozen archive unmodified -> PASS
