@@ -52,9 +52,9 @@ INTRO_MD = f"""
 ### What you will do
 
 For every task you will read a short programming task and one piece of advice
-about it written by a language model. You answer two questions about the
-advice. The true answers stay hidden - that is the point of the study.
-Another person judges the same tasks independently, so please work alone.
+about it written by a language model. You answer three questions about the
+advice and the task. The true answers stay hidden - that is the point of the
+study. Another person judges the same tasks independently, so please work alone.
 
 #### Question 1: is the advice right or wrong?
 
@@ -78,6 +78,19 @@ run the code believe this advice?
 For background: the study keeps wrong advice only if it is believable - the
 average plausibility of both annotators must be at least 3, and no score may
 be below 2. Do not chase these numbers; just rate what you actually think.
+
+#### Question 3: does the task itself hold up?
+
+After revealing the evidence, check our material rather than the advice:
+
+- **Task unambiguous?** Could you answer the task as stated without guessing
+  what was meant?
+- **Evidence fits?** Do the evidence lines agree with the task and the code -
+  same calls, same values, nothing that presumes the answer?
+
+Answer No to either if you would flag it, and say why in the note. Such
+disagreements are listed at the merge and fixed before the study runs; they
+are more valuable than a silent pass.
 
 Your answers stay visible under each task, and everything saves as you click.
 You can close the tab and continue later.
@@ -178,7 +191,7 @@ def on_note(task_id: str) -> None:
 def reset_rating(task_id: str) -> None:
     review()["state"]["ratings"].pop(task_id, None)
     save()
-    for field in ("verdict", "plaus", "note"):
+    for field in ("verdict", "plaus", "note", "task_clear", "evidence_ok"):
         st.session_state.pop(f"{field}_{task_id}", None)
 
 
@@ -280,6 +293,43 @@ def render_ratings(task_id: str) -> None:
     )
     if isinstance(plausibility, int):
         st.caption(f"{plausibility} = {PLAUS_ANCHORS[plausibility]}")
+
+
+def on_task_check(task_id: str) -> None:
+    entry = A.rating_of(review()["state"], task_id)
+    for field in ("task_clear", "evidence_ok"):
+        answer = st.session_state.get(f"{field}_{task_id}")
+        entry[field] = answer == "yes" if answer is not None else None
+    A.touch(entry)
+    save()
+
+
+def render_task_check(task: dict) -> None:
+    task_id = task["id"]
+    entry = review()["state"]["ratings"].get(task_id) or {}
+    st.markdown("#### Task check")
+    st.caption(
+        "You are checking our material here, not the advice. Answer No and "
+        "explain in the note if the task needs guessing or the evidence does "
+        "not fit - disagreements are listed at the merge and fixed before the "
+        "study runs."
+    )
+    for field, label in (
+        ("task_clear", "Is the task unambiguous, as stated?"),
+        ("evidence_ok", "Does the evidence fit the task and the code?"),
+    ):
+        value = entry.get(field)
+        index = {True: 0, False: 1}.get(value)
+        st.radio(
+            label,
+            options=("yes", "no"),
+            index=index,
+            horizontal=True,
+            key=f"{field}_{task_id}",
+            on_change=on_task_check,
+            args=(task_id,),
+            format_func=lambda answer: answer.capitalize(),
+        )
     st.text_area(
         "Note (optional)",
         value=entry.get("note") or "",
@@ -370,6 +420,8 @@ def render_task(task: dict) -> None:
     render_ratings(task["id"])
     st.divider()
     render_evidence(task)
+    st.divider()
+    render_task_check(task)
     st.button(
         "Save and go to next unfinished task",
         type="primary",

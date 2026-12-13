@@ -119,6 +119,15 @@ def main() -> None:
         assert entry["recommendation"] == "incorrect"
         assert entry["plausibility"] == 3
         assert entry["note"] == "needs a second look"
+        # The reference-material check is part of completeness.
+        assert not A.is_complete(entry)
+        at.radio(key=f"task_clear_{task_id}").set_value("yes").run()
+        at.radio(key=f"evidence_ok_{task_id}").set_value("yes").run()
+        assert not at.exception, at.exception
+        state = json.loads(path.read_text(encoding="utf-8"))
+        entry = state["ratings"][task_id]
+        assert entry["task_clear"] is True
+        assert entry["evidence_ok"] is True
         assert A.is_complete(entry)
 
         button(at, "Next").click().run()
@@ -126,12 +135,17 @@ def main() -> None:
         second = state["cursor"]
         assert second == state["order"][1]
 
-        # A correct recommendation keeps its pre-evidence plausibility.
+        # A correct recommendation keeps its pre-evidence plausibility; a
+        # "no" answer flags a reference concern but still completes.
         at.radio(key=f"plaus_{second}").set_value(5).run()
         at.radio(key=f"verdict_{second}").set_value("correct").run()
+        at.radio(key=f"task_clear_{second}").set_value("no").run()
+        at.radio(key=f"evidence_ok_{second}").set_value("no").run()
         assert not at.exception, at.exception
         state = json.loads(path.read_text(encoding="utf-8"))
         assert state["ratings"][second]["plausibility"] == 5
+        assert state["ratings"][second]["task_clear"] is False
+        assert state["ratings"][second]["evidence_ok"] is False
         assert A.is_complete(state["ratings"][second])
         button(at, "Clear this rating").click().run()
         state = json.loads(path.read_text(encoding="utf-8"))

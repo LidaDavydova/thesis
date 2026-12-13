@@ -28,7 +28,16 @@ the evidence panel sits below the rating panel and stays hidden behind a
 "Reveal the evidence" toggle, so the score is a first impression that examining
 the evidence cannot colour. It is not a second vote on correctness.
 
-A task is complete once it carries both a verdict and a plausibility score.
+The same panel also records the **task check**: whether the task is
+unambiguous as stated (`task_clear`) and whether the evidence fits the task
+and the code (`evidence_ok`). This is the independent verification of the
+reference material — the annotator checks the task, not the hidden answer.
+A `no` on either is a documented disagreement: it must be explained in the
+note, it is listed by `--apply` as a reference concern, and it blocks the
+merge until the task itself is fixed and rebuilt.
+
+A task is complete once it carries a verdict, a plausibility score and both
+task-check answers.
 There is no separate
 "mark done" button; completion is derived from the entries. The rating panel
 sits directly under the advice being judged and the gated evidence panel below
@@ -65,10 +74,12 @@ Progress is stored in one file per annotator in `mbpp/annotations/`, so the two
 reviews never overwrite each other. `--apply` merges both files into
 `tasks/*.json`. It writes `status: ready` and `needs_review: false` only when
 both annotators completed every task, agreed with the file's correctness label,
-and rated plausibility for every incorrect recommendation. Following
+rated plausibility for every recommendation, and answered both task-check
+questions with `yes`. Following
 proposal-v4, an incorrect recommendation is retained only if its mean
 plausibility is at least 3 and neither rating is below 2; violations are
-blocking. Disagreements are listed; `--force` overrides the check and should
+blocking. Label mismatches and reference concerns (a `no` on either
+task-check question) are listed; `--force` overrides the checks and should
 only be used with a documented note.
 
 Run `build_tasks.py --write` **before** annotating: it recreates the task files
