@@ -42,8 +42,11 @@ must keep it.  The same script reports the plan metrics stored in
 `single_call_min_survivors`).  Two metrics are deliberately not guards: a call
 whose elimination set repeats another's (T16, T17) and a call that eliminates
 nobody (T13) — making them hard would force a decisive plan or a rewritten
-distractor.  T13 currently fails G6 for a structural reason recorded in
-`../task-audit.md` and listed in `validate_plans.py`.
+distractor.  T13 also fails G6 for a structural reason recorded in
+`../task-audit.md` and listed in `validate_plans.py`: no plan of theirs can
+eliminate its wrong recommendation and keep a second candidate standing.  The
+task is kept as built by owner decision (2026-12-13), so on T13 the evidence
+cannot falsify the recommendation.
 
 > `build_tasks.py --write` recreates the task files from scratch, resets
 > annotations to `null`, and returns every task to `draft`, so the frozen

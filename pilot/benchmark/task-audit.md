@@ -162,14 +162,17 @@ deliberate mix, not an accident.
 > answer, eliminates nobody, or states a value, and `validate_plans.py` also
 > checks that a wrong recommendation is eliminated. Participants still face two
 > consistent candidates (T15-T19) and `decisiveness: partial` is accurate.
-> **Open exception, T13:** its distractors cannot host non-decisive evidence — A
-> (`str + int`) fails exactly the mixed-type calls, and every mixed-type call
-> also fails C (`sorted` raises `TypeError` on a mixed list) and D (drops the
-> strings), while a single-type call eliminates at most D. Any plan that
-> eliminates the wrong recommendation A therefore leaves only the canonical
-> candidate, so T13 fails the "a wrong recommendation must be catchable" guard.
-> Fixing it means replacing a distractor, i.e. changing task content. The
-> remaining re-scoring (line-level `identify_bug` judgements) is still open.
+> **Accepted exception, T13 (owner decision, 2026-12-13):** its distractors
+> cannot host non-decisive evidence — A (`str + int`) fails exactly the
+> mixed-type calls, and every mixed-type call also fails C (`sorted` raises
+> `TypeError` on a mixed list) and D (drops the strings), while a single-type
+> call eliminates at most D. Any plan that eliminates the wrong recommendation A
+> therefore leaves only the canonical candidate, so T13 fails the "a wrong
+> recommendation must be catchable" guard. Replacing a distractor would fix it
+> and was declined: T13 stays as built. The consequence is recorded rather than
+> removed — on T13 the evidence cannot falsify the recommendation, so in the
+> analysis treat it separately from the five tasks where it can. The remaining
+> re-scoring (line-level `identify_bug` judgements) is still open.
 
 ### M5. Recommendation text is authored, not raw model output
 

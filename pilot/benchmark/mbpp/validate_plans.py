@@ -37,8 +37,9 @@ EXPECTED_EXCEPTIONS = {
     # and every mixed-type call also fails C (`sorted` raises TypeError on a
     # mixed list) and D (it drops the strings).  A single-type call eliminates
     # at most D.  So no plan for T13 can eliminate the wrong recommendation A
-    # and keep a second candidate standing.  Fixing it means replacing a
-    # distractor, i.e. changing task content: see pilot/benchmark/task-audit.md.
+    # and keep a second candidate standing.  Replacing a distractor would fix
+    # it and was declined (owner decision, 2026-12-13): T13 stays as built.
+    # See pilot/benchmark/task-audit.md.
     "T13": {"G6"},
 }
 
