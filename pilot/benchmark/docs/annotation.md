@@ -91,3 +91,5 @@ from scratch, resets annotations to `null`, and returns every task to `draft`.
 - [`schema.md`](schema.md) — task schema, scoring, evidence, conditions
 - [`../benchmark-18-plan.md`](../benchmark-18-plan.md) — composition and balance
 - [`../task-audit.md`](../task-audit.md) — task audit and Latin-square assignment
+- [`../../docs/annotation-usability.md`](../../docs/annotation-usability.md) —
+  pre-freeze usability test of this app
