@@ -40,8 +40,8 @@ Gives the thesis's escalation-rule specification (O1) and its coordination secti
 | Hallucination is systemic, not incidental | a well-calibrated LM assigns non-zero probability to unsupported combinations; fluent output carries no internal signal separating verified reasoning from plausible interpolation (p. 4) |
 | Escalation is first-class | predicates over pipeline state (incl. confidence below a contractually defined threshold) with staged policies validator → stronger model → human oversight (p. 7) |
 | Verification burden lands downstream | faster generation without faster validation means vague specs yield "large volumes of wrong but syntactically plausible code, quickly and silently"; humans inherit the verification burden (p. 9) |
-| Selective oversight is mandatory | humans cannot review everything: governance must be risk-stratified, contract defines the boundary (p. 11) |
-| Accountability survives substitution | roles, not agents, hold authority and audit obligations; EU AI Act keeps responsibility with the organization (pp. 6, 11) |
+| Selective oversight is mandatory | humans cannot review everything: governance must be risk-stratified, contract defines the boundary (p. 10) |
+| Accountability survives substitution | roles, not agents, hold authority and audit obligations; EU AI Act keeps responsibility with the organization (pp. 6, 10) |
 
 ## Quotes
 
@@ -51,7 +51,7 @@ Gives the thesis's escalation-rule specification (O1) and its coordination secti
 
 > "Escalation is therefore not necessarily a failure; it is a governed handoff." (p. 7)
 
-> "humans cannot review every agent action at scale. Governance must therefore be risk-stratified: routine, low-impact actions may proceed autonomously, while high-impact or ambiguous decisions are escalated." (p. 11)
+> "humans cannot review every agent action at scale. Governance must therefore be risk-stratified: routine, low-impact actions may proceed autonomously, while high-impact or ambiguous decisions are escalated." (p. 10)
 
 ## Limitations and threats
 

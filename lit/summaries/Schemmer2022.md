@@ -12,7 +12,7 @@
 
 ## Contribution
 
-First meta-analysis isolating the effect of explanations themselves in human-AI decision tasks: pooled random-effects effects show explanations add nothing to task performance over the AI prediction alone, while AI advice (without explanations) helps modestly — with large between-study heterogeneity and prediction intervals crossing zero (pp. 1, 4-6).
+First meta-analysis of XAI-assisted decision-making, isolating the marginal effect of explanations themselves from that of AI advice: pooled random-effects effects show explanations add nothing to task performance over the AI prediction alone, while AI advice (without explanations) helps modestly — with large between-study heterogeneity and prediction intervals crossing zero (pp. 1, 4-6, 8).
 
 ## Relevance
 
@@ -31,7 +31,7 @@ First meta-analysis isolating the effect of explanations themselves in human-AI 
 | Aspect | Detail |
 |--------|--------|
 | Type | Structured literature review + random-effects meta-analysis (Hedges g), prediction intervals, subgroup analyses (pp. 3-4) |
-| Validation | SCOPUS search string, classification tasks with accuracy outcome, between-subject designs, effect-size computability filters; quality caveats coded per study (pp. 3-4, 8) |
+| Validation | SCOPUS search string, classification tasks with accuracy outcome, between-subject designs, effect-size computability filters; dispersion metrics extracted from plots where studies did not report them numerically (pp. 3-4, 8) |
 | Subjects | 9 articles / 44 studies entering synthesis after screening from 393 records (pp. 3-4) |
 | Metrics | SMD on task accuracy for AI-vs-XAI and human-vs-XAI contrasts; data-type subgrouping (pp. 4-6) |
 | Evidence | Confidence and prediction intervals reported side by side; heterogeneity via I² (p. 4) |
@@ -42,8 +42,8 @@ First meta-analysis isolating the effect of explanations themselves in human-AI 
 |---------|-----------------|
 | Explanations do not improve decisions | AI-vs-XAI pooled SMD 0.07, CI [-0.15, 0.30], n.s.; I²=57.00% over 999 observations; PI [-0.59, 0.74] (p. 4) |
 | AI advice (no explanations) helps | Human-vs-XAI pooled SMD 0.59, CI [0.39, 0.79], over 5,083 participants; but I²=85.40% and PI -0.54 to 1.71 — the authors stress this is the effect of AI advice, not of explanations (p. 4) |
-| Data-type subgroup split | Tabular: SMD 0.01, CI [-0.24, 0.26] n.s.; Text: SMD 0.72, CI [0.50, 0.93]; the subgroup difference is significant (Q-test) (p. 6); subgroup sample 31 studies / 4,702 participants (p. 4) |
-| Study-level extremes | Best study-level explanation effect +1.36 (example-based, van der Waa); worst -0.45 (Alufaisan, COMPAS) — same intervention class, opposite signs (p. 5) |
+| Data-type subgroup split | Tabular: SMD 0.01, CI [-0.24, 0.26] n.s.; Text: SMD 0.72, CI [0.50, 0.93]; the subgroup difference is significant (Q-test p. 6; SMD values on p. 5); subgroup sample 31 studies / 4,702 participants (p. 4) |
+| Study-level extremes | Best study-level explanation effect +1.36 (example-based, van der Waa); most negative -0.55 (Alufaisan, COMPAS anchor) — opposite signs within the same AI-vs-XAI contrast (Fig. 2, p. 5); the -0.45 for the same COMPAS task belongs to the human-vs-XAI contrast (Fig. 3) |
 | Acceptance rises where accuracy does not | Several studies show explanations increasing acceptance of AI advice regardless of correctness — read as a risk of manipulation, not a success metric (p. 8) |
 | Follow-the-AI asymmetry | Participants adopt correct AI advice more often than incorrect advice, and explanations do not change this pattern (p. 6) |
 | Heterogeneity is the headline | Substantial I² throughout; single-study effects range from strongly positive to negative; the authors decline causal conclusions (pp. 4, 8) |
@@ -51,7 +51,7 @@ First meta-analysis isolating the effect of explanations themselves in human-AI 
 ## Quotes
 
 - "Therefore, future research should investigate design mechanisms that enable appropriate reliance." (p. 9)
-- Explanations increasing acceptance "may be interpreted as a form of manipulating people to blindly accept AI advice." (p. 9)
+- Explanations increasing acceptance "can be understood as a form of manipulating people to blindly accept AI advice" (p. 9)
 
 ## Limitations and threats
 
@@ -61,7 +61,7 @@ Not admitted by the authors: the corpus predates LLM conversational advice — r
 
 ## Takeaway
 
-Schemmer2022 is the citation that converts "explanations might not help" from an opinion into a measured field-level result: across 44 studies the marginal value of an explanation for decision accuracy is statistically indistinguishable from zero, while acceptance can rise without accuracy — the empirical licence for the thesis's design choice (an execution-based verification gate instead of richer explanation) and for rejecting acceptance as a primary outcome.
+Schemmer2022 is the citation that converts "explanations might not help" from an opinion into a measured field-level result: across the 11 studies that isolate explanations (999 observations) the marginal value of an explanation for decision accuracy is statistically indistinguishable from zero, while acceptance can rise without accuracy — the empirical licence for the thesis's design choice (an execution-based verification gate instead of richer explanation) and for rejecting acceptance as a primary outcome.
 
 ## Snowball
 

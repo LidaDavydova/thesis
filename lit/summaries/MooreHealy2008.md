@@ -12,7 +12,7 @@
 
 ## Contribution
 
-Separated the three distinct phenomena the literature had fused under one label — overestimation, overplacement, overprecision — and showed they obey different, partly opposite laws: estimation and placement run in opposite directions with task difficulty (r = −.64 across tasks), while overprecision is the robust core that persists even with full feedback and financial incentives. A single egocentric-regression theory explains all three patterns and their inverse correlation.
+Separated the three distinct phenomena the literature had fused under one label — overestimation, overplacement, overprecision — and showed they obey different, partly opposite laws: estimation and placement run in opposite directions with task difficulty (r = −.64 across tasks), while overprecision is the robust core that persists even with full feedback and financial incentives. An egocentric-regression account explains the estimation–placement trade-off and their inverse correlation; the authors state the theory has little to say about overprecision (pp. 5, 11).
 
 ## Relevance
 
@@ -29,7 +29,7 @@ Gives §2.2/§2.5 the precise confidence vocabulary and the empirical base for R
 - **Type:** experiment (within-subject, incentivized)
 - **Validation:** 82 university students, 18 rounds × 10-item trivia quizzes, 6 topics × 3 difficulty levels; full subjective probability distributions elicited with a quadratic scoring rule
 - **Subjects or dataset:** 82 participants (~$20 pay, 90 min); prior/interim/posterior/resolution phases per round; self and "randomly selected previous participant" (RSPP) targets
-- **Metrics:** estimation error (self estimate − actual), placement error (self − peer estimate), 90%-interval hit rate and width; correlations across 18 tasks
+- **Metrics:** estimation error (self estimate − actual), placement error ((self − peer estimate) corrected for the actual performance difference), 90%-interval hit rate and width; correlations across 18 tasks
 - **Evidence:** large systematic effects with strong Fs (difficulty manipulation F(2,162)=781; overprecision binomial p≈6 per million); precision-moderation correlations .27–.47 all p<.001
 
 ## Findings

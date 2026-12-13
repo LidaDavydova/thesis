@@ -21,7 +21,7 @@ Honest, algorithm-agnostic techniques that set end-user expectations of an imper
 | Construct match | 3 | Expectation–experience confirmation drives acceptance of imperfect AI — the attitudinal half of reliance; no reliance behaviour measured (pp. 2-3) |
 | Verification-as-cost | 2 | Error-recovery-cost asymmetry argument for tuning system errors; 15-second interventions as cheap design moves (p. 11) |
 | Code/LLM context | 0 | 2019 email-classification assistant, pre-LLM (pp. 4-5) |
-| Experimental method | 4 | Two controlled studies (N = 150 and 400) with fixed AI behaviour scripts and pre-registered-style hypotheses; mixed-cell exclusions cap at 4 (pp. 7-10) |
+| Experimental method | 4 | Two controlled studies (N = 150 and 400) with fixed AI behaviour scripts and explicitly stated hypotheses H1.1-H3.1 (no pre-registration); mixed-cell exclusions cap at 4 (pp. 7-10) |
 | Education relevance | 0 | None |
 
 **9/20 — MEDIUM.** The load-bearing citation for the expectation-setting slot of the interventions section and a warrant for two thesis design choices: objective accuracy (not acceptance) as the primary outcome — expectation interventions move attitudes while performance stays unchanged (p. 11); and asymmetric escalation thresholds — error types differ by recovery cost (p. 11). Serves the escalation-rule rationale of RQ1/RQ2 indirectly.
@@ -34,7 +34,7 @@ Honest, algorithm-agnostic techniques that set end-user expectations of an imper
 | Validation | AI behaviour fixed by scripts at 50% accuracy; FP/FN balance the only manipulation between High-Precision and High-Recall versions; pre-exposure balance checks in Study 2 (p. 5, p. 10) |
 | Subjects | Internal crowdworkers US: 116 retained of 150 (Study 1), 325 retained of 400 (Study 2), attention/performance exclusions (pp. 7-9) |
 | Metrics | Expected-accuracy and understanding/control scales; 5-item acceptance scale (α = .81); satisfaction; objective task accuracy and completion time (pp. 5-11) |
-| Evidence | ANOVA with t-tests; exclusion rates 23%/19% reported (pp. 8-10) |
+| Evidence | Independent t-tests; exclusion rates 23%/19% reported (pp. 8-10) |
 
 ## Findings
 

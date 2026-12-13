@@ -53,7 +53,7 @@ where verification would help most.
 | Bottom quartile, Wason | Believed themselves average while scoring near zero: "they thought they had answered 5.5 problems correctly. In fact, they had answered an average of 0.3 problems correctly" (p. 8) |
 | Metacognitive deficit | Spotting peers' competence: mean r = .37 (bottom) vs .66 (top), p < .05; absolute grading error 17.4 vs 9.2 (p. 7) |
 | Social comparison fails | After seeing peers' superior work, bottom quartile did not revise down (ns); top quartile revised up (p. 7) |
-| Training restores calibration | Trained bottom-quartile self-grading 9.3 vs 3.5 untrained; their self-estimates fell toward truth while untrained ones did not move (pp. 8-10) |
+| Training restores calibration | Trained bottom-quartile self-grading 9.3 vs 3.5 untrained; their self-estimates fell toward truth while untrained percentile estimates did not move — though untrained raw-score estimates moved the wrong way, 5.8→6.3, p < .02 (pp. 8-10) |
 | Mediation | Performance predicts metacognitive skill (β = .75); skill predicts inflated self-assessment with performance held constant (p. 10) |
 | Competent underestimation | Top quartile underestimated comparative standing via false consensus — an error about others, not self (pp. 7, 11) |
 

@@ -31,7 +31,7 @@ Identifies *decision difficulty* as the moderator that sorts the contradictory X
 | Aspect | Detail |
 |--------|--------|
 | Type | Between-subject online experiment (explanations vs none) on profession classification from biographies, LIME text highlights, Prolific (pp. 3-4) |
-| Validation | Pre-study with 12 volunteers to pre-select 30 wrong-AI instances, dropping 11 where labelers matched the AI, keeping 14 spanning difficulties; experienced AI accuracy fixed at 73.7%; no feedback (p. 4) |
+| Validation | Pre-study with 12 volunteers to pre-select 30 wrong-AI instances, dropping 11 where labelers matched the AI, then selecting 14 of the remaining 19 spanning difficulties; experienced AI accuracy fixed at 73.7%; no feedback (p. 4) |
 | Subjects | 237 completed; 34 attention-check and 3 speed exclusions; N = 200: 97 with explanations, 103 without (p. 5) |
 | Metrics | Agreement with wrong AI and accuracy on wrong-AI items; mixed-effects logistic regressions with participant controls; subjective consideration items (exit survey, 91 of 200 answered) (pp. 4-6) |
 | Evidence | Main effects + interaction on agreement; accuracy interaction not significant; cluster analysis easy/medium/hard (pp. 5-6) |

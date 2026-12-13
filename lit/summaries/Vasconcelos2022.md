@@ -12,7 +12,7 @@
 
 ## Contribution
 
-Five studies (four pre-registered, N ranging 76 to 350 each) establish that explanations reduce overreliance only in the conditions a rational cost-benefit model of cognitive effort predicts — hard tasks, cheap-to-parse explanations, high stakes — and that making the AI's error salient drives overreliance to zero. The paper hands the thesis its theoretical spine: overreliance is a strategic choice, not an immutable cognitive fate (pp. 1-4, 32).
+Five studies (four pre-registered, N ranging 76 to 340 each) establish that explanations reduce overreliance only in the conditions a rational cost-benefit model of cognitive effort predicts — hard tasks, cheap-to-parse explanations, high stakes — and that making the AI's error salient drives overreliance to zero. The paper hands the thesis its theoretical spine: overreliance is a strategic choice, not an immutable cognitive fate (pp. 1-4, 32).
 
 ## Relevance
 
@@ -31,8 +31,8 @@ Five studies (four pre-registered, N ranging 76 to 350 each) establish that expl
 | Aspect | Detail |
 |--------|--------|
 | Type | Five studies, 3×2 mixed (S1), between-subject comparisons (S2-S3), blocked-within bonus manipulation (S4), COG-ED effort-discounting elicitation (S5) (pp. 4-26) |
-| Validation | Controlled wrong predictions via left-hand-wall AI in mazes; pre-registration; attention checks; prospect-theoretic ordering rationale for the bonus design (pp. 4-5, 21) |
-| Subjects | Prolific adults, N=350 (S1), 350 (S2), 286 (S3), 114 (S4), 76 (S5); paid with per-correct-answer bonuses (pp. 5, 8, 19, 21, 26) |
+| Validation | Simulated AI with controlled incorrect-prediction rate (accuracy exactly 80%, p. 9) in mazes; pre-registration; Prolific screening (≥50 submissions, ≥95% approval; p. 12); prospect-theoretic ordering rationale for the bonus design (pp. 4-5) |
+| Subjects | Prolific adults, N=340 (S1), 340 (S2), 286 (S3), 114 (S4), 76 (S5); flat $4 pay in S1-S3, per-correct-answer bonuses in S4-S5 (pp. 12, 14, 17, 19, 22, 26) |
 | Metrics | Overreliance = wrong final answer agreeing with wrong AI; subjective utility = Rmax − R6 from binary search; pairwise contrasts with Bayesian credible intervals (pp. 20-27) |
 | Evidence | Bayesian linear mixed models throughout; exploratory S3 contrasts carry intervals but no credibility flags (pp. 6-27) |
 
@@ -40,9 +40,9 @@ Five studies (four pre-registered, N ranging 76 to 350 each) establish that expl
 
 | Finding | Value or detail |
 |---------|-----------------|
-| Overreliance scales with task difficulty | Prediction-only overreliance rises easy→medium→hard, H1a supported (pp. 6-7) |
-| Highlight explanations cut overreliance only on hard tasks | Hard Pred−Highlight contrast notable; easy/medium unchanged, H1b/H1c same + H1d yes (p. 7) |
-| Cheap-to-parse beats effortful | Written→highlight further reduces overreliance on medium and hard, H2a/H2b supported (p. 10) |
+| Overreliance scales with task difficulty | Prediction-only overreliance rises easy→medium→hard, H1a supported (pp. 14-15) |
+| Highlight explanations cut overreliance only on hard tasks | Hard Pred−Highlight contrast notable; easy/medium unchanged, H1b/H1c same + H1d yes (pp. 14-15) |
+| Cheap-to-parse beats effortful | Written→highlight further reduces overreliance on medium and hard, H2a/H2b supported (pp. 17-18) |
 | Saliency has no floor — it reaches zero | Salient condition (AI error made visible) average overreliance 0%, no floor effect; contrasts vs other conditions notable despite tiny cell, huge intervals honestly reported (pp. 19-21) |
 | Stakes cut overreliance | High vs low per-answer bonus reduced overreliance, H3a confirmed; explanation effect replicated under both bonuses, H3b confirmed (p. 23) |
 | People pay to keep explanations where the model says they help | Subjective utility higher for medium than easy, and for highlight than written, H4a/H5a confirmed via effort-discounting elicitation (p. 27) |
@@ -52,8 +52,8 @@ Five studies (four pre-registered, N ranging 76 to 350 each) establish that expl
 
 - "overreliance is not merely an immutable inevitability of cognition but at least, in part, a strategic choice" (p. 32)
 - "we observe that people will not overrely if they know the AI is wrong" (pp. 20-21)
-- "simply did not have time to engage with feature-based explanations ... requested evidence that the tool had been clinically validated" (p. 31, summarizing clinicians in prior work)
-- "explanations are especially beneficial when tasks are hard" (p. 28)
+- "simply did not have time to engage with feature-based explanations ... requested evidence that the tool had been clinically validated" (p. 30, summarizing clinicians in prior work)
+- "explanations are especially beneficial when tasks are hard" (p. 29)
 
 ## Limitations and threats
 

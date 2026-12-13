@@ -3,7 +3,7 @@
 | Field | Value |
 |-------|-------|
 | Key | `Bucinca2021` |
-| Authors | Zana Buçinca, Melissa Mazmalan, Krzysztof Z. Gajos (Harvard) |
+| Authors | Zana Buçinca, Maja Barbara Malaya, Krzysztof Z. Gajos (Harvard; Lodz University of Technology) |
 | Venue | PACMHCI 5(CSCW1) Article 188, April 2021, DOI 10.1145/3449287, arXiv 2102.09692 |
 | Rank | Q1 CSCW-family journal (SCI-Indexed per venue page) |
 | Citations | 2441 (OpenAlex, 2026-12-12) |
@@ -31,8 +31,8 @@ Names and operationalizes the intervention class this thesis reacts to: cognitiv
 | Aspect | Detail |
 |--------|--------|
 | Type | Mixed design, 6 conditions (no-AI, explanation, uncertainty, on-demand, update, wait), lay nutrition task, simulated AI with controlled accuracy (pp. 6-8) |
-| Validation | Lookup-table AI at fixed accuracy with controlled wrong-prediction prevalence; 6 wrong-AI items per participant; menu-reading attention exclusions (pp. 7-8) |
-| Subjects | MTurk adults US; 199 retained of 260 (p. 8); Mage 37.09 SD 10.74, ~15 min paid task (p. 9) |
+| Validation | Lookup-table AI at fixed accuracy with controlled wrong-prediction prevalence; 6 wrong-AI items per participant; attention exclusions for participants repeatedly selecting an invalid replacement ingredient (p. 9) |
+| Subjects | MTurk adults US; 199 retained of 260 (p. 9); Mage 37.09 SD 10.74, ~15 min paid task (p. 8) |
 | Metrics | Overreliance = agreement with wrong AI; correct/reliance distributions; 5-point preference/trust/demand/complexity scales; NFC median split; mixed-effects, Holm-Bonferroni (pp. 9-10) |
 | Evidence | Category-level tests SXAI vs CFF with human-error control; correlation battery for H2 (pp. 10-14) |
 
@@ -40,11 +40,11 @@ Names and operationalizes the intervention class this thesis reacts to: cognitiv
 
 | Finding | Value or detail |
 |---------|-----------------|
-| Cognitive forcing beats explanations on wrong-AI items | Overall correct .27 vs .08 marginal means; significant, H1a supported (p. 11) |
-| But overreliance falls only modestly | .26 vs .30 n.s. overall; detection overreliance .27 vs .49 significant (p. 11) |
+| Cognitive forcing beats explanations on wrong-AI items | Carb-source detection correct .27 vs .08 (F = 24.11, p < .0001); overall correct .09 vs .03; H1a supported (p. 11) |
+| But overreliance falls only modestly | .26 vs .30 n.s. overall; detection overreliance .48 vs .64 significant (F = 9.24, p = .003) (p. 11) |
 | Teams never beat the AI | Even forced engagement stayed below AI-alone accuracy; forcing "reduced, but not yet eliminated" overreliance (pp. 1, 16) |
 | Forcing is disliked where it works | Most effective conditions least preferred, least trusted, most demanding — H2 confirmed; trust correlated with more overreliance on detection (pp. 3, 12-14) |
-| Benefit concentrated in high-NFC users | CFF significantly improved high-NFC participants; low-NFC overall performance unchanged; high-NFC disliked forcing most — inequality risk (pp. 14-17) |
+| Benefit concentrated in high-NFC users | CFF significantly improved high-NFC participants; low-NFC overall performance unchanged, though their carb-source detection did improve significantly (p. 15); high-NFC disliked forcing most — inequality risk (pp. 14-17) |
 | Explanations alone do nothing for reliance | SXAI conditions left overreliance high and produced positive trust-overreliance coupling (pp. 11-14) |
 
 ## Quotes

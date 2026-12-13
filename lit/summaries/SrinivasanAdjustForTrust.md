@@ -32,7 +32,7 @@ Trust-adaptive intervention policy: reveal supportive explanations only when the
 |--------|--------|
 | Type | Between-subjects randomized human studies (simulated AI) + LLM-assistant study (pp. 3-4, 10) |
 | Validation | Calibrated vs overconfident AI at 71% and 64% accuracy (p. 5). Trust-report and AI-experience confound checks null (pp. 16-17); clustered bootstrap significance |
-| Subjects | Prolific adults (30 per ARC condition), resident/family physicians (20 per Diagnosis condition) (p. 4) |
+| Subjects | Prolific adults (30 per ARC condition), professional medical doctors (20 per Diagnosis condition) (p. 4) |
 | Metrics | Disagreement-trial Switch Rate, Over-Reliance, Under-Reliance, Total Inappropriate Reliance, Final Decision Accuracy (p. 5) |
 | Evidence | Intervention effects reported per trust regime (low/high trust interactions), not per arm — the analysis is already stratified by the gating variable (pp. 6-9) |
 
@@ -46,13 +46,13 @@ Trust-adaptive intervention policy: reveal supportive explanations only when the
 | High-trust counter-explanations work | Gated at trust above 8, they cut over-reliance and raised accuracy significantly (p. 8) |
 | Combined policy is best | Support-low + counter-high outperformed either alone in both human settings (p. 9) |
 | Friction nuance | A fake "AI is thinking" delay did nothing; a forced pause before deciding at high trust helped (p. 9) |
-| LLM transfer | Self-consistency confidence + rationale gating moved accuracy from 58.4% to 67.8% and halved over-reliance in the LLaMA-3.1-8B study (p. 11) |
-| Trust is hard to infer | Surface interaction features detect high/low trust no better than chance (F1 ≤ 0.5, words) — self-report remains necessary (p. 11) |
+| LLM transfer | Self-consistency confidence + rationale gating moved accuracy from 58.4% to 67.8% and cut over-reliance from 65.1% to 44.4% in the LLaMA-3.1-8B study (p. 11) |
+| Trust is hard to infer | Surface interaction features detect high/low trust only weakly (very low F1 ≤ 0.5, at best moderate correlation — the paper's words) — self-report remains necessary (p. 11) |
 
 ## Quotes
 
-- "Extreme levels of trust can act as a cognitive bias, leading to inappropriate reliance on the AI" (p. 7)
-- "It remains to be seen if all inappropriate reliance is equally bad." (p. 12)
+- "extreme values of user trust act as a cognitive bias for users in subsequent human-AI interactions, resulting in higher inappropriate reliance" (p. 6)
+- "Is all inappropriate reliance equally bad?" (p. 12)
 
 ## Limitations and threats
 

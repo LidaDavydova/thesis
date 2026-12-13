@@ -18,7 +18,7 @@ A community-level synthesis by the leading CS-education research collective: wha
 
 | Dimension | Score | Reason |
 |-----------|-------|--------|
-| Construct match | 2 | Over-reliance named and argued, never measured (pp. 2, 9) |
+| Construct match | 2 | Over-reliance named and argued (section 2.3, p. 4), never measured (p. 9) |
 | Verification-as-cost | 1 | Verification framed as a skill and burden, no effort measurement (pp. 6, 9) |
 | Code/LLM context | 5 | Intro-programming with LLM assistants throughout (pp. 1-9) |
 | Experimental method | 1 | Synthesis of small own evaluations plus discussion, no controlled experiment (pp. 3-6) |
@@ -41,11 +41,11 @@ A community-level synthesis by the leading CS-education research collective: wha
 | Finding | Value or detail |
 |---------|-----------------|
 | Codex reached top-quartile CS1 performance | scores 78.5% and 78.0% on two real exams; rank 17 of 71 (secondary from Finnie-Ansley, displayed p. 3) |
-| Autograder study showed near-half marks | 350 variants graded against test cases, mean around half marks (p. 3) |
+| Autograder study showed near-half marks | Seven solution variants generated 50 times each — 350 responses graded against test cases, mean around half marks (p. 3) |
 | Assistant code frequently compiles but fails tests | Sarsa tally: most solutions present and executable, few pass all provided tests, displayed p. 6 |
 | Explanation quality is not correctness | most explanations complete, roughly two-thirds of line-level claims correct (secondary, p. 6) |
 | Novices plus assistant: security down, confidence up | Perry et al., discussed p. 5 — confidence inverse to correctness |
-| Central competency proposal | code literacy: read, test, verify generated code; specification-first and renewed TDD pedagogies (pp. 9) |
+| Central competency proposal | code literacy: read, test, verify generated code (p. 9); specification-first and renewed TDD pedagogies (pp. 7-8) |
 
 ## Quotes
 

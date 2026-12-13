@@ -43,12 +43,12 @@ A taxonomy of seven sources of downstream harm mapped to stages of the ML life c
 | Seven distinct harm sources, stage-mapped | Each attacks a different pipeline function; wrong-target mitigations are analyzed as function adjustments (pp. 4-7) |
 | Benchmark harm | Unrepresentative benchmark data plus aggregate metrics systematically hide subgroup failure (p. 6) |
 | Deployment harm | Human-in-the-loop decisions (function h) are unmodeled; automation and confirmation bias convert good models into bad outcomes (p. 6) |
-| Named mitigation class for deployment bias | Interfaces that help users balance faith in predictions against other information and judgement — a reliance-calibration interface, which the thesis's gate instantiates (p. 7) |
+| Named mitigation class for deployment bias | Interfaces that help users balance faith in predictions against other information and judgement — a reliance-calibration interface, which the thesis's gate instantiates (p. 8) |
 
 ## Quotes
 
 - "Despite good performance in isolation, they may end up causing harmful consequences because of phenomena such as automation or confirmation bias." (p. 6)
-- "Mitigating deployment bias might involve systems that help users balance their faith in model predictions with other information and judgements." (p. 7)
+- "Mitigating deployment bias might involve systems that help users balance their faith in model predictions with other information and judgements." (p. 8)
 
 ## Limitations and threats
 

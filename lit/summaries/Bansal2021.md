@@ -12,7 +12,7 @@
 
 ## Contribution
 
-First large-scale test of AI explanations in the regime where complementarity is actually
+A large-scale test of AI explanations in the regime where complementarity is actually
 possible: AI accuracy deliberately matched to human accuracy (1626 MTurk participants,
 three tasks). Showed that the field's positive explanation results were all obtained where
 the AI alone beat the team, and that in the complementary zone explanations add nothing
@@ -70,7 +70,8 @@ no code domain, no LLM, no human-confidence gating — the thesis extends rather
 
 Authors admit (pp. 12-13): accuracy-only metric; crowd tasks may not generalize to
 expert/high-stakes settings; user expertise unexplored (they recommend within-subject
-designs); two presentation styles only; subjective ratings post-hoc, unregistered.
+designs); two presentation styles only (pp. 12-13); subjective ratings post-hoc,
+unregistered (footnote 9, p. 10).
 Unstated: pre-LLM models (RoBERTa + LIME) — transfer to LLM recommendations assumed, not
 shown; confidence was calibrated by design, unlike live LLM output; between-subject design
 limits per-user effort comparisons; tasks are single-step judgments, not multi-step

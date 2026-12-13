@@ -43,7 +43,7 @@ Operationalises interpretability as experimentally manipulable factors (number o
 | Clear two-feature model much easier to simulate | largest pairwise simulation gap $129k (p. 24) |
 | Interpretable presentation does not increase following | deviation and weight-of-advice contrasts null across studies (pp. 13, 16, 20) |
 | Clear models HURT detection/correction of the model's large mistakes | transparency effect significant on the 1-bed-3-bath outlier apartments in Ex1 and Ex2 (pp. 14, 16-17) |
-| Outlier-focus message restores correction and equalises conditions | H11/H13 significant in Ex4 (pp. 23-24) |
+| Outlier-focus message restores correction and equalises conditions | H11 (focus) and H12 (transparency without focus) significant in Ex4; H13 null — clear-model users correct no better than black-box (pp. 23-24) |
 | Stated confidence rose with clear model but behaviour did not follow | +.25 on a five-point scale contrast, behaviour null (pp. 14, 17) |
 | Model helps on typical items, harms on the item where it errs | model-users beat no-model on typical apartments but lost to them on the error apartment (p. 15) |
 | "Human Expert" label followed no more than black-box once experience accumulated | Ex3 (p. 20) |
@@ -57,7 +57,7 @@ Operationalises interpretability as experimentally manipulable factors (number o
 
 ## Limitations and threats
 
-Authors admit (pp. 24-25): laypeople only; linear regression only; one familiar domain; equal-prediction constraint; broken-leg information asymmetry; anchoring on simulations in Ex1-2. Generalisation to code, LLMs and expert users is open.
+Authors admit (pp. 24-25): laypeople only; linear regression only; one familiar domain; equal-prediction constraint; broken-leg information asymmetry; anchoring on simulations in Ex1-2 (pp. 5, 21). Generalisation to code, LLMs and expert users is open.
 
 Not admitted: the overload account is inferred, not process-measured (they note no cognitive-process measures, p. 7); the two unusual apartments are synthetic extreme outliers, so the correction effect may not scale to subtler model errors; stated-confidence items serve double duty without calibration analysis. This is the opening: the paper shows DETAIL can impair oversight but offers no policy deciding WHEN to show what — exactly the gap a confidence-gated verification policy fills, with execution (not presentation) as the detail that cannot overload.
 

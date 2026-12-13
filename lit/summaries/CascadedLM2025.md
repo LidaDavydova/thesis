@@ -3,7 +3,7 @@
 | Field | Value |
 |-------|-------|
 | Key | `CascadedLM2025` |
-| Authors | Fanconi, Claudio; van der Schaar, Mihaela (University of Cambridge / Alan Turing Institute; University of Virginia) |
+| Authors | Fanconi, Claudio; van der Schaar, Mihaela (University of Cambridge) |
 | Venue | NeurIPS 2025 (Advances in Neural Information Processing Systems 38), DOI 10.52202/085713-0388, arXiv 2506.11887 |
 | Rank | A*/Q1 ML flagship (core ranking, not re-checked) |
 | Citations | 27 (OpenAlex, 2026-12-12) |
@@ -21,7 +21,7 @@ A trained, online-optimized three-tier cascade — cheap model → expensive mod
 | Construct match | 3 | Escalation/abstention gating is the thesis architecture in machine form; but the escalating decision is the machine's, about its own confidence, not the human's about acting (pp. 1-4) |
 | Verification-as-cost | 4 | The only corpus paper that puts explicit prices on the tiers — compute cost term and a human-attention penalty lambda_a inside one objective (p. 4) |
 | Code/LLM context | 1 | LLM cascades on medical/general QA; no code, no programming tasks (pp. 7-8) |
-| Experimental method | 2 | Careful empirical protocol with calibrated confidence estimators, but purely empirical — the authors admit no theoretical guarantees, and conversion shows tables partially legible (pp. 6, 10) |
+| Experimental method | 2 | Careful empirical protocol with calibrated confidence estimators, but purely empirical — the authors admit no theoretical guarantees (Conclusion), and conversion shows tables partially legible (p. 10) |
 | Education relevance | 0 | None |
 
 **10/20 — MEDIUM.** Cite where the thesis defines its escalation rule as a cost-optimization problem rather than a heuristic: prior work already optimizes who-verifies-what under prices, but only with machine confidence and machine-checkable answers. The gap the thesis occupies — a human's stated confidence gating execution-based evidence, with human effort measured rather than assumed — is exactly what this literature does not model (pp. 2, 10).
@@ -34,7 +34,7 @@ A trained, online-optimized three-tier cascade — cheap model → expensive mod
 | Validation | Bayesian Platt calibration of confidence into mean and uncertainty; 1000 streamed questions per run (pp. 5-6, 9-10) |
 | Subjects | Models: Qwen2.5-1.5B to 7B plus Llama variants. Tasks: ARC easy/challenge, MMLU, MedQA, MedMCQA (p. 7) |
 | Metrics | Integrated benchmark cost / accuracy trade-off; risk = error + lambda_c times expected compute + lambda_a times abstention rate; human time is NOT in the cost term, it is penalized via lambda_a (p. 4) |
-| Evidence | Four confidence estimators (sequence value, calibrated variants, majority-vote self-consistency); larger-model verification helps on some suites, not others (pp. 5-8) |
+| Evidence | Four confidence estimators (self-verification; empirical mean over self-consistency-style samples; surrogate token probability; MC-STP); larger-model verification helps on some suites, not others (pp. 5-8) |
 
 ## Findings
 

@@ -12,7 +12,7 @@
 
 ## Contribution
 
-A Kitchenham-systematic review of twenty-one 2018-2023 papers on AI code-generation models in introductory programming: catalogues teaching/learning practices, model usage, quality indicators and four risk clusters — academic integrity, over-reliance, reliability, bias/licensing — and converges on manual review of every AI artifact as the non-negotiable safeguard (pp. 2-9).
+A Kitchenham-systematic review of twenty-one 2018-2023 papers on AI code-generation models in introductory programming: catalogues teaching/learning practices, model usage, quality indicators and four risk clusters — academic integrity, over-reliance, reliability, bias/licensing — and notes that the surveyed teaching-practice papers all recognize the necessity of manually reviewing AI-generated materials (pp. 2-4).
 
 ## Relevance
 
@@ -40,7 +40,7 @@ A Kitchenham-systematic review of twenty-one 2018-2023 papers on AI code-generat
 
 | Finding | Value or detail |
 |---------|-----------------|
-| Manual review consensus | Every included paper requires human review of AI-generated materials before instructional use (pp. 4-5) |
+| Manual review consensus | The papers in the teaching-practices table all recognize the necessity of manually reviewing AI-generated materials before instructional use (p. 4) |
 | Over-reliance is a named risk | Flagged in eight of the twenty-one papers; Prather et al.'s metacognitive warning is the sharpest statement (p. 7) |
 | Reliability is the core failure mode | Correct-at-first-glance outputs that miss the intended task; accurate-looking explanations accompany wrong results (p. 7) |
 | Quality indicators are output-side only | Executability, tests-passed, coverage, explanation accuracy — nothing about learner verification behaviour (p. 8) |
