@@ -52,6 +52,15 @@ TASKS_DESIGN = [
         "spec": "Given a non-empty string s, return the smallest positive k such that rotating s left by k positions gives s again. For example, 'aaaa' needs 1 rotation and 'abc' needs 3.",
         "mutation": ("            return i", "            return n", 1),
         "why": "Returns the full length instead of the first matching rotation.",
+        # The specification states the expected values for 'aaaa' and 'abc',
+        # so evidence that returns anything for them states the verdict.  The
+        # evidence inputs below keep one failing and two passing calls under
+        # the defect without touching the stated examples.
+        "evidence_tests": [
+            "assert find_Rotations('abab') == 2",
+            "assert find_Rotations('abcd') == 4",
+            "assert find_Rotations('aabb') == 4",
+        ],
     },
     {
         "id": "T02", "mbpp_id": 11, "type": "identify_bug", "difficulty": "medium",
@@ -437,11 +446,13 @@ def observations(results: list[dict]) -> list[str]:
 
 def trace_rows(source: str, test: str, setup: str = "",
                limit: int = 40) -> list[list[str]]:
-    """Execute one call and record where local variables change.
+    """Execute one call and record every line that runs.
 
-    The trace is observation-only: it lists the source line and the assignments
-    that changed a value, so a reader can follow the execution without being
-    told whether the implementation is correct or which line is faulty.
+    The trace is observation-only: one row per executed line, with the local
+    values that line changed and ``-`` where it changed none.  Filtering to
+    changed values alone would stop the row sequence at the statement where
+    the behaviour diverges and so point at the answer; showing every line
+    keeps the trace honest without doing the reader's reasoning for them.
     """
     namespace: dict = {}
     if setup:
@@ -473,13 +484,12 @@ def trace_rows(source: str, test: str, setup: str = "",
                 f"{key} = {value}" for key, value in snapshot.items()
                 if previous.get(key) != value
             ]
-            if changed:
+            if last_line is not None:
+                # A line event fires before the line runs, so these
+                # assignments were made by the previously executed line.
                 steps += 1
                 if steps <= limit:
-                    # A line event fires before the line runs, so these
-                    # assignments were made by the previously executed line.
-                    line = last_line if last_line is not None else frame.f_lineno
-                    rows.append([str(line), "; ".join(changed)])
+                    rows.append([str(last_line), "; ".join(changed) or "-"])
             previous.update(snapshot)
             last_line = frame.f_lineno
         return tracer
@@ -541,44 +551,45 @@ def evidence_for(kind: str, results: list[dict],
             }
         ]
 
-    failed = [result for result in results if not result["passed"]]
-    if failed:
-        first = failed[0]
-        body = (
-            f"Test: {first['test']}\n"
-            f"Expected: {format_value(first['expected'])}\n"
-            f"Actual: {format_value(first['actual'])}"
-        )
-        items = [
-            {
-                "kind": "test",
-                "title": "A test that exposes the defect",
-                "body": body,
-                "table": None,
-                "decisiveness": "partial",
-            }
-        ]
-        if trace:
-            items.append({
-                "kind": "trace",
-                "title": "Variable trace on the counterexample",
-                "body": (
-                    f"Call: {call_of(first['test'])}\n"
-                    "Only assignments that change a value are shown."
-                ),
-                "table": {"columns": ["Line", "Variable updates"], "rows": trace},
-                "decisiveness": "partial",
-            })
-        return items
-    return [
+    # ``identify_bug`` evidence is deliberately verdict-free.  A stated
+    # expectation, a pass/fail label, or a title that names a defect (or its
+    # absence) tells the reader the answer instead of letting them derive it
+    # from the specification, which is what the task asks them to do.
+    lines = [
+        "The function was called on the inputs below.  The values on the",
+        "right are exactly what it returned; the specification decides",
+        "what each call should return.",
+        "",
+    ]
+    lines.extend(observations(results))
+    items = [
         {
             "kind": "test",
-            "title": "The implementation passes the test suite",
-            "body": tests_block(results),
+            "title": "Returned values on example inputs",
+            "body": "\n".join(lines),
             "table": None,
             "decisiveness": "partial",
         }
     ]
+    if trace:
+        trace_test = next(
+            (result["test"] for result in results if not result["passed"]),
+            results[0]["test"],
+        )
+        items.append(
+            {
+                "kind": "trace",
+                "title": "Statement trace for one call",
+                "body": (
+                    f"Call: {call_of(trace_test)}\n"
+                    "Each row shows a line that ran and the local values its "
+                    "execution changed; '-' means the line changed no value."
+                ),
+                "table": {"columns": ["Line", "Variable updates"], "rows": trace},
+                "decisiveness": "partial",
+            }
+        )
+    return items
 
 
 def placeholder_recommendation(kind: str, canonical: dict, candidates: list[dict] | None = None):
@@ -633,12 +644,45 @@ def build_one(design: dict, pool: dict[int, dict]) -> tuple[dict, dict]:
         candidate_results = None
         trace = None
         if kind == "identify_bug":
-            failed = [result for result in results if not result["passed"]]
-            if failed:
-                trace = trace_rows(
-                    candidate, failed[0]["test"], row.get("test_setup_code", "")
-                )
-        evidence = evidence_for(kind, results, trace=trace)
+            # Evidence runs curated calls.  The specification's example
+            # inputs state their own expected values, so a defect shown on
+            # them would reveal the verdict; ``evidence_tests`` keeps the
+            # evidence decisive-but-derived.  The mix is guarded: a buggy
+            # task needs at least one exposed call, a clean task none.
+            evidence_results = run_tests(
+                candidate,
+                design.get("evidence_tests", tests),
+                row.get("test_setup_code", ""),
+            )
+            failed = [result for result in evidence_results if not result["passed"]]
+            if has_bug and not failed:
+                raise ValueError(f"{design['id']}: no evidence call exposes the defect")
+            if not has_bug and failed:
+                raise ValueError(f"{design['id']}: an evidence call fails without a defect")
+            trace = trace_rows(
+                candidate,
+                (failed or evidence_results)[0]["test"],
+                row.get("test_setup_code", ""),
+            )
+            evidence = evidence_for(kind, evidence_results, trace=trace)
+            for item in evidence:
+                text = (item["title"] + "\n" + item["body"]).lower()
+                for word in ("expected", "actual", "pass", "fail", "defect",
+                             "bug", "fault", "violat", "complian"):
+                    if word in text:
+                        raise ValueError(
+                            f"{design['id']}: evidence states {word!r}"
+                        )
+        else:
+            evidence = evidence_for(kind, results, trace=trace)
+            for item in evidence:
+                text = (item["title"] + "\n" + item["body"]).lower()
+                for word in ("expected", "actual", "pass", "fail", "defect",
+                             "bug", "fault", "violat", "complian"):
+                    if word in text:
+                        raise ValueError(
+                            f"{design['id']}: evidence states {word!r}"
+                        )
     else:
         position = design["correct_position"]
         # The correct implementation is the original MBPP code, optionally with

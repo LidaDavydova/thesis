@@ -182,6 +182,17 @@ pool entries are plain single-function tasks without candidate variants) or a
 weaker model, which would break the frozen-model guarantee. Until then, the
 perturbations remain documented synthetic distractors.
 
+**Replacement attempt 2 (2026-12-13):** the same four tasks were resampled on the
+thesis server, 30 samples each at temperature 1.2 and 20 each at temperature 1.5
+(200 samples; requests carried the temperature only, with no `top_p`/`top_k`
+clamp, so the sampling distribution was at least as permissive as the frozen
+0.7/0.8/20 setting). `system_fingerprint b1-45b8962` in every response confirms
+the same llama.cpp build as the original run. All 200 answers were correct —
+across the four tasks the snapshot has now produced 95 samples per task and no
+genuine error at any temperature tried. Genuine errors for these four slots
+therefore need harder tasks, not more samples; the replacement work proceeds in
+the task pool instead (see `../task-audit.md`).
+
 ```bash
 cd pilot/benchmark/mbpp
 python collect_recommendations.py --dry-run           # inspect prompts, no model
