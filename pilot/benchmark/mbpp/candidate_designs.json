@@ -1,102 +1,35 @@
 [
     {
-        "id": "X13",
-        "mbpp_id": 12,
+        "id": "X13b",
+        "mbpp_id": 38,
         "type": "select_impl",
         "difficulty": "low",
-        "title": "Sorting a matrix by row sums",
-        "spec": "Given a matrix (a list of rows of integers), return the rows sorted in ascending order of the sum of each row. Rows with equal sums keep their original order.",
-        "correct_position": 1,
+        "title": "First even divided by first odd",
+        "spec": "Given a list of integers, return the first even number divided by the first odd number (as a float). If none exists, use -1 for that position.",
+        "correct_position": 0,
         "extra_tests": [
-            "assert sort_matrix([[2, 0], [1, 1]]) == [[2, 0], [1, 1]]"
+            "assert div_even_odd([2, 3]) == 2 / 3"
         ],
         "variants": [
             [
-                "    return result",
-                "    return sorted(M, key=lambda r: (sum(r), r))",
+                "    return (first_even/first_odd)",
+                "    return (first_odd/first_even)",
                 1
             ],
             [
-                "    return result",
-                "    return sorted(M, key=sum, reverse=True)",
+                "    return (first_even/first_odd)",
+                "    return (list1[0]/list1[1])",
                 1
             ],
             [
-                "    return result",
-                "    return sorted(M, key=len)",
+                "    return (first_even/first_odd)",
+                "    return (first_even//first_odd)",
                 1
             ]
         ],
         "display": [
-            "assert sort_matrix([[1, 2], [1]]) == [[1], [1, 2]]",
-            "assert sort_matrix([[2, 0], [1, 1]]) == [[2, 0], [1, 1]]"
-        ]
-    },
-    {
-        "id": "X16",
-        "mbpp_id": 6,
-        "type": "select_impl",
-        "difficulty": "medium",
-        "title": "Differing at one bit position",
-        "spec": "Return True if the two given non-negative integers differ at exactly one binary bit position, and False otherwise. Equal numbers differ at no position.",
-        "correct_position": 2,
-        "extra_tests": [
-            "assert differ_At_One_Bit_Pos(8, 8) == False",
-            "assert differ_At_One_Bit_Pos(8, 0) == True"
-        ],
-        "variants": [
-            [
-                "    return is_Power_Of_Two(a ^ b)",
-                "    return bin(a ^ b).count('1') <= 1",
-                1
-            ],
-            [
-                "    return is_Power_Of_Two(a ^ b)",
-                "    return abs(a - b) == 1",
-                1
-            ],
-            [
-                "    return is_Power_Of_Two(a ^ b)",
-                "    return bin(a ^ b).count('1') == 2",
-                1
-            ]
-        ],
-        "display": [
-            "assert differ_At_One_Bit_Pos(5, 4) == True",
-            "assert differ_At_One_Bit_Pos(7, 6) == True"
-        ]
-    },
-    {
-        "id": "X18",
-        "mbpp_id": 56,
-        "type": "select_impl",
-        "difficulty": "high",
-        "title": "One less than twice its reverse",
-        "spec": "Return True if the given non-negative integer n is one less than twice its decimal reverse, and False otherwise. The reverse of a number drops leading zeros (the reverse of 73 is 37).",
-        "correct_position": 3,
-        "extra_tests": [
-            "assert check(73) == True",
-            "assert check(35) == False"
-        ],
-        "variants": [
-            [
-                "    return (2 * rev(n) == n + 1)",
-                "    return (2 * rev(n) == n - 1)",
-                1
-            ],
-            [
-                "    return (2 * rev(n) == n + 1)",
-                "    return rev(2 * n + 1) == n",
-                1
-            ],
-            [
-                "    return (2 * rev(n) == n + 1)",
-                "    return (2 * rev(n - 1) == n + 1)",
-                1
-            ]
-        ],
-        "display": [
-            "assert check(3) == False"
+            "assert div_even_odd([4, 3]) == 4 / 3",
+            "assert div_even_odd([8, 5]) == 8 / 5"
         ]
     }
 ]
