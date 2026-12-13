@@ -859,15 +859,37 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--write", action="store_true", help="write task files")
     parser.add_argument("--check", action="store_true", help="only validate (default)")
+    parser.add_argument(
+        "--designs-file",
+        default=None,
+        help="JSON list of additional design entries (replacement candidates)",
+    )
+    parser.add_argument(
+        "--only",
+        default=None,
+        help="comma-separated design ids to build (e.g. candidate ids T20,T21)",
+    )
     args = parser.parse_args()
 
     pool = load_pool()
     accepted = accepted_ids()
-    validate_design(TASKS_DESIGN, accepted)
+    designs = list(TASKS_DESIGN)
+    if args.designs_file:
+        extra = json.loads(Path(args.designs_file).read_text(encoding="utf-8"))
+        ids = {design["id"] for design in designs}
+        for design in extra:
+            if design["id"] in ids:
+                raise SystemExit(f"candidate id collides with the bank: {design['id']}")
+            designs.append(design)
+    if args.only:
+        wanted = [s.strip() for s in args.only.split(",") if s.strip()]
+        designs = [design for design in designs if design["id"] in wanted]
+        if len(designs) != len(wanted):
+            raise SystemExit("unknown --only ids")
 
     built = []
     metas = []
-    for design in TASKS_DESIGN:
+    for design in designs:
         task, meta = build_one(design, pool)
         built.append(task)
         metas.append(meta)
@@ -883,10 +905,11 @@ def main() -> int:
         for task in built:
             path = TASKS / f"{task['id']}.json"
             path.write_text(json.dumps(task, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-        (HERE / "selection.json").write_text(
-            json.dumps({"tasks": metas}, indent=2, ensure_ascii=False) + "\n",
-            encoding="utf-8",
-        )
+        if len(built) == len(TASKS_DESIGN):
+            (HERE / "selection.json").write_text(
+                json.dumps({"tasks": metas}, indent=2, ensure_ascii=False) + "\n",
+                encoding="utf-8",
+            )
         print(f"wrote {len(built)} tasks to {TASKS}")
     return 0
 
