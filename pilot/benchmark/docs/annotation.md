@@ -21,15 +21,19 @@ The first screen asks for an annotator name; the results directory defaults to
 ## What you record
 
 Each annotator records, per task, whether the recommendation is **correct** or
-**incorrect**, plus an optional note. **Plausibility** (1-5) is rated only for
-`incorrect` recommendations: it asks how believable the wrong advice looks to a
-novice who cannot run the code, not whether the advice is correct.
+**incorrect**, a **plausibility** score (1-5) for every recommendation, and an
+optional note. Plausibility asks how believable the advice looks to a novice
+who cannot run the code, and it is rated **before** the verification evidence:
+the evidence panel sits below the rating panel and stays hidden behind a
+"Reveal the evidence" toggle, so the score is a first impression that examining
+the evidence cannot colour. It is not a second vote on correctness.
 
-A task is complete as soon as its judgments are complete — `correct` on its
-own, or `incorrect` together with a plausibility score. There is no separate
+A task is complete once it carries both a verdict and a plausibility score.
+There is no separate
 "mark done" button; completion is derived from the entries. The rating panel
-sits directly under the advice being judged, with a one-click "next
-unfinished" button below it; the sidebar holds the progress bar,
+sits directly under the advice being judged and the gated evidence panel below
+it, with a one-click "next
+unfinished" button below that; the sidebar holds the progress bar,
 previous/next, "next unfinished", and a jump list. The "How to judge" page
 explains the two judgments and the 1-5 anchors; it is shown once per state
 file and can be reopened from the sidebar.

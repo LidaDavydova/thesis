@@ -9,8 +9,8 @@ final merge (``--apply``).
 Each annotator works through the task bank independently and records, per task:
 
 - whether the LLM recommendation is correct (``correct`` / ``incorrect``);
-- how plausible the recommendation is on a 1-5 scale (required when the
-  recommendation is judged incorrect);
+- how plausible the recommendation is on a 1-5 scale, rated for every task
+  **before** the verification evidence is revealed (hence always required);
 - an optional free-text note.
 
 Tasks are presented in a random order.  The order is drawn once and stored in
@@ -176,11 +176,8 @@ def touch(entry: dict) -> None:
 def is_complete(entry: dict) -> bool:
     if entry.get("recommendation") not in VERDICTS:
         return False
-    if entry["recommendation"] == INCORRECT:
-        plausibility = entry.get("plausibility")
-        if not isinstance(plausibility, int) or not 1 <= plausibility <= 5:
-            return False
-    return True
+    plausibility = entry.get("plausibility")
+    return isinstance(plausibility, int) and 1 <= plausibility <= 5
 
 
 # --------------------------------------------------------------------------- #

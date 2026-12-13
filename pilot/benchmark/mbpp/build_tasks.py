@@ -659,10 +659,14 @@ def build_one(design: dict, pool: dict[int, dict]) -> tuple[dict, dict]:
                 raise ValueError(f"{design['id']}: no evidence call exposes the defect")
             if not has_bug and failed:
                 raise ValueError(f"{design['id']}: an evidence call fails without a defect")
-            trace = trace_rows(
-                candidate,
-                (failed or evidence_results)[0]["test"],
-                row.get("test_setup_code", ""),
+            trace = (
+                trace_rows(
+                    candidate,
+                    failed[0]["test"],
+                    row.get("test_setup_code", ""),
+                )
+                if failed
+                else None
             )
             evidence = evidence_for(kind, evidence_results, trace=trace)
             for item in evidence:
