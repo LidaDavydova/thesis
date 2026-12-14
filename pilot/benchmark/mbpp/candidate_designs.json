@@ -154,6 +154,6 @@
             "assert min_of_three(1, 2, 3) == 1",
             "assert min_of_three(2, 1, 2) == 1"
         ],
-        "status": "untried"
+        "status": "tried 2026-12-13: 20/20 correct at frozen setting (T05 candidate, and/or blind spot did not trigger)"
     }
 ]
