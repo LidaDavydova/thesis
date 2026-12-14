@@ -297,11 +297,13 @@ the ones named here are affected by what changed since.
   `mbpp/recommendations_raw.jsonl` and `mbpp/recommendations_extra.jsonl`. The
   snapshot digest is `408b955510e196121c1c375201744783b5c9a43c7956d73fc78df54c66e883d6`.
   `model_revision` stays null: the snapshot is pinned by digest, not by a revision.
-- **§3 M1 partly resolved.** Three incorrect recommendations are still
-  model-seeded — `T05`, `T13`, `T16` — and documented in
-  `mbpp/perturbations.json`. `T18` became a genuine model error on 2026-12-14
-  (the frozen snapshot chose the distractor in 20 of 20 samples;
-  `docs/building.md`, replacement attempt 3).
+- **§3 M1 stands.** Four incorrect recommendations are still model-seeded —
+  `T05`, `T13`, `T16`, `T18` — and documented in `mbpp/perturbations.json`.
+  Replacement attempts 1-4 produced no admissible genuine error: the only
+  tasks where the frozen snapshot genuinely errs either admit no verification
+  plan or duplicate a bank id (`docs/building.md`); a 2026-12-14 adoption of
+  the MBPP 6 task as `T18` was reverted the same day because every session
+  contains all 18 tasks and `T09` already uses that id.
   `mbpp/candidate_designs.json` records the tried harder-task candidates.
 - **§3 M5 stands.** `recommendation.text` is still a researcher rendering of the
   parsed answer (`render_text` in `mbpp/collect_recommendations.py`);

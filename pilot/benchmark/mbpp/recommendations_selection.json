@@ -91,12 +91,26 @@
       "correct": true,
       "kind": "correct"
     },
+    "T16": {
+      "answer": {
+        "candidate": "A"
+      },
+      "correct": false,
+      "kind": "incorrect"
+    },
     "T17": {
       "answer": {
         "candidate": "B"
       },
       "correct": true,
       "kind": "correct"
+    },
+    "T18": {
+      "answer": {
+        "candidate": "A"
+      },
+      "correct": false,
+      "kind": "incorrect"
     },
     "T19": {
       "answer": {
@@ -130,20 +144,6 @@
     "T11": {
       "answer": {
         "compliant": false
-      },
-      "correct": false,
-      "kind": "incorrect"
-    },
-    "T16": {
-      "answer": {
-        "candidate": "A"
-      },
-      "correct": false,
-      "kind": "incorrect"
-    },
-    "T18": {
-      "answer": {
-        "candidate": "A"
       },
       "correct": false,
       "kind": "incorrect"

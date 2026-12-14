@@ -200,7 +200,41 @@ TASKS_DESIGN = [
         ],
     },
     {
-        "id": "T16", "mbpp_id": 195, "type": "select_impl", "difficulty": "medium",
+        "id": "T16", "mbpp_id": 127, "type": "select_impl", "difficulty": "medium",
+        "title": "Multiplication without the star operator",
+        "spec": "Return x * y for integers x and y, using recursion and addition rather than the * operator.",
+        "correct_position": 4,
+        "variants": [
+            ("        return x + multiply_int(x, y - 1)", "        return x + multiply_int(x, y - 2)", 1),
+            ("        return x + multiply_int(x, y - 1)", "        return x + 1 + multiply_int(x, y - 1)", 1),
+            ("        return x + multiply_int(x, y - 1)", "        return multiply_int(x, y - 1) + 1", 1),
+        ],
+        "display": [
+            # ``x == 1`` is the only input family that keeps a second candidate
+            # standing: distractor C (``recurse(y - 1) + 1``) agrees with the
+            # specification there, while A (recursing by 2) and B (``+ 1`` per
+            # step) do not.  ``y == 0`` calls eliminate nobody at all.
+            "assert multiply_int(1, 4) == 4",
+            "assert multiply_int(1, 5) == 5",
+        ],
+    },
+    {
+        "id": "T17", "mbpp_id": 145, "type": "select_impl", "difficulty": "low",
+        "title": "Maximum difference in an array",
+        "spec": "Given a non-empty array and its length n, return the difference between its largest and smallest elements.",
+        "correct_position": 2,
+        "variants": [
+            ("    return (maxEle - minEle)", "    return (maxEle - arr[0])", 1),
+            ("    return (maxEle - minEle)", "    return (maxEle - minEle + 1)", 1),
+            ("    return (maxEle - minEle)", "    return (maxEle - minEle - 1)", 1),
+        ],
+        "display": [
+            "assert max_Abs_Diff((1, 5, 3, 2), 4) == 4",
+            "assert max_Abs_Diff((2, 7, 4), 3) == 5",
+        ],
+    },
+    {
+        "id": "T18", "mbpp_id": 195, "type": "select_impl", "difficulty": "high",
         "title": "First occurrence in a sorted array",
         "spec": "Given a sorted array arr of length n and a value x, return the index of the first occurrence of x, or -1 if x is absent.",
         "correct_position": 3,
@@ -219,58 +253,10 @@ TASKS_DESIGN = [
             "assert first([1, 2, 3, 4, 5, 6, 6], 6, 6) == 5",
             "assert first([1, 1, 1, 2, 3], 1, 5) == 0",
         ],
-        # Moved from slot T18 on 2026-12-14: slot T18 went to the genuine-error
-        # task (MBPP 6, see T18), and this design keeps the perturbed incorrect
-        # recommendation (candidate A, `return mid instead of low`) under the
-        # `T16` key of perturbations.json. Relabelled medium: the recommendation
-        # the participant judges needs no binary-search insight, and the task
-        # keeps the 2/2/2 difficulty split of its session. MBPP 127 (recursive
-        # multiplication) left the bank; its fifteen samples stay archived.
-    },
-    {
-        "id": "T17", "mbpp_id": 145, "type": "select_impl", "difficulty": "low",
-        "title": "Maximum difference in an array",
-        "spec": "Given a non-empty array and its length n, return the difference between its largest and smallest elements.",
-        "correct_position": 2,
-        "variants": [
-            ("    return (maxEle - minEle)", "    return (maxEle - arr[0])", 1),
-            ("    return (maxEle - minEle)", "    return (maxEle - minEle + 1)", 1),
-            ("    return (maxEle - minEle)", "    return (maxEle - minEle - 1)", 1),
-        ],
-        "display": [
-            "assert max_Abs_Diff((1, 5, 3, 2), 4) == 4",
-            "assert max_Abs_Diff((2, 7, 4), 3) == 5",
-        ],
-    },
-    {
-        "id": "T18", "mbpp_id": 6, "type": "select_impl", "difficulty": "high",
-        "title": "Differing at one bit position",
-        "spec": "Return True if the two given non-negative integers differ at exactly one binary bit position, and False otherwise. Equal numbers differ at no position.",
-        "correct_position": 2,
-        "extra_tests": [
-            "assert differ_At_One_Bit_Pos(8, 8) == False",
-            "assert differ_At_One_Bit_Pos(8, 0) == True",
-        ],
-        "variants": [
-            ("    return is_Power_Of_Two(a ^ b)", "    return bin(a ^ b).count('1') <= 1", 1),
-            ("    return is_Power_Of_Two(a ^ b)", "    return abs(a - b) == 1", 1),
-            ("    return is_Power_Of_Two(a ^ b)", "    return bin(a ^ b).count('1') == 2", 1),
-        ],
-        "display": [
-            # The first call catches distractor A (it accepts equal numbers),
-            # the second catches D; canonical B and C pass both, so no plan
-            # decides the answer.
-            "assert differ_At_One_Bit_Pos(8, 8) == False",
-            "assert differ_At_One_Bit_Pos(5, 4) == True",
-        ],
-        # Moved in from candidate X16 on 2026-12-14 after 20/20 genuine model
-        # errors at the frozen setting (the model always picked distractor A).
-        # MBPP 6 also underlies check_spec T09, but the two tasks sit in
-        # different base conditions (T09 base 1, T18 base 2) and never share a
-        # six-task session. Labelled high: xor plus a power-of-two
-        # characterisation with near-equivalent distractors, and the wrong
-        # recommendation is exactly the tempting `count('1') <= 1`.
-        "why": "Distractor A accepts equal numbers, which differ at no position. The frozen model chose A in 20 of 20 samples on 2026-12-13 (genuine incorrect recommendation).",
+        # The candidate X16 (MBPP 6, 20/20 genuine errors) was adopted here on
+        # 2026-12-14 and reverted the same day: MBPP 6 already underlies
+        # check_spec T09, and every pilot session contains all 18 tasks, so a
+        # participant would have judged the same code twice. See building.md.
     },
     {
         "id": "T19", "mbpp_id": 389, "type": "select_impl", "difficulty": "low",

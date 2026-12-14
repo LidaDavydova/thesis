@@ -214,20 +214,20 @@ ignores stale records: an answer counts as a genuine incorrect recommendation
 only if some record was labelled wrong at sampling time, so designs changed
 after sampling cannot smuggle an old correct answer into the incorrect pool.
 
-**Adoption (2026-12-14).** The MBPP 6 id collision is avoidable: in
-`design.json` the base condition of `T09` is 1 and of `T18` is 2, and `T09`
-shares a session with `T16` (base 1) but never with `T18`. So the genuine-error
-task entered slot `T18` (relabelled `high`), with a display plan that catches
-the tempting distractor yet keeps two candidates alive (`(8, 8)` rules out the
-counting distractor, `(5, 4)` rules out the two-bit one). The binary-search
-task MBPP 195 moved from `T18` to `T16` (relabelled `medium`: its incorrect
-recommendation returns the last occurrence, which needs no binary-search
-insight), keeping the 2/2/2 difficulty split per session; the MBPP 127
-multiplication task left the bank and its 15 archived samples stay in
-`recommendations_raw.jsonl`. The 20 genuine-error records were kept under the
-candidate id `X16`, with the note updated; `build_prompt` of the new `T18`
-file is byte-identical to the sampled prompt. Perturbations now cover three
-slots (`T05`, `T13`, `T16`); `T18` carries `source: "model"`.
+**Adoption and same-day revert (2026-12-14).** The MBPP 6 id collision looked
+avoidable: in `design.json` the base condition of `T09` is 1 and of `T18` is 2,
+and base conditions pair tasks within a condition. That reasoning was wrong
+for the participant level: every pilot session contains all 18 tasks (six per
+condition, shown in one session), so the adopted task would have shown the same
+MBPP 6 code twice in one session — once as check_spec `T09`, once as
+select_impl `T18` — a repeated stimulus and an obvious duplicate to any
+annotator. The adoption was therefore reverted the same day: `T18` carries the
+binary-search design MBPP 195 with its perturbation again, `T16` carries the
+MBPP 127 multiplication with its perturbation again, and the 20 genuine-error
+records stay archived under the candidate id `X16` with a revert note.
+MBPP 6 cannot occupy any slot of this bank while `T09` is in it. Perturbations
+again cover the four slots `T05`, `T13`, `T16`, `T18`; the design stays in
+`candidate_designs.json` as the one known genuine-error task.
 
 **Replacement attempt 4 (2026-12-13/14):** two last slots were probed at the
 frozen setting. `X227` (MBPP 227, `min_of_three` with the second branch
