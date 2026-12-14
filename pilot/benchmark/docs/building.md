@@ -193,9 +193,9 @@ in `recommendations_extra.jsonl`, kept under their candidate ids `X13`, `X13b`,
 - `X13b` (MBPP 38, first even divided by first odd) — 20/20 correct.
 - `X16` (MBPP 6, differing at one bit position) — **20/20 genuine errors**: the
   model always chose the distractor counting set bits (`bin(a ^ b).count('1')
-  <= 1`), which also accepts equal inputs. Not adopted: MBPP 6 is already `T09`
-  (`check_spec`), and the same two functions would then appear twice in one
-  six-task session.
+  <= 1`), which also accepts equal inputs. Initially declined: MBPP 6 is already
+  `T09` (`check_spec`), and the same two functions would then appear twice in
+  one six-task session. Superseded by the adoption note below.
 - `X18` (MBPP 56, one less than twice the reverse) — **20/20 genuine errors**:
   the model always chose the sign-flipped `2 * rev(n) == n - 1`. Not adopted:
   no valid verification plan exists for that recommendation. The sign-flipped
@@ -213,6 +213,21 @@ are untried; trying them needs the llama.cpp endpoint again. Selection now
 ignores stale records: an answer counts as a genuine incorrect recommendation
 only if some record was labelled wrong at sampling time, so designs changed
 after sampling cannot smuggle an old correct answer into the incorrect pool.
+
+**Adoption (2026-12-14).** The MBPP 6 id collision is avoidable: in
+`design.json` the base condition of `T09` is 1 and of `T18` is 2, and `T09`
+shares a session with `T16` (base 1) but never with `T18`. So the genuine-error
+task entered slot `T18` (relabelled `high`), with a display plan that catches
+the tempting distractor yet keeps two candidates alive (`(8, 8)` rules out the
+counting distractor, `(5, 4)` rules out the two-bit one). The binary-search
+task MBPP 195 moved from `T18` to `T16` (relabelled `medium`: its incorrect
+recommendation returns the last occurrence, which needs no binary-search
+insight), keeping the 2/2/2 difficulty split per session; the MBPP 127
+multiplication task left the bank and its 15 archived samples stay in
+`recommendations_raw.jsonl`. The 20 genuine-error records were kept under the
+candidate id `X16`, with the note updated; `build_prompt` of the new `T18`
+file is byte-identical to the sampled prompt. Perturbations now cover three
+slots (`T05`, `T13`, `T16`); `T18` carries `source: "model"`.
 
 **Replacement attempt 2 (2026-12-13):** the same four tasks were resampled on the
 thesis server, 30 samples each at temperature 1.2 and 20 each at temperature 1.5

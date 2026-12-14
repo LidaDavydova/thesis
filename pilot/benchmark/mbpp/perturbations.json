@@ -9,11 +9,7 @@
   },
   "T16": {
     "structured": {"candidate": "A"},
-    "rationale": "All fifteen samples chose the correct candidate D. Candidate A uses y - 2 instead of y - 1 and is the documented minimal perturbation."
-  },
-  "T18": {
-    "structured": {"candidate": "A"},
-    "rationale": "All fifteen samples chose the correct candidate C. Candidate A returns the last occurrence instead of the first and is the documented minimal perturbation."
+    "rationale": "All fifteen samples chose the correct candidate C. Candidate A returns the last occurrence instead of the first and is the documented minimal perturbation. Moved with the MBPP 195 design from slot T18 on 2026-12-14; slot T18 now carries a genuine model error."
   },
   "_provenance_issues": {
     "T08": {

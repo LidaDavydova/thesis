@@ -46,9 +46,9 @@ Difficulty is distributed across the bank: six low, six medium and six high.
 | T12 | 175 | check_spec | high | draft |
 | T13 | 37 | select_impl | low | draft |
 | T15 | 126 | select_impl | low | draft |
-| T16 | 127 | select_impl | medium | draft |
+| T16 | 195 | select_impl | medium | draft |
 | T17 | 145 | select_impl | low | draft |
-| T18 | 195 | select_impl | high | draft |
+| T18 | 6 | select_impl | high | draft |
 | T19 | 389 | select_impl | low | draft |
 
 Difficulty counts: low T05, T06, T13, T15, T17, T19; medium T01, T02, T09, T10,
@@ -71,9 +71,11 @@ analysis-only.
 | `check_spec` | T08, T10, T12 | T07, T09, T11 |
 | `select_impl` | T15, T17, T19 | T13, T16, T18 |
 
-Four tasks (T05, T13, T16, T18) use a documented minimal perturbation from
+Three tasks (T05, T13, T16) use a documented minimal perturbation from
 `mbpp/perturbations.json`; they carry `source: "perturbed_model"` and
-`flags.model_seeded: true`.
+`flags.model_seeded: true`. `T18` is a genuine model error collected on
+2026-12-13: the frozen snapshot chose the tempting distractor in 20 of 20
+samples at the frozen decoding settings (see `mbpp/docs/building.md`).
 
 ## Base condition assignment
 

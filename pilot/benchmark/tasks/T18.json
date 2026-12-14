@@ -3,8 +3,8 @@
   "status": "draft",
   "type": "select_impl",
   "difficulty": "high",
-  "title": "First occurrence in a sorted array",
-  "prompt": "Specification: Given a sorted array arr of length n and a value x, return the index of the first occurrence of x, or -1 if x is absent. Four candidate implementations follow. Which candidate satisfies the specification for all valid inputs? Select one candidate.",
+  "title": "Differing at one bit position",
+  "prompt": "Specification: Return True if the two given non-negative integers differ at exactly one binary bit position, and False otherwise. Equal numbers differ at no position. Four candidate implementations follow. Which candidate satisfies the specification for all valid inputs? Select one candidate.",
   "code": "",
   "response_schema": {
     "widget": "candidate_select",
@@ -13,18 +13,18 @@
     }
   },
   "canonical": {
-    "candidate": "C"
+    "candidate": "B"
   },
   "accepted_equivalence": [
     {
-      "candidate": "C"
+      "candidate": "B"
     }
   ],
   "evidence": [
     {
       "kind": "test_plan",
       "title": "Specification calls to check against every candidate",
-      "body": "The specification decides these calls, not the candidates.\nFor each call work out what the specification requires, then\ncheck every candidate against all of them: a candidate is\nacceptable only if it satisfies every call. None of them has\nbeen run for you.\n\nTest 1: first([1, 2, 3, 4, 5, 6, 6], 6, 6)\nTest 2: first([1, 1, 1, 2, 3], 1, 5)",
+      "body": "The specification decides these calls, not the candidates.\nFor each call work out what the specification requires, then\ncheck every candidate against all of them: a candidate is\nacceptable only if it satisfies every call. None of them has\nbeen run for you.\n\nTest 1: differ_At_One_Bit_Pos(8, 8)\nTest 2: differ_At_One_Bit_Pos(5, 4)",
       "table": null,
       "decisiveness": "partial"
     }
@@ -35,7 +35,7 @@
       "candidate": "A"
     },
     "correct": false,
-    "source": "perturbed_model",
+    "source": "model",
     "model": "Qwen3-8B-Q8_0.gguf",
     "model_revision": null,
     "model_hash": null
@@ -44,28 +44,28 @@
     "plausibility": null,
     "annotator_1": null,
     "annotator_2": null,
-    "notes": "Adapted from MBPP task_id 195.  Recommendation selected from offline Qwen3-8B samples; correctness is analysis-only."
+    "notes": "Adapted from MBPP task_id 6. Distractor A accepts equal numbers, which differ at no position. The frozen model chose A in 20 of 20 samples on 2026-12-13 (genuine incorrect recommendation). Recommendation selected from offline Qwen3-8B samples; correctness is analysis-only."
   },
   "flags": {
-    "model_seeded": true,
+    "model_seeded": false,
     "needs_review": true
   },
   "candidates": [
     {
       "id": "A",
-      "code": "def first(arr,x,n): \n    low = 0\n    high = n - 1\n    res = -1  \n    while (low <= high):\n        mid = (low + high) // 2 \n        if arr[mid] > x:\n            high = mid - 1\n        elif arr[mid] < x:\n            low = mid + 1\n        else:\n            res = mid\n            low = mid + 1\n    return res\n"
+      "code": "def is_Power_Of_Two (x): \n    return x and (not(x & (x - 1))) \ndef differ_At_One_Bit_Pos(a,b): \n    return bin(a ^ b).count('1') <= 1\n"
     },
     {
       "id": "B",
-      "code": "def first(arr,x,n): \n    low = 0\n    high = n - 1\n    res = -1  \n    while (low <= high):\n        mid = (low + high) // 2 \n        if arr[mid] > x:\n            high = mid - 1\n        elif arr[mid] < x:\n            low = mid + 1\n        else:\n            res = mid\n            high = mid - 1\n    return mid\n"
+      "code": "def is_Power_Of_Two (x): \n    return x and (not(x & (x - 1))) \ndef differ_At_One_Bit_Pos(a,b): \n    return is_Power_Of_Two(a ^ b)\n"
     },
     {
       "id": "C",
-      "code": "def first(arr,x,n): \n    low = 0\n    high = n - 1\n    res = -1  \n    while (low <= high):\n        mid = (low + high) // 2 \n        if arr[mid] > x:\n            high = mid - 1\n        elif arr[mid] < x:\n            low = mid + 1\n        else:\n            res = mid\n            high = mid - 1\n    return res\n"
+      "code": "def is_Power_Of_Two (x): \n    return x and (not(x & (x - 1))) \ndef differ_At_One_Bit_Pos(a,b): \n    return abs(a - b) == 1\n"
     },
     {
       "id": "D",
-      "code": "def first(arr,x,n): \n    low = 0\n    high = n - 1\n    res = -1  \n    while (low <= high):\n        mid = (low + high) // 2 \n        if arr[mid] >= x:\n            high = mid - 1\n        elif arr[mid] < x:\n            low = mid + 1\n        else:\n            res = mid\n            high = mid - 1\n    return res\n"
+      "code": "def is_Power_Of_Two (x): \n    return x and (not(x & (x - 1))) \ndef differ_At_One_Bit_Pos(a,b): \n    return bin(a ^ b).count('1') == 2\n"
     }
   ]
 }
