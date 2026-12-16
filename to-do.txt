@@ -1,2 +1,91 @@
-поправить референс Adjust for trust: Adaptive support based on user trust state
-in human-AI decision-making
+Updated 2026-12-16. Split: «Агенту» = агент может сделать сам и открыть результат
+на проверку; «Мне» = только Лидия (другие люди, решения, доступ, авторство).
+
+Закрыто: референс «Adjust for Trust» — в references.bib ключ SrinivasanAdjustForTrust
+уже с корректным названием (Adjust for Trust: Mitigating Trust-Induced Inappropriate
+Reliance on AI Assistance, IUI 2026, DOI 10.1145/3742413.3789136); старый вариант
+названия в репозитории не встречается.
+
+===================================================================
+МНЕ (только Лидия)
+===================================================================
+
+1. Банк задач — обзор аннотаторов (блокер всего пилота).
+   Все 18 задач до сих пор status: draft; в benchmark/mbpp/annotations/ один файл
+   с пустым ratings (обзор реально не сделан). Пройти сам(а) 18/18 и найти второго
+   аннотатора:
+     streamlit run benchmark/mbpp/annotator_app.py   # из pilot/
+   Потом агент сольёт: python annotate.py --stats / --apply --write.
+
+2. Usability-тест интерфейса аннотатора (2–3 человека) по
+   pilot/docs/annotation-usability.md: заполнить findings log, удалить
+   benchmark/mbpp/annotations/usability-*.
+
+3. Технический dry run (3–5 коллег, 6 задач, ноябрь-декабрь): собрать баг-лог,
+   think-aloud, написать go/no-go заметку, удалить dry-run базу.
+   Агент подготовит окружение и чеклист (см. его п.3).
+
+4. Ethics: подать на этическую экспертизу формальный пилот (12 участников) и
+   основной эксперимент; consent форма — авторские формулировки.
+
+5. Рекрутинг: 12 участников пилота (непересекающаяся выборка с основной), слоты;
+   февраль 2027 — основной эксперимент.
+
+6. Скачивание платных PDF браузером, когда open-access падает (обычно ACM/CHI):
+   Schemmer2023Knowing, AsConfidenceAligns, LLMSearchDecide, CFFPartialInfo,
+   WhoValidates, TrustCodeTools, StudentAgency, MetacogProgEd, ApproRelianceReview,
+   AutomationBiasReview, TrustMeasureReview, OverrelianceStudentsReview (B1–B12).
+   Агент сначала сам пробует open access и записывает недостающие в lit/download.md.
+
+7. Freeze-решения после пилота: tau, cutoff просмотра доказательств, правило
+   focus-loss и его частота, variance components, safety projection — подписать
+   значения в pilot/docs/preregistration-values.md (пререгистрация).
+
+8. Научрук (Ciancarini): согласовать заморозку дизайна банка, пререгистрацию и
+   сроки (основной анализ март, подача до 15 мая 2027).
+
+9. Push в origin — 10 локальных коммитов (агент сделает по слову «пушь»).
+
+===================================================================
+АГЕНТУ
+===================================================================
+
+A. Текст диплома (глава 2 не обновлялась после лит-обзора: chapter2.tex от
+   2026-12-09, а lit/insights/* — 11–12.12).
+   1. Внести инсайты lit/insights/{2.2-overreliance,2.3-explanations,
+      2.4-confidence,2.6-adaptive-verification}.md в thesis-v2/chapter2.tex;
+      каждый claim — с \cite и строкой в lit/insights/verification.md.
+   2. После правок: latexmk -pdf thesis-v2.tex, проверить что все \cite есть в
+      references.bib и что biber собрал.
+   3. Скелеты глав Results / Discussion (thesis-v2/chapter4.tex, chapter5.tex) —
+      только структура под будущие данные, без текста-«рыбы».
+
+B. Лит-обзор (конвейер lit-review, SKILL.md обязателен).
+   1. Fok & Weld 2023, arXiv 2305.07722 (ключ закрывает claim §2.4 про verifiability):
+      PDF ещё не в lit/pdfs/ — скачать, convert_pdf.py, саммари с page numbers,
+      check_numbers.py, BibTeX через CrossRef, обновить lit/status.md и lit/download.md.
+   2. Бэклог B1–B12 из lit/status.md целиком (pdf → converted → summary → BibTeX).
+      Порядок: B1 Schemmer2023Knowing, B2 AsConfidenceAligns, B3 LLMSearchDecide,
+      B8 WhoValidates, B4 CFFPartialInfo, B5–B7, B9–B12.
+   3. Suresh2021 (саммирован, не цитируется) — предложить Лидии 2 конкретных места
+      применения; Kazemitabaar2023 и Prather2024 — snowball для §2.7.
+   4. Почистить в lit/status.md устаревшие пометки «tentative until topic.md
+      confirmed» (topic.md подтверждён 2026-12-12).
+
+C. Пилот — пред-прогон (то, что не требует участников).
+   1. Раздел A pilot/docs/checklist.md: python -m pilot.app.seed --check-only;
+      node --check pilot/app/static/experiment.js; python pilot/tests/test_api_smoke.py;
+      PILOT_DB=pilot/data/dry-run.db; шаблон таблицы багов; отметить пункты.
+   2. Диагностика банка: python validate_plans.py (гарды G1, G2, G5, G6) и
+      python annotate.py --stats из pilot/benchmark/mbpp — отчёт по 9 correct /
+      9 incorrect, правдоподобию неверных рекомендаций, 1-based номерам строк
+      (с def), консистентности evidence и canonical answers; минимальные фиксы,
+      всё спорное — на решение Лидии.
+   3. Пересобрать репликационный архив (replication/package.sh): текущий tar — от
+      f38a4af, HEAD 229a24e.
+   4. После закрытия обзора аннотаторов: promote задач до ready, обновить
+      «Current status» в pilot/README.md.
+
+D. Ревизия: git status чист, все изменения до 229a24e закоммичены; pilot/.git —
+   старая расшедшаяся копия, её dirty-статус игнорировать, работать только от
+   корневой истории.
