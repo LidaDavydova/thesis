@@ -6,20 +6,35 @@ Updated 2026-12-16. Split: «Агенту» = агент может сделат
 Reliance on AI Assistance, IUI 2026, DOI 10.1145/3742413.3789136); старый вариант
 названия в репозитории не встречается.
 
+Закрыто 2026-12-16: provenance модели — модельный дайджест 408b9555… пересчитан с
+дискового GGUF и дописан во все 18 задач и в mbpp/recommendations_selection.json
+(ранний --select-only без --model-hash обнулил его); убран пустой стейт-файл
+аннотатора «л»; исправлены устаревшие строки в docs/building.md и task-audit.md.
+Банк проверен: python validate_plans.py — «all guards hold» (единственное
+документированное исключение T13/G6), баланс 9 correct / 9 incorrect.
+Пересборка банка НЕ требуется: команды build_tasks.py / collect_recommendations.py
+нужны только если кто-то заново запускал build_tasks.py --write.
+
 ===================================================================
 МНЕ (только Лидия)
 ===================================================================
 
-1. Банк задач — обзор аннотаторов (блокер всего пилота).
-   Все 18 задач до сих пор status: draft; в benchmark/mbpp/annotations/ один файл
-   с пустым ratings (обзор реально не сделан). Пройти сам(а) 18/18 и найти второго
-   аннотатора:
-     streamlit run benchmark/mbpp/annotator_app.py   # из pilot/
-   Потом агент сольёт: python annotate.py --stats / --apply --write.
+1. Usability-тест интерфейса аннотатора — блокирующий гейт ДО freeze
+   (pilot/docs/annotation-usability.md): 2–3 человека, каждый по 4 задачи,
+   ~30 мин, think-aloud, чеклист наблюдателя; стейт-файлы
+   annotations/usability-<initials>.json после теста удалить.
+   Только сам(а) запускаешь и наблюдаешь.
 
-2. Usability-тест интерфейса аннотатора (2–3 человека) по
-   pilot/docs/annotation-usability.md: заполнить findings log, удалить
-   benchmark/mbpp/annotations/usability-*.
+2. Банк задач — обзор двух аннотаторов (блокер всего пилота, идёт ПОСЛЕ п.1).
+   Все 18 задач до сих пор status: draft (это штатно: поднимает только
+   annotate.py --apply --write). Пройти сам(а) 18/18 и найти второго
+   аннотатора; ИМЕНА ДАВАТЬ ЛАТИНИЦЕЙ (slugify оставляет [a-z0-9], кириллица
+   сваливает всех в один annotation_annotator.json):
+     streamlit run pilot/benchmark/mbpp/annotator_app.py   # из корня репо
+   Дальше агент: python annotate.py --stats / --apply --dry-run / --apply --write.
+   Слепота: аннотаторам не показывать tasks/*.json, review_state.json,
+   recommendations_*.jsonl, design.json, task-audit.md, docs/schema.md,
+   docs/building.md — объяснение уже в приложении («How to judge»).
 
 3. Технический dry run (3–5 коллег, 6 задач, ноябрь-декабрь): собрать баг-лог,
    think-aloud, написать go/no-go заметку, удалить dry-run базу.
