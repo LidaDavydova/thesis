@@ -109,8 +109,10 @@ confounded with condition, and condition contrasts are estimated within family.
 
 ### M1. Four of nine incorrect recommendations are artificial
 
-`T13`, `T15`, `T17`, `T18` are `source: "perturbed_model"`; all `select_impl`
-incorrect recommendations are perturbations. The proposal permits this, but the
+`T05`, `T13`, `T16` and `T18` are `source: "perturbed_model"` (ids corrected
+2026-12-16; the earlier list predated the `T16` and `T18` relocations); all
+three `select_impl` incorrect recommendations are perturbations, plus one
+`identify_bug`. The proposal permits this, but the
 sensitivity analysis that excludes them leaves **14 tasks and only 5 incorrect
 recommendations**. In practice the `select_impl` incorrect arm would test
 reactions to hand-made advice, not to model advice. Collect additional samples
@@ -296,6 +298,11 @@ the ones named here are affected by what changed since.
   `model` and `model_hash`, and the raw model outputs are archived in
   `mbpp/recommendations_raw.jsonl` and `mbpp/recommendations_extra.jsonl`. The
   snapshot digest is `408b955510e196121c1c375201744783b5c9a43c7956d73fc78df54c66e883d6`.
+  This closure was restated on 2026-12-16: a later `--select-only` run without
+  `--model-hash` had rewritten `model_hash` to null in all 18 task files and in
+  `mbpp/recommendations_selection.json`, so the digest was recomputed from the
+  on-disk GGUF and written back, with `model` and the sampling settings
+  untouched. Treat M2 as closed only from that date.
   `model_revision` stays null: the snapshot is pinned by digest, not by a revision.
 - **§3 M1 stands.** Four incorrect recommendations are still model-seeded —
   `T05`, `T13`, `T16`, `T18` — and documented in `mbpp/perturbations.json`.

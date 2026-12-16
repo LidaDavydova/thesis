@@ -233,12 +233,15 @@ again cover the four slots `T05`, `T13`, `T16`, `T18`; the design stays in
 frozen setting. `X227` (MBPP 227, `min_of_three` with the second branch
 `and`-chain mutated to `or` — an attempt to exploit an and/or blind spot as a
 genuine `identify_bug` error) was sampled 20 times: **20/20 correct**, the
-model localised the defect on every sample. The relocated binary-search task
-in `T16` was resampled 30 times at temperature 1.0: **30/30 correct** (note
-`AC6 T16 binary-search resample`). With attempts 1-4 the accepted pool has
-been exhausted for the remaining slots: `T05`, `T13` and `T16` keep their
-documented minimal perturbations, now the only three; one of the original
-four perturbations (`T18`) was replaced by a genuine model error.
+model localised the defect on every sample. The task then holding the `T16`
+slot (the relocated binary-search design) was resampled 30 times at
+temperature 1.0: **30/30 correct** (note `AC6 T16 binary-search resample`).
+With attempts 1-4 the accepted pool is exhausted for the remaining slots. The
+same-day revert of the `T18` adoption, recorded above, returned `T18` to the
+binary-search design with its perturbation, so the four documented
+perturbations `T05`, `T13`, `T16` and `T18` stand. Corrected 2026-12-16: the
+earlier wording of this sentence ("now the only three") described the state
+before that revert.
 
 **Replacement attempt 2 (2026-12-13):** the same four tasks were resampled on the
 thesis server, 30 samples each at temperature 1.2 and 20 each at temperature 1.5
