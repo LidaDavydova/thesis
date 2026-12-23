@@ -44,12 +44,10 @@ Reliance on AI Assistance, IUI 2026, DOI 10.1145/3742413.3789136); старый 
 4. Рекрутинг: 12 участников пилота (непересекающаяся выборка с основной), слоты;
    февраль 2027 — основной эксперимент.
 
-5. Скачивание платных PDF браузером, когда open-access падает (обычно ACM/CHI):
-   He2023Knowing, AsConfidenceAligns, LLMSearchDecide, CFFPartialInfo,
-   WhoValidates, TrustCodeTools, StudentAgency, MetacogProgEd, ApproRelianceReview,
-   AutomationBiasReview, TrustMeasureReview, OverrelianceStudentsReview (B1–B12).
-   Агент сначала сам пробует open access и записывает недостающие в lit/download.md.
-
+5. Закрыто 23.12.2026: все 12 бэклог-статей скачаны — 5 через open access (агент),
+   7 браузером (Лидия), плюс Fok & Weld. Ключ Schemmer2023Knowing переименован в
+   He2023Knowing. Дальше агентский конвейер: convert → саммари → BibTeX (раздел B
+   ниже). Учтено: у CFFPartialInfo настоящее название — Partial Explanations.
 6. Freeze-решения после пилота: tau, cutoff просмотра доказательств, правило
    focus-loss и его частота, variance components, safety projection — подписать
    значения в pilot/docs/preregistration-values.md (пререгистрация).

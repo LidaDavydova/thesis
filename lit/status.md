@@ -59,16 +59,16 @@ papers feed the argument spine, 2.7 the education section.
 |---|-----|-------|---------|-----|-----------|---------|--------|
 | B1 | `He2023Knowing` | Knowing About Knowing: An Illusion of Human Competence Can Hinder Appropriate Reliance on AI Systems (CHI 2023) | 2.2, 2.5 | yes | no | no | no |
 | B2 | `AsConfidenceAligns` | As Confidence Aligns: The Effect of AI Confidence on Human Self-confidence (CHI 2025) | 2.5 | yes | no | no | no |
-| B3 | `LLMSearchDecide` | Effects of LLM-based Search on Decision Making: Speed, Accuracy, and Overreliance (CHI 2025) | 2.2, 2.4 | no | no | no | no |
-| B4 | `CFFPartialInfo` | Cognitive Forcing for Better Decision-Making: Reducing Overreliance on AI Systems Through Partial Information (PACMHCI 2025) | 2.3 | no | no | no | no |
-| B5 | `ApproRelianceReview` | Do People Appropriately Rely on AI-Advice? An Analytical Review of HCI Research on Human-AI Decision-Making (CHI 2026) | 2.1, 2.2 | no | no | no | no |
-| B6 | `AutomationBiasReview` | Exploring Automation Bias in Human-AI Collaboration: A Review and Implications for Explainable AI (AI & Society 2025) | 2.2 | no | no | no | no |
+| B3 | `LLMSearchDecide` | Effects of LLM-based Search on Decision Making: Speed, Accuracy, and Overreliance (CHI 2025) | 2.2, 2.4 | yes | no | no | no |
+| B4 | `CFFPartialInfo` | Cognitive Forcing for Better Decision-Making: Reducing Overreliance on AI Systems Through Partial Information (PACMHCI 2025) | 2.3 | yes | no | no | no |
+| B5 | `ApproRelianceReview` | Do People Appropriately Rely on AI-Advice? An Analytical Review of HCI Research on Human-AI Decision-Making (CHI 2026) | 2.1, 2.2 | yes | no | no | no |
+| B6 | `AutomationBiasReview` | Exploring Automation Bias in Human-AI Collaboration: A Review and Implications for Explainable AI (AI & Society 2025) | 2.2 | yes | no | no | no |
 | B7 | `TrustMeasureReview` | Measurement of Trust in Automation: A Narrative Review and Reference Guide (Frontiers in Psychology 2021) | 2.2 | yes | no | no | no |
 | B8 | `WhoValidates` | Who Validates the Validators? Aligning LLM-Assisted Evaluation of LLM Outputs with Human Preferences (UIST 2024) | 2.4 | yes | no | no | no |
 | B9 | `TrustCodeTools` | Investigating and Designing for Trust in AI-Powered Code Generation Tools (FAccT 2024) | 2.6, 2.7 | yes | no | no | no |
-| B10 | `OverrelianceStudentsReview` | The Effects of Over-Reliance on AI Dialogue Systems on Students' Cognitive Abilities: A Systematic Review (Smart Learning Environments 2024) | 2.7 | no | no | no | no |
-| B11 | `StudentAgency` | Impact of AI Assistance on Student Agency (Computers & Education 2023) | 2.7 | no | no | no | no |
-| B12 | `MetacogProgEd` | Metacognition and Self-Regulation in Programming Education: Theories and Exemplars of Use (TOCE 2022) | 2.7 | no | no | no | no |
+| B10 | `OverrelianceStudentsReview` | The Effects of Over-Reliance on AI Dialogue Systems on Students' Cognitive Abilities: A Systematic Review (Smart Learning Environments 2024) | 2.7 | yes | no | no | no |
+| B11 | `StudentAgency` | Impact of AI Assistance on Student Agency (Computers & Education 2023) | 2.7 | yes | no | no | no |
+| B12 | `MetacogProgEd` | Metacognition and Self-Regulation in Programming Education: Theories and Exemplars of Use (TOCE 2022) | 2.7 | yes | no | no | no |
 
 <!--
 Relevance is HIGH / MED / LOW followed by a reason and the RQ it serves. A bare "HIGH"

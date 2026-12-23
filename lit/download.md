@@ -3,21 +3,10 @@
 Missing PDFs, highest priority first. Fetch from the top down.
 
 Every paper cited in `thesis-v2/chapter2.tex` still has a PDF in `lit/pdfs/`.
-The seven papers below are backlog items B3, B4, B5, B6, B10, B11, B12 of
-`lit/status.md`. OpenAlex and Unpaywall mark all seven as open access, but every
-fetch from this machine returns the publisher bot-wall page — ACM, Springer and
-Elsevier need a real browser. Fetch each in a browser and drop the file into
-`lit/pdfs/<Key>.pdf` with the key from `lit/status.md`.
-
-| Key | Title | URL |
-|-----|-------|-----|
-| `LLMSearchDecide` | Effects of LLM-based Search on Decision Making (CHI 2025) | https://dl.acm.org/doi/10.1145/3706598.3714082 |
-| `CFFPartialInfo` | Cognitive Forcing for Better Decision-Making: Reducing Overreliance on AI Systems Through Partial Information (PACMHCI 2025) | https://dl.acm.org/doi/10.1145/3710946 |
-| `ApproRelianceReview` | Do People Appropriately Rely on AI-Advice? (CHI 2026) | https://dl.acm.org/doi/10.1145/3772318.3791467 |
-| `AutomationBiasReview` | Exploring Automation Bias in Human-AI Collaboration (AI & Society 2025) | https://link.springer.com/article/10.1007/s00146-025-02422-7 |
-| `OverrelianceStudentsReview` | The Effects of Over-Reliance on AI Dialogue Systems on Students' Cognitive Abilities (Smart Learning Environments 2024) | https://slejournal.springeropen.com/articles/10.1186/s40561-024-00316-7 |
-| `StudentAgency` | Impact of AI Assistance on Student Agency (Computers & Education 2023) | https://doi.org/10.1016/j.compedu.2023.104967 |
-| `MetacogProgEd` | Metacognition and Self-Regulation in Programming Education (TOCE 2022) | https://dl.acm.org/doi/10.1145/3487050 |
+Backlog complete as of 2026-12-23: all twelve backlog items B1-B12 and Fok &
+Weld have PDFs in `lit/pdfs/`. Nothing left to download. The next steps are
+agent work - convert, summarise with page numbers, CrossRef-verified BibTeX
+(`lit/status.md` tracks per-item progress).
 
 ## Got it
 
@@ -29,6 +18,13 @@ Elsevier need a real browser. Fetch each in a browser and drop the file into
 | Shankar et al. (`WhoValidates`) | 2024 | Who Validates the Validators? Aligning LLM-Assisted Evaluation of LLM Outputs with Human Preferences | https://arxiv.org/abs/2404.12272 (agent, 2026-12-23) |
 | Wang et al. (`TrustCodeTools`) | 2024 | Investigating and Designing for Trust in AI-powered Code Generation Tools | https://arxiv.org/abs/2305.11248 (agent, 2026-12-23) |
 | Chapman et al. (`TrustMeasureReview`) | 2021 | Measurement of Trust in Automation: A Narrative Review and Reference Guide | https://doi.org/10.3389/fpsyg.2021.604977 (publisher PDF, agent, 2026-12-23) |
+| Spatharioti et al. (`LLMSearchDecide`) | 2025 | Effects of LLM-based Search on Decision Making: Speed, Accuracy, and Overreliance | https://doi.org/10.1145/3706598.3714082 (browser, 2026-12-23) |
+| de Jong, Paananen, Tag (`CFFPartialInfo`) | 2025 | Cognitive Forcing for Better Decision-Making: Reducing Overreliance on AI Systems Through Partial Explanations | https://doi.org/10.1145/3710946 (browser, 2026-12-23). The title says Partial Explanations, not Partial Information as `lit/readings.md` had it; key unchanged |
+| Papangelis et al. (`ApproRelianceReview`) | 2026 | Do People Appropriately Rely on AI-Advice? An Analytical Review of HCI Research on Human-AI Decision-Making | https://doi.org/10.1145/3772318.3791467 (browser, 2026-12-23; DOI verified in file) |
+| Kharrat et al. (`AutomationBiasReview`) | 2026 | Exploring Automation Bias in Human-AI Collaboration: A Review and Implications for Explainable AI | https://doi.org/10.1007/s00146-025-02422-7 (browser, 2026-12-23; DOI verified in file, issue year 2026, online-first 2025) |
+| Zhai et al. (`OverrelianceStudentsReview`) | 2024 | The Effects of Over-Reliance on AI Dialogue Systems on Students' Cognitive Abilities: A Systematic Review | https://doi.org/10.1186/s40561-024-00316-7 (browser, 2026-12-23; saved under the key name, DOI verified in file) |
+| Darvishi et al. (`StudentAgency`) | 2024 | Impact of AI Assistance on Student Agency | https://doi.org/10.1016/j.compedu.2023.104967 (browser, 2026-12-23; issue is Computers & Education 210 (2024), the DOI carries 2023) |
+| Loksa, Margulieux, Becker (`MetacogProgEd`) | 2022 | Metacognition and Self-Regulation in Programming Education: Theories and Exemplars of Use | https://doi.org/10.1145/3487050 (browser, 2026-12-23) |
 | Bansal et al. | 2021 | Does the Whole Exceed its Parts? The Effect of AI Explanations on Complementary Team Performance | https://doi.org/10.1145/3411764.3445717 (browser, 2026-12-11) |
 | Ciancarini et al. | 2027 | Who is in charge? Coordination and governance in agentic software engineering | https://doi.org/10.1016/j.jlamp.2026.101192 (browser, 2026-12-11) |
 | Moore, Healy | 2008 | The Trouble with Overconfidence | https://doi.org/10.1037/0033-295X.115.2.502 (browser, 2026-12-11; APA version) |
