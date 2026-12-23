@@ -66,11 +66,18 @@ source that is needed.
 
 The parent repo is the only history of `pilot/`. The nested `pilot/.git` was an
 older diverged copy that kept reporting clean work as dirty; it was removed on
-2026-12-16, and its old tip `7b4be2e` survives as an ancestor of `main` in the
-separate pilot-package repository `LidaDavydova/thesis_pilot_study`, whose root
-holds the `pilot/` contents. That repository is a distribution copy for
-annotators, not a second place to work: sync it by committing the current
-`pilot/` contents on top of its `main`, and never push the whole thesis into it.
+2026-12-16.
+
+Commit hashes written before 2026-12-23 do not resolve. Both repositories were
+rewritten that day so the reviewer codes `r1` and `r2` reach the first annotation
+pass, and a rewrite changes every hash below the first edited commit. Treat older
+hashes in notes, evidence files and commit messages as labels, not addresses, and
+never cite one in text that has to stay readable later.
+
+The pilot-package repository `LidaDavydova/thesis_pilot_study` holds the `pilot/`
+contents at its root. It is a distribution copy for annotators, not a second place
+to work: sync it by committing the current `pilot/` contents on top of its `main`,
+and never push the whole thesis into it.
 
 Stage explicit paths. `pilot/data/` (participant data, generated reports) stays
 out of git; annotator state such as `pilot/benchmark/mbpp/review_state.json` is
