@@ -71,6 +71,11 @@ Wang et al. «Large Language Models are not Fair Evaluators» (arXiv:2305.17926)
 | Khalil & Er 2023 arXiv:2302.04335 «Will ChatGPT get you caught?» plagiarism detection | check — <15% Turnitin detection original |
 | Kim et al. 2023 arXiv:2304.02625 explainable AI writing-assistant feedback for non-native writers | check — oversimplified-explanations-increase-reliance original |
 
+| Kirsh 2005 metacognition, distributed cognition and visual media design | fetch — theoretical frame for outsourced regulation (§2.7) |
+| Molenaar 2022 *Eur. J. Information Systems* 57:632-645 hybrid human-AI learning technologies | fetch — control-distribution framing for §2.7 design argument |
+| Darvishi et al. 2022 *L@S* training+self-monitoring+AI peer review (prior phase of the RCT) | check — intervention detail for §2.7 |
+| Kulkarni, Bernstein & Klemmer 2015 PeerStudio *L@S* | check — scaffolded peer review origin, self-monitoring precedent |
+
 ## Forward
 
 Found through Semantic Scholar or Google Scholar "cited by" on core papers.
