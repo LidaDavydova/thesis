@@ -53,6 +53,12 @@ Wang et al. «Large Language Models are not Fair Evaluators» (arXiv:2305.17926)
 | Lyell & Coiera 2017 *JAMIA* automation bias and information retrieval design (doi:10.1093/jamia/ocw105) | check — verification-complexity-of-interface origin for §2.3 |
 | Steyvers & Kumar 2024 *JAIR* human-AI decision making: three challenges (doi:10.1613/jair.1.17023 — verify) | check — framing cite for §2.2 |
 
+| Mayer, Davis & Schoorman 1995 *Acad. Manage. Rev.* 20(4) integrative model of organizational trust | fetch — the construct model every TiA measure maps onto (§2.2 vocabulary anchor) |
+| Bahner, Hüper & Manzey 2008 *IJHCS* 66:688-699 misuse of automated decision aids (doi:10.1016/j.ijhcs.2008.06.001) | fetch — HIGH: complacency + automation bias + training, sibling evidence for §2.2/§2.3 |
+| Van Dongen & Van Maanen 2013 *IJHCS* 71:410-424 framework for explaining reliance on decision aids (doi:10.1016/j.ijhcs.2012.10.018) | fetch — compliance-vs-agreement distinction behind our reliance measure |
+| Yang et al. 2017 *HRI* user experience and transparency effects on trust | check — «area under the trust curve» dynamic-measurement cite |
+| Kohn et al. 2020 survey of trust measurement practice (31% custom scales) | check — the fragmentation statistic source for §2.2 |
+
 ## Forward
 
 Found through Semantic Scholar or Google Scholar "cited by" on core papers.
