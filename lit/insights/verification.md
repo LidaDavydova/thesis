@@ -42,6 +42,7 @@ in a summary. Check deterministically first: grep the converted text, resolve th
 | V29 | MBPP task set comes from this paper | Austin2021MBPP | arXiv abs page 2108.07732 | match | arXiv | no DOI (arXiv-only); cited in ch3 |
 | V30 | Bib entry authors/title/year match the record | He2023Knowing | CrossRef DOI 10.1145/3544548.3581025 | match | CrossRef | none — CrossRef cites 110, OpenAlex 247; summary header names both |
 | V31 | Bib entry authors/title/year match the record | AsConfidenceAligns | CrossRef DOI 10.1145/3706598.3713336 | match | CrossRef | none — published version cited, arXiv 2501.12868 kept in eprint |
+| V32 | bib: LLMSearchDecide vs CrossRef 10.1145/3706598.3714082 | match (title, 4 authors, CHI 2025 proceedings, ACM, pp. 1-15) | references.bib | keep |
 
 ## Conversion provenance
 
@@ -99,6 +100,7 @@ order — quote from neighbouring converted pages, not from patched ones, where 
 
 | S37 | He2023Knowing full summary (all numbers, quotes, page cites) | He2023Knowing | check_numbers.py vs converted + quote grep after dehyphenation | 42 numbers 0 to fix; 3/3 quotes verbatim | summaries/He2023Knowing.md | none |
 | S38 | AsConfidenceAligns full summary (all numbers, quotes, page cites) | AsConfidenceAligns | check_numbers.py vs converted + quote grep after dehyphenation | 33 numbers 0 to fix; 3/3 quotes verbatim | summaries/AsConfidenceAligns.md | none; "~75%" rounding replaced by raw counts, task curation numbers recited to p.6 |
+| S39 | LLMSearchDecide summary: 57 numbers, 1 flag | kept with reason: "§2.4" in relevance table is a thesis section number, not a paper value; wrong quote (paraphrase) replaced by verbatim p. 8 quote | summaries/LLMSearchDecide.md | done |
 
 ## Insight claims
 

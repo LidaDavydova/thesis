@@ -26,6 +26,10 @@ References extracted from the papers in `summaries/`.
 | AsConfidenceAligns | Pescetelli & Yeung 2022 (Collective Intelligence) | 2022 | confidence adoption in advice aggregation, pre-AI baseline | fetch |
 | AsConfidenceAligns | Ma et al. 2024 CHI «Are You Really Sure?» | 2024 | self-confidence calibration in AI-assisted decisions — very close to §2.4/2.5 | check if in status.md, else fetch (high) |
 | AsConfidenceAligns | Chong et al. 2022 (Computers in Human Behavior) | 2022 | prior AI-confidence effect on self-confidence the paper extends | check if in status.md, else fetch |
+| LLMSearchDecide | Vasconcelos, Bansal, Fourney, Liao, Vaughan — uncertainty highlighting in AI code completions (TOCHI 2024) | check repo, then fetch — code-context sibling of the Exp 2 cue |
+| LLMSearchDecide | Tankelevitch et al. — metacognitive demands and opportunities of generative AI (CHI 2024) | check repo, then fetch — §2.5 neighbor |
+| LLMSearchDecide | Liu, Zhang, Liang — evaluating verifiability in generative search engines (arXiv:2304.09848) | fetch — pairs with Fok2023Verifiability |
+| LLMSearchDecide | Passi & Vorvoreanu — overreliance on AI literature review (MSR 2022) | check — likely covers §2.2 consensus |
 
 ## Forward
 
