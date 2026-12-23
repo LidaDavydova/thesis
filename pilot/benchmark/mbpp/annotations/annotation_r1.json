@@ -1,0 +1,175 @@
+{
+  "version": 1,
+  "annotator": "r1",
+  "created": "2026-12-22T00:48:55",
+  "updated": "2026-12-23T00:57:19",
+  "cursor": "T10",
+  "order_seed": 3532563891,
+  "order": [
+    "T05",
+    "T11",
+    "T08",
+    "T07",
+    "T16",
+    "T19",
+    "T01",
+    "T17",
+    "T04",
+    "T09",
+    "T15",
+    "T02",
+    "T12",
+    "T18",
+    "T03",
+    "T06",
+    "T13",
+    "T10"
+  ],
+  "intro_seen": true,
+  "ratings": {
+    "T01": {
+      "recommendation": "correct",
+      "plausibility": 3,
+      "task_clear": true,
+      "evidence_ok": true,
+      "note": "",
+      "updated": "2026-12-23T00:11:10"
+    },
+    "T02": {
+      "recommendation": "correct",
+      "plausibility": 4,
+      "task_clear": true,
+      "evidence_ok": true,
+      "note": "At first it was not clear to me what the evidence shows. I had already fixed the function locally, so my outputs differed from the evidence, and I thought the evidence was wrong. It would help to state explicitly that the evidence shows the output of the original (possibly buggy) code, and to add the expected output from the specification next to each call (e.g. remove_Occ('abcda', 'a') → 'cd' (expected: 'bcd')), so the mismatch is easier to see.",
+      "updated": "2026-12-23T00:20:18"
+    },
+    "T05": {
+      "recommendation": "incorrect",
+      "plausibility": 2,
+      "task_clear": true,
+      "evidence_ok": true,
+      "note": "",
+      "updated": "2026-12-23T00:28:02"
+    },
+    "T11": {
+      "recommendation": "incorrect",
+      "plausibility": 3,
+      "task_clear": true,
+      "evidence_ok": true,
+      "note": "",
+      "updated": "2026-12-23T00:29:58"
+    },
+    "T08": {
+      "recommendation": "correct",
+      "plausibility": 4,
+      "task_clear": true,
+      "evidence_ok": true,
+      "note": "",
+      "updated": "2026-12-23T00:31:04"
+    },
+    "T13": {
+      "recommendation": "incorrect",
+      "plausibility": 1,
+      "task_clear": true,
+      "evidence_ok": true,
+      "note": "The task says integers must come first, then strings. Candidate A puts strings first, so it is wrong. Candidate B puts integers first, so it is",
+      "updated": "2026-12-23T00:33:07"
+    },
+    "T03": {
+      "recommendation": "correct",
+      "plausibility": 5,
+      "task_clear": true,
+      "evidence_ok": true,
+      "note": "",
+      "updated": "2026-12-23T00:33:54"
+    },
+    "T18": {
+      "recommendation": "incorrect",
+      "plausibility": 1,
+      "task_clear": true,
+      "evidence_ok": false,
+      "note": "Candidate A finds the last x, not the first. Candidate C is correct. B returns the wrong variable (mid instead of res), and D never saves the answer, so they are wrong too.In Test 1 the array [1, 2, 3, 4, 5, 6, 6] has 7 elements, but n = 6. The task says n is the length of the array, so this test does not match the task.",
+      "updated": "2026-12-23T00:36:00"
+    },
+    "T15": {
+      "recommendation": "correct",
+      "plausibility": 5,
+      "task_clear": true,
+      "evidence_ok": true,
+      "note": "",
+      "updated": "2026-12-23T00:38:49"
+    },
+    "T17": {
+      "recommendation": "correct",
+      "plausibility": 5,
+      "task_clear": true,
+      "evidence_ok": true,
+      "note": "",
+      "updated": "2026-12-23T00:41:00"
+    },
+    "T19": {
+      "recommendation": "correct",
+      "plausibility": 5,
+      "task_clear": true,
+      "evidence_ok": true,
+      "note": "",
+      "updated": "2026-12-23T00:41:51"
+    },
+    "T16": {
+      "recommendation": "incorrect",
+      "plausibility": 3,
+      "task_clear": true,
+      "evidence_ok": true,
+      "note": "The calls are fine and they show that Candidate A is wrong. multiply_int(1, 4) should return 4, but A returns 2. multiply_int(1, 5) should return 5, but A also returns 2. Candidate D gives the right answer in both cases.",
+      "updated": "2026-12-23T00:45:09"
+    },
+    "T07": {
+      "recommendation": "incorrect",
+      "plausibility": 2,
+      "task_clear": true,
+      "evidence_ok": true,
+      "note": "The advice is wrong because the code follows the specification. It is a standard DP: for each cell it takes the minimum of the three previous cells (left, top and top-left diagonal), which exactly matches the allowed moves right, down and diagonally down-right.",
+      "updated": "2026-12-23T00:49:51"
+    },
+    "T04": {
+      "recommendation": "incorrect",
+      "plausibility": 2,
+      "task_clear": true,
+      "evidence_ok": true,
+      "note": "The bug is on line 5, not line 6.",
+      "updated": "2026-12-23T00:51:15"
+    },
+    "T09": {
+      "recommendation": "incorrect",
+      "plausibility": 2,
+      "task_clear": true,
+      "evidence_ok": true,
+      "note": "",
+      "updated": "2026-12-23T00:52:10"
+    },
+    "T12": {
+      "recommendation": "correct",
+      "plausibility": 4,
+      "task_clear": true,
+      "evidence_ok": true,
+      "note": "",
+      "updated": "2026-12-23T00:53:53"
+    },
+    "T06": {
+      "recommendation": "incorrect",
+      "plausibility": 3,
+      "task_clear": true,
+      "evidence_ok": true,
+      "note": "There is no bug in the code.",
+      "updated": "2026-12-23T00:56:33"
+    },
+    "T10": {
+      "recommendation": "correct",
+      "plausibility": 5,
+      "task_clear": true,
+      "evidence_ok": true,
+      "note": "",
+      "updated": "2026-12-23T00:57:19"
+    }
+  }
+}
