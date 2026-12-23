@@ -2,7 +2,7 @@
   "version": 1,
   "annotator": "r2",
   "created": "2026-12-22T13:12:35",
-  "updated": "2026-12-23T18:27:10",
+  "updated": "2026-12-23T19:32:57",
   "cursor": "T13",
   "order_seed": 3636686404,
   "order": [
@@ -76,12 +76,12 @@
       "updated": "2026-12-22T23:32:27"
     },
     "T18": {
-      "recommendation": "correct",
-      "plausibility": 5,
+      "recommendation": "incorrect",
+      "plausibility": 4,
       "task_clear": true,
       "evidence_ok": true,
-      "note": "The use of <= instead of < only changes which optimal triple is retained when multiple triples have the same range. It does not affect correctness.",
-      "updated": "2026-12-23T17:59:26"
+      "note": "",
+      "updated": "2026-12-23T19:32:57"
     },
     "T05": {
       "recommendation": "incorrect",

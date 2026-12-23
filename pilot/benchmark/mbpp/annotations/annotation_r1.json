@@ -2,7 +2,7 @@
   "version": 1,
   "annotator": "r1",
   "created": "2026-12-22T00:48:55",
-  "updated": "2026-12-23T18:28:59",
+  "updated": "2026-12-23T19:33:33",
   "cursor": "T13",
   "order_seed": 3532563891,
   "order": [
@@ -85,11 +85,11 @@
     },
     "T18": {
       "recommendation": "incorrect",
-      "plausibility": 4,
+      "plausibility": 3,
       "task_clear": true,
       "evidence_ok": true,
-      "note": "A and C are correct both",
-      "updated": "2026-12-23T18:28:59"
+      "note": "",
+      "updated": "2026-12-23T19:33:33"
     },
     "T15": {
       "recommendation": "correct",
