@@ -30,6 +30,10 @@ References extracted from the papers in `summaries/`.
 | LLMSearchDecide | Tankelevitch et al. — metacognitive demands and opportunities of generative AI (CHI 2024) | check repo, then fetch — §2.5 neighbor |
 | LLMSearchDecide | Liu, Zhang, Liang — evaluating verifiability in generative search engines (arXiv:2304.09848) | fetch — pairs with Fok2023Verifiability |
 | LLMSearchDecide | Passi & Vorvoreanu — overreliance on AI literature review (MSR 2022) | check — likely covers §2.2 consensus |
+| CFFPartialInfo | Bunt, Lount, Lauzon 2012 IUI «Are explanations always important?» (doi:10.1145/2166966.2166996) | fetch — HIGH for §2.3: deployed-systems evidence that explanation value depends on cost |
+| CFFPartialInfo | Salimzadeh, He, Gadiraju 2023 UMAP «A Missing Piece in the Puzzle: Considering the Role of Task Complexity in Human-AI Decision Making» (doi:10.1145/3565472.3592959) | fetch — HIGH: difficulty moderates reliance, backbone of the stratify-by-difficulty argument |
+| CFFPartialInfo | Lai et al. 2023 CSCW «Selective Explanations» (doi:10.1145/3610206) | check — sibling of partial explanations (which parts to show) |
+| CFFPartialInfo | Danry et al. 2023 CHI «Don't Just Tell Me, Ask Me» (doi:10.1145/3544548.3580672) | check — question-framed explanations as cognitive forcing |
 
 Vasconcelos, Bansal, Fourney, Liao, Vaughan — «Explanations can reduce overreliance on AI systems during decision-making» (Proc. ACM HCI 7 CSCW 2023) — fetch — HIGH for §2.2/§2.3; distinct from Buçinca et al., which is already in the repo.
 SPADE (Shankar et al. 2024, arXiv:2401.03038) — check then fetch — offline baseline in WhoValidates, programmatic validator synthesis.

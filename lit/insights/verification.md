@@ -112,3 +112,5 @@ the thesis text yet. Each Chapter 2 claim that is merged into `thesis-v2/chapter
 must get its own row here first, naming the insight file and section that carries it.
 The draft paragraphs at the end of each insight file are the merge candidates; the
 `work/` drafts remain Lidia's to rewrite.
+| V34 | CFFPartialInfo | references.bib | CrossRef DOI 10.1145/3710946 — de Jong/Paananen/Tag/van Berkel, PACM HCI 9(2) 2025, pp. 1-30, Article CSCW048, published 2025-05-02 — matches summary header; OpenAlex cited_by_count 84 recorded | match | 2026-12-23 | — | — |
+| S41 | CFFPartialInfo | summary check | check_numbers: 37 numbers 0 to fix (one «15%/45%» citation fixed to p.19 first); 4/4 quotes verbatim via dehyphenation (curly apostrophes normalised); page bisect in ad-hoc checker biased +1, pages re-confirmed against PDF running headers (abstract/§3.2 probes) | 2026-12-23 | — | — |
