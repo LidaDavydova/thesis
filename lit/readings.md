@@ -21,7 +21,7 @@ Everything the thesis argument rests on. Full summary, quotes, limitations, snow
 
 | Key | Title | Section | Why it is Tier 1 |
 |-----|-------|---------|------------------|
-| Schemmer2023Knowing | Knowing About Knowing: An Illusion of Human Competence Can Hinder Appropriate Reliance on AI Systems (CHI 2023, ~223 cites, 10.1145/3544548.3581025) | 2.2, 2.5 | Metacognitive failure as the reason people over-rely — direct foundation for gating verification on user confidence |
+| He2023Knowing | Knowing About Knowing: An Illusion of Human Competence Can Hinder Appropriate Reliance on AI Systems (CHI 2023, ~223 cites, 10.1145/3544548.3581025) | 2.2, 2.5 | Metacognitive failure as the reason people over-rely — direct foundation for gating verification on user confidence |
 | AsConfidenceAligns | As Confidence Aligns: The Effect of AI Confidence on Human Self-confidence (CHI 2025, ~97 cites, 10.1145/3706598.3713336) | 2.5 | How displayed AI confidence moves human confidence — confounder and design input for a confidence-gated policy |
 | LLMSearchDecide | Effects of LLM-based Search on Decision Making: Speed, Accuracy, and Overreliance (CHI 2025, ~101 cites, 10.1145/3706598.3714082) | 2.2, 2.4 | Speed–accuracy–overreliance trade-off measured with an LLM in the loop — closest measured cousin of RQ1/RQ2 |
 | CFFPartialInfo | Cognitive Forcing for Better Decision-Making: Reducing Overreliance on AI Systems Through Partial Information (PACMHCI 2025, ~76 cites, 10.1145/3710946) | 2.3.2 | Post-Buçinca cognitive forcing with partial information — the intervention class the static arm resembles |

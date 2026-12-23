@@ -45,7 +45,7 @@ Reliance on AI Assistance, IUI 2026, DOI 10.1145/3742413.3789136); старый 
    февраль 2027 — основной эксперимент.
 
 5. Скачивание платных PDF браузером, когда open-access падает (обычно ACM/CHI):
-   Schemmer2023Knowing, AsConfidenceAligns, LLMSearchDecide, CFFPartialInfo,
+   He2023Knowing, AsConfidenceAligns, LLMSearchDecide, CFFPartialInfo,
    WhoValidates, TrustCodeTools, StudentAgency, MetacogProgEd, ApproRelianceReview,
    AutomationBiasReview, TrustMeasureReview, OverrelianceStudentsReview (B1–B12).
    Агент сначала сам пробует open access и записывает недостающие в lit/download.md.
@@ -79,7 +79,7 @@ B. Лит-обзор (конвейер lit-review, SKILL.md обязателен
       PDF ещё не в lit/pdfs/ — скачать, convert_pdf.py, саммари с page numbers,
       check_numbers.py, BibTeX через CrossRef, обновить lit/status.md и lit/download.md.
    2. Бэклог B1–B12 из lit/status.md целиком (pdf → converted → summary → BibTeX).
-      Порядок: B1 Schemmer2023Knowing, B2 AsConfidenceAligns, B3 LLMSearchDecide,
+      Порядок: B1 He2023Knowing, B2 AsConfidenceAligns, B3 LLMSearchDecide,
       B8 WhoValidates, B4 CFFPartialInfo, B5–B7, B9–B12.
    3. Suresh2021 (саммирован, не цитируется) — предложить Лидии 2 конкретных места
       применения; Kazemitabaar2023 и Prather2024 — snowball для §2.7.

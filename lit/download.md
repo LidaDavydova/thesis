@@ -24,7 +24,7 @@ Elsevier need a real browser. Fetch each in a browser and drop the file into
 | Author | Year | Title | URL |
 |--------|------|-------|-----|
 | Fok, Weld | 2023 | In Search of Verifiability: Explanations Rarely Enable Complementary Performance in AI-Advised Decision Making | https://arxiv.org/abs/2305.07722 (v4, agent, 2026-12-23) |
-| He, Kuiper, Gadiraju (`Schemmer2023Knowing`) | 2023 | Knowing About Knowing: An Illusion of Human Competence Can Hinder Appropriate Reliance on AI Systems | https://arxiv.org/abs/2301.11333 (agent, 2026-12-23). Key misnomer: the paper is by He et al., not Schemmer; rename pending owner decision |
+| He, Kuiper, Gadiraju (`He2023Knowing`) | 2023 | Knowing About Knowing: An Illusion of Human Competence Can Hinder Appropriate Reliance on AI Systems | https://arxiv.org/abs/2301.11333 (agent, 2026-12-23). Key renamed from `Schemmer2023Knowing` on 2026-12-23 by owner decision: the paper is by He et al., not Schemmer; the repo keeps two different real Schemmer papers (`Schemmer2022`, `Schemmer2023Appropriate`) |
 | Li et al. (`AsConfidenceAligns`) | 2025 | As Confidence Aligns: Exploring the Effect of AI Confidence on Human Self-confidence | https://arxiv.org/abs/2501.12868 (postprint, agent, 2026-12-23) |
 | Shankar et al. (`WhoValidates`) | 2024 | Who Validates the Validators? Aligning LLM-Assisted Evaluation of LLM Outputs with Human Preferences | https://arxiv.org/abs/2404.12272 (agent, 2026-12-23) |
 | Wang et al. (`TrustCodeTools`) | 2024 | Investigating and Designing for Trust in AI-powered Code Generation Tools | https://arxiv.org/abs/2305.11248 (agent, 2026-12-23) |
