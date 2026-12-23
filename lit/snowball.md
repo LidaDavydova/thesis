@@ -31,6 +31,12 @@ References extracted from the papers in `summaries/`.
 | LLMSearchDecide | Liu, Zhang, Liang — evaluating verifiability in generative search engines (arXiv:2304.09848) | fetch — pairs with Fok2023Verifiability |
 | LLMSearchDecide | Passi & Vorvoreanu — overreliance on AI literature review (MSR 2022) | check — likely covers §2.2 consensus |
 
+Vasconcelos, Bansal, Fourney, Liao, Vaughan — «Explanations can reduce overreliance on AI systems during decision-making» (Proc. ACM HCI 7 CSCW 2023) — fetch — HIGH for §2.2/§2.3; distinct from Buçinca et al., which is already in the repo.
+SPADE (Shankar et al. 2024, arXiv:2401.03038) — check then fetch — offline baseline in WhoValidates, programmatic validator synthesis.
+AutoCalibrate / «Calibrating LLM-based evaluator» (Liu et al. 2023, arXiv:2309.13308) — check then fetch — settled-criteria contrast at the core of §8.1.
+GradeScope (Singh et al. 2017, ACM L@S) — check then fetch — rubric-in-flux echo, education link for §2.7.
+Wang et al. «Large Language Models are not Fair Evaluators» (arXiv:2305.17926) — check — self-validation bias, §2.4 support.
+
 ## Forward
 
 Found through Semantic Scholar or Google Scholar "cited by" on core papers.

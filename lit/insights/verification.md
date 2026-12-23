@@ -43,6 +43,7 @@ in a summary. Check deterministically first: grep the converted text, resolve th
 | V30 | Bib entry authors/title/year match the record | He2023Knowing | CrossRef DOI 10.1145/3544548.3581025 | match | CrossRef | none — CrossRef cites 110, OpenAlex 247; summary header names both |
 | V31 | Bib entry authors/title/year match the record | AsConfidenceAligns | CrossRef DOI 10.1145/3706598.3713336 | match | CrossRef | none — published version cited, arXiv 2501.12868 kept in eprint |
 | V32 | bib: LLMSearchDecide vs CrossRef 10.1145/3706598.3714082 | match (title, 4 authors, CHI 2025 proceedings, ACM, pp. 1-15) | references.bib | keep |
+| V33 | WhoValidates | references.bib | CrossRef DOI 10.1145/3654777.3676450 — UIST 2024 proceedings-article,  Shankar/Zamfirescu-Pereira/Hartmann/Parameswaran/Arawjo, 2024-10-11, pages 1-14 — matches summary and status.md; arXiv 2404.12272 verified 2024-04-18 (export.arxiv.org), kept as read-version note | match | 2026-12-23 | — |
 
 ## Conversion provenance
 
@@ -101,6 +102,7 @@ order — quote from neighbouring converted pages, not from patched ones, where 
 | S37 | He2023Knowing full summary (all numbers, quotes, page cites) | He2023Knowing | check_numbers.py vs converted + quote grep after dehyphenation | 42 numbers 0 to fix; 3/3 quotes verbatim | summaries/He2023Knowing.md | none |
 | S38 | AsConfidenceAligns full summary (all numbers, quotes, page cites) | AsConfidenceAligns | check_numbers.py vs converted + quote grep after dehyphenation | 33 numbers 0 to fix; 3/3 quotes verbatim | summaries/AsConfidenceAligns.md | none; "~75%" rounding replaced by raw counts, task curation numbers recited to p.6 |
 | S39 | LLMSearchDecide summary: 57 numbers, 1 flag | kept with reason: "§2.4" in relevance table is a thesis section number, not a paper value; wrong quote (paraphrase) replaced by verbatim p. 8 quote | summaries/LLMSearchDecide.md | done |
+| S40 | WhoValidates | summary check | check_numbers: 18 numbers, 3 to fix — all three are thesis section numbers (§2.4 twice, §2.7 once) misread as paper values, kept with reason per S39 precedent; quotes 4/4 verbatim via marker-stripped dehyphenation (converter hyphen-space splits handled), P7 quote uses the paper's curly apostrophes, alignment-scores quote page corrected to p.9 | 2026-12-23 | — | — |
 
 ## Insight claims
 
