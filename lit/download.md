@@ -2,21 +2,33 @@
 
 Missing PDFs, highest priority first. Fetch from the top down.
 
-Every paper cited in `thesis-v2/chapter2.tex` has a PDF in `lit/pdfs/`. The three
-publisher-paid ones below were downloaded by Lidia in a browser on 2026-12-11 after automated
-open-access download failed. The one new acquisition below is not cited yet: it was found
-while reading the reference lists of `Zhang2024Verify` and `Vasconcelos2022` and is the
-primary source for the §2.4 claim that verification, not explanation, is what makes advice
-usable.
+Every paper cited in `thesis-v2/chapter2.tex` still has a PDF in `lit/pdfs/`.
+The seven papers below are backlog items B3, B4, B5, B6, B10, B11, B12 of
+`lit/status.md`. OpenAlex and Unpaywall mark all seven as open access, but every
+fetch from this machine returns the publisher bot-wall page — ACM, Springer and
+Elsevier need a real browser. Fetch each in a browser and drop the file into
+`lit/pdfs/<Key>.pdf` with the key from `lit/status.md`.
 
-| Author | Year | Title | URL |
-|--------|------|-------|-----|
-| Fok, Weld | 2023 | In Search of Verifiability: Explanations Rarely Enable Complementary Performance in AI-Advised Decision Making (v4, 2024-02-01) | https://arxiv.org/abs/2305.07722 (arXiv, working paper; DOI 10.48550/arXiv.2305.07722) |
+| Key | Title | URL |
+|-----|-------|-----|
+| `LLMSearchDecide` | Effects of LLM-based Search on Decision Making (CHI 2025) | https://dl.acm.org/doi/10.1145/3706598.3714082 |
+| `CFFPartialInfo` | Cognitive Forcing for Better Decision-Making: Reducing Overreliance on AI Systems Through Partial Information (PACMHCI 2025) | https://dl.acm.org/doi/10.1145/3710946 |
+| `ApproRelianceReview` | Do People Appropriately Rely on AI-Advice? (CHI 2026) | https://dl.acm.org/doi/10.1145/3772318.3791467 |
+| `AutomationBiasReview` | Exploring Automation Bias in Human-AI Collaboration (AI & Society 2025) | https://link.springer.com/article/10.1007/s00146-025-02422-7 |
+| `OverrelianceStudentsReview` | The Effects of Over-Reliance on AI Dialogue Systems on Students' Cognitive Abilities (Smart Learning Environments 2024) | https://slejournal.springeropen.com/articles/10.1186/s40561-024-00316-7 |
+| `StudentAgency` | Impact of AI Assistance on Student Agency (Computers & Education 2023) | https://doi.org/10.1016/j.compedu.2023.104967 |
+| `MetacogProgEd` | Metacognition and Self-Regulation in Programming Education (TOCE 2022) | https://dl.acm.org/doi/10.1145/3487050 |
 
 ## Got it
 
 | Author | Year | Title | URL |
 |--------|------|-------|-----|
+| Fok, Weld | 2023 | In Search of Verifiability: Explanations Rarely Enable Complementary Performance in AI-Advised Decision Making | https://arxiv.org/abs/2305.07722 (v4, agent, 2026-12-23) |
+| He, Kuiper, Gadiraju (`Schemmer2023Knowing`) | 2023 | Knowing About Knowing: An Illusion of Human Competence Can Hinder Appropriate Reliance on AI Systems | https://arxiv.org/abs/2301.11333 (agent, 2026-12-23). Key misnomer: the paper is by He et al., not Schemmer; rename pending owner decision |
+| Li et al. (`AsConfidenceAligns`) | 2025 | As Confidence Aligns: Exploring the Effect of AI Confidence on Human Self-confidence | https://arxiv.org/abs/2501.12868 (postprint, agent, 2026-12-23) |
+| Shankar et al. (`WhoValidates`) | 2024 | Who Validates the Validators? Aligning LLM-Assisted Evaluation of LLM Outputs with Human Preferences | https://arxiv.org/abs/2404.12272 (agent, 2026-12-23) |
+| Wang et al. (`TrustCodeTools`) | 2024 | Investigating and Designing for Trust in AI-powered Code Generation Tools | https://arxiv.org/abs/2305.11248 (agent, 2026-12-23) |
+| Chapman et al. (`TrustMeasureReview`) | 2021 | Measurement of Trust in Automation: A Narrative Review and Reference Guide | https://doi.org/10.3389/fpsyg.2021.604977 (publisher PDF, agent, 2026-12-23) |
 | Bansal et al. | 2021 | Does the Whole Exceed its Parts? The Effect of AI Explanations on Complementary Team Performance | https://doi.org/10.1145/3411764.3445717 (browser, 2026-12-11) |
 | Ciancarini et al. | 2027 | Who is in charge? Coordination and governance in agentic software engineering | https://doi.org/10.1016/j.jlamp.2026.101192 (browser, 2026-12-11) |
 | Moore, Healy | 2008 | The Trouble with Overconfidence | https://doi.org/10.1037/0033-295X.115.2.502 (browser, 2026-12-11; APA version) |
