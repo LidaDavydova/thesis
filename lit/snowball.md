@@ -59,6 +59,12 @@ Wang et al. «Large Language Models are not Fair Evaluators» (arXiv:2305.17926)
 | Yang et al. 2017 *HRI* user experience and transparency effects on trust | check — «area under the trust curve» dynamic-measurement cite |
 | Kohn et al. 2020 survey of trust measurement practice (31% custom scales) | check — the fragmentation statistic source for §2.2 |
 
+| Barke et al. 2022 «Grounded Copilot» interaction modes (arXiv:2206.15000, doi:10.1145/3520312.3534864? verify — actually FSE? check) | fetch — HIGH §2.6: exploration-vs-verification modes of Copilot use |
+| Mozannar et al. 2023 «Reading Between the Lines» user costs in AI-assisted programming (arXiv:2210.14306) | fetch — HIGH §2.3: models verification/interaction COSTS quantitatively |
+| Liao & Sundar 2022 FAccT trust affordances communication perspective (doi:10.1145/3531146.3533182) | fetch — origin of the trust-affordance term used in §2.6 |
+| Perry et al. 2022 «Do Users Write More Insecure Code with AI Assistants?» (doi:10.48550/arXiv.2211.03622) | check — §2.6 outcome evidence, already cited inside Denny2024 notes |
+| Vereschak et al. 2021 trust-measurement survey (doi:10.1145/3476068) | check — sibling of TrustMeasureReview for §2.2 measure taxonomy |
+
 ## Forward
 
 Found through Semantic Scholar or Google Scholar "cited by" on core papers.

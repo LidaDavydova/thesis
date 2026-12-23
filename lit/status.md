@@ -65,7 +65,7 @@ papers feed the argument spine, 2.7 the education section.
 | B6 | `AutomationBiasReview` | Exploring Automation Bias in Human-AI Collaboration: A Review and Implications for Explainable AI (AI & Society 2025) | 2.2 | yes | yes | yes | yes |
 | B7 | `TrustMeasureReview` | Measurement of Trust in Automation: A Narrative Review and Reference Guide (Frontiers in Psychology 2021) | 2.2 | yes | yes | yes | yes |
 | B8 | `WhoValidates` | Who Validates the Validators? Aligning LLM-Assisted Evaluation of LLM Outputs with Human Preferences (UIST 2024) | 2.4 | yes | yes | yes | yes |
-| B9 | `TrustCodeTools` | Investigating and Designing for Trust in AI-Powered Code Generation Tools (FAccT 2024) | 2.6, 2.7 | yes | no | no | no |
+| B9 | `TrustCodeTools` | Investigating and Designing for Trust in AI-Powered Code Generation Tools (FAccT 2024) | 2.6, 2.7 | yes | yes | yes | yes |
 | B10 | `OverrelianceStudentsReview` | The Effects of Over-Reliance on AI Dialogue Systems on Students' Cognitive Abilities: A Systematic Review (Smart Learning Environments 2024) | 2.7 | yes | no | no | no |
 | B11 | `StudentAgency` | Impact of AI Assistance on Student Agency (Computers & Education 2023) | 2.7 | yes | no | no | no |
 | B12 | `MetacogProgEd` | Metacognition and Self-Regulation in Programming Education: Theories and Exemplars of Use (TOCE 2022) | 2.7 | yes | no | no | no |
