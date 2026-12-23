@@ -41,6 +41,12 @@ AutoCalibrate / «Calibrating LLM-based evaluator» (Liu et al. 2023, arXiv:2309
 GradeScope (Singh et al. 2017, ACM L@S) — check then fetch — rubric-in-flux echo, education link for §2.7.
 Wang et al. «Large Language Models are not Fair Evaluators» (arXiv:2305.17926) — check — self-validation bias, §2.4 support.
 
+| ApproRelianceReview | Kim et al. 2024 FAccT «I'm Not Sure, But...» LLM uncertainty expression (doi:10.1145/3630106.3658941) | fetch — HIGH §2.4: verbalised LLM uncertainty → reliance, the only LLM study in their corpus |
+| ApproRelianceReview | Eckhardt et al. 2025 ACM Comput. Surv. 58(6) survey of AI reliance | check — sibling review for §2.2 definitions |
+| ApproRelianceReview | Cabitza et al. 2023 CHI «AI Shall Have No Dominion» (doi:10.1145/3544548.3581095) | fetch — technology dominance, white-box paradox source (§2.3) |
+| ApproRelianceReview | Springer & Whittaker 2019 IUI progressive disclosure (doi:10.1145/3301275.3302322) | fetch — layered-disclosure design precedent for the evidence panel |
+| ApproRelianceReview | Schoeffer 2025 JAIR appropriateness-of-reliance framework (doi:10.1613/jair.1.15873) | check — formal metrics of appropriateness |
+
 ## Forward
 
 Found through Semantic Scholar or Google Scholar "cited by" on core papers.
