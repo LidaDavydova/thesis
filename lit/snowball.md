@@ -65,6 +65,12 @@ Wang et al. «Large Language Models are not Fair Evaluators» (arXiv:2305.17926)
 | Perry et al. 2022 «Do Users Write More Insecure Code with AI Assistants?» (doi:10.48550/arXiv.2211.03622) | check — §2.6 outcome evidence, already cited inside Denny2024 notes |
 | Vereschak et al. 2021 trust-measurement survey (doi:10.1145/3476068) | check — sibling of TrustMeasureReview for §2.2 measure taxonomy |
 
+| Ahmad et al. 2023 *Humanities & Social Sciences Communications* 10:1817 AI use, laziness, decision-making (doi:10.1057/s41599-023-01787-8) | fetch — HIGH: the 285-student 68.9%/27.7% harm stats behind §2.7 |
+| Malik et al. 2023 *IJER Open* 5:100296 student perceptions of ChatGPT harms (doi:10.1016/j.ijedro.2023.100296) | fetch — HIGH: the 75/73/70/69/40% prevalence numbers for §2.7 |
+| Li & Little 2023 *J. Am. Coll. Radiology* 20(11):1126-1130 appropriate reliance in radiology education (doi:10.1016/j.jacr.2023.04.019) | fetch — HIGH: appropriate reliance measured in an education setting, novice-vulnerability warrant |
+| Khalil & Er 2023 arXiv:2302.04335 «Will ChatGPT get you caught?» plagiarism detection | check — <15% Turnitin detection original |
+| Kim et al. 2023 arXiv:2304.02625 explainable AI writing-assistant feedback for non-native writers | check — oversimplified-explanations-increase-reliance original |
+
 ## Forward
 
 Found through Semantic Scholar or Google Scholar "cited by" on core papers.
