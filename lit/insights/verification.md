@@ -40,6 +40,7 @@ in a summary. Check deterministically first: grep the converted text, resolve th
 | V27 | Bib entry authors/title/year match the record | Prather2024 | CrossRef DOI 10.1145/3632620.3671116 | match | CrossRef | none |
 | V28 | Bib entry authors/title/year match the record | Suresh2021 | CrossRef DOI 10.1145/3465416.3483305 | match | CrossRef | none |
 | V29 | MBPP task set comes from this paper | Austin2021MBPP | arXiv abs page 2108.07732 | match | arXiv | no DOI (arXiv-only); cited in ch3 |
+| V30 | Bib entry authors/title/year match the record | He2023Knowing | CrossRef DOI 10.1145/3544548.3581025 | match | CrossRef | none — CrossRef cites 110, OpenAlex 247; summary header names both |
 
 ## Conversion provenance
 
@@ -94,6 +95,8 @@ order — quote from neighbouring converted pages, not from patched ones, where 
 | S30 | Schemmer2022 quote "may be interpreted as a form of manipulating people to blindly accept AI advice" (p. 9) | Schemmer2022 | grep of converted text under `<!-- page 9 -->` | mismatch → corrected | summaries/Schemmer2022.md | paraphrase inside quotes; paper reads "can be understood as a form of manipulating people to blindly accept AI advice" — now verbatim |
 | S31 | Srinivasan quote "Extreme levels of trust can act as a cognitive bias, leading to inappropriate reliance on the AI" (p. 7) | SrinivasanAdjustForTrust | grep of converted p. 6 | mismatch → corrected | summaries/SrinivasanAdjustForTrust.md | paraphrase inside quotes and wrong page; now verbatim "extreme values of user trust act as a cognitive bias for users in subsequent human-AI interactions, resulting in higher inappropriate reliance" (p. 6) |
 | S32 | Srinivasan quote "It remains to be seen if all inappropriate reliance is equally bad." (p. 12) | SrinivasanAdjustForTrust | grep of converted p. 12 | mismatch → corrected | summaries/SrinivasanAdjustForTrust.md | paper's wording is the section-heading question "Is all inappropriate reliance equally bad?" — quoted verbatim |
+
+| S37 | He2023Knowing full summary (all numbers, quotes, page cites) | He2023Knowing | check_numbers.py vs converted + quote grep after dehyphenation | 42 numbers 0 to fix; 3/3 quotes verbatim | summaries/He2023Knowing.md | none |
 
 ## Insight claims
 
