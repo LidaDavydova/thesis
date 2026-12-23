@@ -2,8 +2,8 @@
   "version": 1,
   "annotator": "r1",
   "created": "2026-12-22T00:48:55",
-  "updated": "2026-12-23T00:57:19",
-  "cursor": "T10",
+  "updated": "2026-12-23T12:42:42",
+  "cursor": "T13",
   "order_seed": 3532563891,
   "order": [
     "T05",
@@ -72,8 +72,8 @@
       "plausibility": 1,
       "task_clear": true,
       "evidence_ok": true,
-      "note": "The task says integers must come first, then strings. Candidate A puts strings first, so it is wrong. Candidate B puts integers first, so it is",
-      "updated": "2026-12-23T00:33:07"
+      "note": "",
+      "updated": "2026-12-23T12:42:42"
     },
     "T03": {
       "recommendation": "correct",
@@ -87,9 +87,9 @@
       "recommendation": "incorrect",
       "plausibility": 1,
       "task_clear": true,
-      "evidence_ok": false,
-      "note": "Candidate A finds the last x, not the first. Candidate C is correct. B returns the wrong variable (mid instead of res), and D never saves the answer, so they are wrong too.In Test 1 the array [1, 2, 3, 4, 5, 6, 6] has 7 elements, but n = 6. The task says n is the length of the array, so this test does not match the task.",
-      "updated": "2026-12-23T00:36:00"
+      "evidence_ok": true,
+      "note": "",
+      "updated": "2026-12-23T12:41:22"
     },
     "T15": {
       "recommendation": "correct",
