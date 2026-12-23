@@ -62,7 +62,7 @@ papers feed the argument spine, 2.7 the education section.
 | B3 | `LLMSearchDecide` | Effects of LLM-based Search on Decision Making: Speed, Accuracy, and Overreliance (CHI 2025) | 2.2, 2.4 | yes | yes | yes | yes |
 | B4 | `CFFPartialInfo` | Cognitive Forcing for Better Decision-Making: Reducing Overreliance on AI Systems Through Partial Explanations (PACMHCI 2025) | 2.3 | yes | yes | yes | yes |
 | B5 | `ApproRelianceReview` | Do People Appropriately Rely on AI-Advice? An Analytical Review of HCI Research on Human-AI Decision-Making (CHI 2026) | 2.1, 2.2 | yes | yes | yes | yes |
-| B6 | `AutomationBiasReview` | Exploring Automation Bias in Human-AI Collaboration: A Review and Implications for Explainable AI (AI & Society 2025) | 2.2 | yes | no | no | no |
+| B6 | `AutomationBiasReview` | Exploring Automation Bias in Human-AI Collaboration: A Review and Implications for Explainable AI (AI & Society 2025) | 2.2 | yes | yes | yes | yes |
 | B7 | `TrustMeasureReview` | Measurement of Trust in Automation: A Narrative Review and Reference Guide (Frontiers in Psychology 2021) | 2.2 | yes | no | no | no |
 | B8 | `WhoValidates` | Who Validates the Validators? Aligning LLM-Assisted Evaluation of LLM Outputs with Human Preferences (UIST 2024) | 2.4 | yes | yes | yes | yes |
 | B9 | `TrustCodeTools` | Investigating and Designing for Trust in AI-Powered Code Generation Tools (FAccT 2024) | 2.6, 2.7 | yes | no | no | no |

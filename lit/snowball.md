@@ -47,6 +47,12 @@ Wang et al. «Large Language Models are not Fair Evaluators» (arXiv:2305.17926)
 | ApproRelianceReview | Springer & Whittaker 2019 IUI progressive disclosure (doi:10.1145/3301275.3302322) | fetch — layered-disclosure design precedent for the evidence panel |
 | ApproRelianceReview | Schoeffer 2025 JAIR appropriateness-of-reliance framework (doi:10.1613/jair.1.15873) | check — formal metrics of appropriateness |
 
+| Kupfer et al. 2023 *Frontiers in Psychology* verification intensity (doi:10.3389/fpsyg.2023.1118723) | fetch — HIGH: the verification-effort-as-lever experiment behind §2.3 |
+| Horowitz & Kahn 2024 *Int. Studies Quarterly* AI literacy and reliance (check exact vol.) | fetch — HIGH: moderate-literacy overreliance band, §2.2 caution on user training |
+| Cabitza et al. 2024 *Artificial Intelligence in Medicine* pro-hoc systems (AIM 150:102819) | fetch — HIGH: supportive+contradictory cases = evidence-panel precedent |
+| Lyell & Coiera 2017 *JAMIA* automation bias and information retrieval design (doi:10.1093/jamia/ocw105) | check — verification-complexity-of-interface origin for §2.3 |
+| Steyvers & Kumar 2024 *JAIR* human-AI decision making: three challenges (doi:10.1613/jair.1.17023 — verify) | check — framing cite for §2.2 |
+
 ## Forward
 
 Found through Semantic Scholar or Google Scholar "cited by" on core papers.
