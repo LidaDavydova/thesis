@@ -83,6 +83,11 @@ Run it from the repository root:
 bash replication/package.sh          # -> replication/replication-<git-describe>.tar.gz
 ```
 
+The script stages annotator state inside the package only: current files
+`annotation_r1.json` / `annotation_r2.json` are renamed to the role ids
+`annotator_1.json` / `annotator_2.json`, and the interim passes under
+`annotations/archive/` are excluded. Repository files are not touched.
+
 The final deposit goes to Zenodo (versioned DOI) at manuscript submission;
 the repository tag it mirrors is recorded in `DEPOSIT.md`, written at freeze.
 
@@ -91,6 +96,8 @@ the repository tag it mirrors is recorded in `DEPOSIT.md`, written at freeze.
 - [ ] pilot exports: anonymised trial CSVs + codebook after the pilot;
 - [ ] calibration report regenerated from pilot data (`pilot/analysis`);
 - [ ] consent language covering publication of de-identified exports;
+- [ ] annotator consent to publishing `annotator_1/2.json` (the packaged
+      blind task ratings; no participant data, names already absent);
 - [ ] MBPP licence note: record the upstream terms and attribution here
       (the `mbpp.jsonl` copy in this repository carries no licence file);
 - [ ] `DEPOSIT.md` with the Zenodo DOI, deposition date and source tag.

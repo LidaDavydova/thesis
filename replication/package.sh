@@ -34,9 +34,18 @@ find "$PKG" \
      -o -name '__pycache__' -o -name '*.env*' -o -name '.venv' \) \
   -prune -exec rm -rf {} +
 
-# Annotator state ships only under role ids; refuse if names leaked into it.
-if [ -d "$PKG/pilot/benchmark/mbpp/annotations" ] \
-   && ls "$PKG/pilot/benchmark/mbpp/annotations" | grep -vqE '^(annotator_[12]|[0-9].*)\.json$'; then
+# Annotator state ships only under role ids; stage renames, drop passes.
+ANN="$PKG/pilot/benchmark/mbpp/annotations"
+if [ -d "$ANN" ]; then
+  rm -rf "$ANN/archive"
+  for pair in "annotation_r1.json:annotator_1.json" \
+              "annotation_r2.json:annotator_2.json"; do
+    src="${pair%%:*}"; dst="${pair##*:}"
+    [ -e "$ANN/$src" ] && mv "$ANN/$src" "$ANN/$dst"
+  done
+fi
+if [ -d "$ANN" ] \
+   && ls "$ANN" | grep -vqE '^(annotator_[12]|[0-9].*)\.json$'; then
   echo "annotator state file names are not role ids; anonymise before packaging" >&2
   ls "$PKG/pilot/benchmark/mbpp/annotations" >&2
   exit 1
