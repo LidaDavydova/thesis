@@ -75,10 +75,14 @@ appended to the advice, token-level uncertainty highlighting, and an implicit
 answer that withheld the recommendation and required participants to derive it.
 All three reduced over-reliance, but only the disclaimer significantly improved
 appropriate reliance, and only on the LSAT task; in numerical estimation no
-intervention did, and participants became more confident after incorrect
-reliance decisions in some contexts. These studies establish that over- and
-under-reliance are persistent, not incidental, and that adding information
-does not by itself produce calibration.
+intervention did. Participants also became \emph{more} confident on trials where
+their reliance was wrong than on trials where it was appropriate, so the felt
+state does not police the behaviour \cite{Bo2025}. These studies establish that
+over- and under-reliance are persistent, not incidental, and that adding
+information does not by itself produce calibration. The point connects to the
+classic automation frame: trust influences reliance on automation, but it does
+not determine it \cite{LeeSee2004}, which is why reliance, an observable
+behaviour, rather than trust, an attitude, is the object of the present design.
 
 A second body of work concerns the relation between confidence and
 correctness. Kruger and Dunning \cite{KrugerDunning1999} reported that less
@@ -159,15 +163,22 @@ explanations supported complementary human--AI performance. Their account
 centres on whether an explanation displaces or scaffolds the user's existing
 intuition about the outcome: feature-based displays disrupted it, whereas
 example-based displays preserved it and supplied independent signals of AI
-unreliability. Zhang et al. \cite{Zhang2024Verify} sharpened this point by
+unreliability. Their account of the failure is one of verification cost: current
+explanation techniques are ``too effortful to verify, thus discouraging
+cognitive engagement'' \cite{Chen2023}. Zhang et al. \cite{Zhang2024Verify}
+sharpened this point by
 manipulating decision difficulty directly. Feature-based explanations reduced
 over-reliance for easy decisions but not for hard ones, and for the hardest
-decisions they could increase it.
+decisions they could increase it: the supply of plausible inner workings nudged
+participants toward agreement, often without awareness.
 Their title states the underlying constraint: users can only verify when they
 already know the answer. Bansal et al. \cite{Bansal2021} reached a compatible
 conclusion from the perspective of team performance: explanations increased the
 chance that participants accepted the AI's recommendation regardless of whether
-it was correct, and did not increase complementary team performance. Wang et
+it was correct, and did not increase complementary team performance. Nor did
+participants verify the explanations they were given: 17\% reported validating
+them on the sentiment tasks, but on the harder LSAT items only 2\% did
+\cite{Bansal2021}. Wang et
 al. \cite{Wang2019} make the broader design argument: an explanation should be
 chosen for the reasoning goal it serves and the cognitive bias it is meant to
 counter, rather than from a fixed list of explanation types or from whatever
@@ -327,11 +338,29 @@ only on decisions participants could already evaluate themselves, and not on
 difficult ones. Evidence that cannot be checked within the decision-time budget
 is not effective support, however objective it is.
 
+Fok and Weld \cite{Fok2023Verifiability} turn the verification criterion into a
+screen for the whole literature. Auditing roughly thirty AI-advised decision
+studies, they find only five explanation--task pairs in which the explanation
+actually lets the human verify the answer, and the reported successes of
+complementary performance concentrate there. On their account an explanation
+helps to the extent that it sufficiently lowers the cost of verification---a
+partial but cheap piece of evidence can suffice---and the resulting design
+recommendation is \emph{evaluative} explanation: evidence that both supports
+and refutes the options, keeping the human active in the final decision. The
+distinction this chapter draws between explanation and verification follows the
+same seam: verification evidence bears on whether the answer satisfies the task;
+an explanation testifies to how it was produced.
+
 Introductory programming is a favourable setting for independent verification.
 Tasks come with executable test suites, so correctness can be checked by
 running tests rather than by judging surface similarity; code-generation
 benchmarks adopt functional correctness for exactly this reason
-\cite{Liu2023EvalPlus}. The tasks are small enough that a trace or a failing test
+\cite{Liu2023EvalPlus}. The same study bounds how far that criterion can be
+trusted: hand-constructed test suites routinely miss the error space and
+therefore produce ``false confidence in the results,'' and more than 10\% of the
+reference solutions of HumanEval are themselves wrong \cite{Liu2023EvalPlus}.
+Execution-based evidence is only as strong as the tests that are run.
+The tasks are small enough that a trace or a failing test
 can plausibly be interpreted within the decision-time budget, and the evidence
 can be derived from the task specification rather than from the recommender. The
 evidence is still not exhaustive: a program can pass a finite test suite and
@@ -383,6 +412,21 @@ control signal. Related work adapts support to the user's trust state
 \cite{SrinivasanAdjustForTrust}, adjusting the interaction to the user's
 evolving disposition toward the system.
 
+The wider metacognition literature gives the reason to demote confidence from a
+calibrated state to a routing signal. The bias is stubborn: 90\% prediction
+intervals around one's own performance contained the truth only 73.1\% of the
+time, and iterative feedback narrowed but did not repair the overprecision
+\cite{MooreHealy2008}. The bias is also structured rather than random:
+overestimation concentrated on the hardest quizzes, while overprecision
+persisted at every difficulty and in every round \cite{MooreHealy2008}. It is
+severest exactly where competence is scarcest: bottom-quartile performers placed
+themselves at roughly the 58th percentile \cite{KrugerDunning1999}. None of this
+disqualifies confidence as a control signal---a signal that ranks items can
+route support even when it does not report correctness honestly---but it does
+disqualify confidence as a self-report of correctness, and it locates the
+highest misreporting on the hardest trials, which is where support is most
+needed.
+
 In operational terms, confidence is an \emph{input signal}---a lightweight
 trigger deciding \emph{when} independent support is shown---rather than a fully
 calibrated internal state. This is a deliberately modest operationalisation of
@@ -428,6 +472,18 @@ settings, the stakes of miscalibration are high: accepting an incorrect
 recommendation can entrench a misconception, while rejecting a correct one
 wastes an opportunity to learn.
 
+The same literature has converged on one remedy: teach verification explicitly
+\cite{Cambaz2024,Denny2024}. Deliberate practice in testing and debugging
+improves novices' verification skill, including transfer to bugs written by
+humans \cite{Ma2024}. But such interventions operate at course scale, and they
+leave open what carries the checking burden on each individual decision---and
+the current generation of tools makes the stakes of that silence explicit: a
+vague specification ``can now produce large volumes of wrong but syntactically
+plausible code, quickly and silently,'' with the verification burden falling on
+human reviewers downstream \cite{Ciancarini2027}. An in-task instrument that
+presents independent evidence at the moment of decision is the complement to
+training, not a substitute for it.
+
 \section{Synthesis and Research Gap}
 \label{sec:lit-gap}
 
@@ -437,7 +493,9 @@ under-reliance are persistent failure modes \cite{LeeSee2004,PoursabziSangdeh202
 Bo2025}. Second, explanations and cognitive forcing help only conditionally,
 and information alone does not guarantee better monitoring
 \cite{Bucinca2021,Schemmer2022,Vasconcelos2022}. Third, human scrutiny is costly
-and should be invoked selectively \cite{CascadedLM2025}, and explanation-based
+and should be invoked selectively \cite{CascadedLM2025}: over-reliance is
+``not merely an immutable inevitability of cognition but at least, in part, a
+strategic choice'' \cite{Vasconcelos2022}, and explanation-based
 support helps mainly on decisions users can already evaluate themselves
 \cite{Zhang2024Verify}.
 

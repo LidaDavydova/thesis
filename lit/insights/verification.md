@@ -120,14 +120,36 @@ order — quote from neighbouring converted pages, not from patched ones, where 
 | S47 | StudentAgency full summary (all numbers, quotes, page cites) | StudentAgency | check_numbers.py vs converted + quote grep | 33 numbers, 3 flags — all «2.7» thesis section refs (§2.7), kept with reason per S39/S40; «1,106» snowball mention rephrased to avoid PDF-absent count; quotes 6/6 verbatim (two notes-wordings corrected to source: «the focus of the AI group on satisfying…», «…in reducing the impact of the machine on students writings…» — source has no apostrophe in «students writings»); running headers mojibake, never quoted | summaries/StudentAgency.md | 2026-12-23 |
 | S48 | MetacogProgEd full summary (all numbers, quotes, page cites) | MetacogProgEd | check_numbers.py vs converted + spaceless quote comparison | 11 numbers, 3 flags — all «2.7» thesis section refs (§2.7), kept with reason per S39/S40; pages corrected after checker: κ=0.74 p.8 (not 6), disagreements/8%/snowball counts p.7, method-range pp.7-8; quotes 6/6 verbatim via SPACELESS comparison (converter depresses spaces in two-column interlined text from p.3) — Q2 trailing period dropped (source ends «domain knowledge [55, 76].»), Q6 lower-cased «if» (mid-sentence in source) | summaries/MetacogProgEd.md | 2026-12-23 |
 | S49 | Fok2023Verifiability full summary (all numbers, quotes, page cites) | Fok2023Verifiability | check_numbers.py + normalized quote grep | 13 numbers, 7 flags all thesis section refs (§2.4/§2.8 incl. header cell), kept per S39/S40 precedent; quotes 10/10 verbatim via normalization (dehyphen + curly/«»/em-dash map; em-dash in quote 3 source-mapped to hyphen) | summaries/Fok2023Verifiability.md | 2026-12-23 |
+| S50 | §2.2 merge claims: more confident on inappropriate-reliance trials; trust influences but does not determine reliance | insights/2.2-overreliance.md | quote grep vs converted Bo2025 p. 11, LeeSee2004 p. 27 | 2/2 source-mapped (Bo paraphrased without statistics — LSAT-strict aggregate; LeeSee verbatim in chapter) | chapter2.tex §Trust | 2026-12-24; carries insight-2.2 Summary para |
+| S51 | §2.3.1 merge claims: «too effortful to verify, thus discouraging cognitive engagement»; agreement nudge often unconscious; 17% vs 2% validation rates | insights/2.3-explanations.md | quote grep vs converted Chen2023 p. 4, Zhang2024Verify pp. 5/7, Bansal2021 p. 12 | 3/3 source-mapped (Chen quote is his related-work characterisation of the cost-benefit account — chapter phrases it as Chen's account of the failure) | chapter2.tex §Explanations | 2026-12-24 |
+| S52 | §2.4 merge claims: «false confidence in the results» + >10% wrong HumanEval references; ~30-study audit with 5 verifying explanation-task pairs; cost-reducer criterion; evaluative XAI | insights/2.4-confidence.md (verification cluster) + summaries/Fok2023Verifiability.md | quote grep vs converted Liu2023EvalPlus pp. 2/6, Fok pp. 5/8 | 2/2 source-mapped («roughly thirty» = 29 audited, Table 1; Liu quote verbatim) | chapter2.tex §Verification (new Fok paragraph) | 2026-12-24; bib row V42 |
+| S53 | §2.5 merge claims: 73.1% hit rate, feedback narrows but does not repair overprecision; overestimation on hard items; bottom quartile self-places at 58th percentile | insights/2.4-confidence.md | grep vs converted MooreHealy2008 pp. 8-9, KrugerDunning1999 p. 3 | 3/3 source-mapped (−0.22/+0.79 kept direction-only in prose; 73.1 and 58 stated) | chapter2.tex §Confidence (new paragraph) | 2026-12-24 |
+| S54 | §2.7 merge claims: teach-verification consensus; deliberate practice with transfer; wrong-but-plausible code «quickly and silently», burden downstream | insights/2.6-adaptive-verification.md | grep vs converted Cambaz2024 p. 7, Denny2024 p. 9, Ma2024 p. 12, Ciancarini2027 p. 9 | 4/4 source-mapped (consensus sentence = combined \cite; Ciancarini quote verbatim from abstract) | chapter2.tex §Programming | 2026-12-24 |
+| S55 | §2.8 merge claim: over-reliance «…at least, in part, a strategic choice» | insights/2.6-adaptive-verification.md | quote grep vs converted Vasconcelos2022 p. 32 | 1/1 verbatim | chapter2.tex §Gap | 2026-12-24 |
+| S56 | CascadedLM p. 10 «gap quote» rejected for chapter prose («measured rather than assumed… does not model» not in paper text) | insights/2.6-adaptive-verification.md | grep for price/attention/measured phrasing in converted CascadedLM2025.md | absent confirmed 2026-12-24; chapter asserts the gap in its own voice and cites CascadedLM only for priced escalation (p. 1) | — | honest record: the p. 10 quotation-mark item in insight 2.6 is a thesis-voice niche statement |
+
+**Merge batch S50-S56 checker notes (2026-12-24):** check_insight.py flags on these rows are
+parsing artefacts, each resolved against the converted texts directly. (a) The «§2.x» labels
+in claim text are thesis section names, not page cites — same precedent as the kept flags on
+S39-S49. (b) «>10%» flagged in S52 is the HumanEval reference-solution error rate, verified
+verbatim on Liu2023EvalPlus p. 6 (the row cites pp. 2/6). (c) «NOT IN PAPER 2.x» flags arise
+because the checker maps claims from a single file column that names an insight file; the
+underlying quotes were grepped this session in the paper conversions themselves:
+Bo p. 11, LeeSee p. 27, Chen p. 4, Zhang pp. 5/7, Bansal p. 12, Liu pp. 2/6, Fok pp. 5/8,
+MooreHealy pp. 8/9, KrugerDunning p. 3, Cambaz p. 7, Denny p. 9, Ma p. 12, Ciancarini p. 9,
+Vasconcelos p. 32 — all source-mapped, no phrase invented. (d) S56 is itself the rejection
+log: the absence of the CascadedLM p. 10 phrase is the finding.
 
 ## Insight claims
 
 Four synthesis files exist (2.2, 2.3, 2.4, 2.6, logged as batch rows S23-S26; every page
-cite inside them was inherited from a checker-clean summary). No insight claim has reached
-the thesis text yet. Each Chapter 2 claim that is merged into `thesis-v2/chapter2.tex`
-must get its own row here first, naming the insight file and section that carries it.
-The draft paragraphs at the end of each insight file are the merge candidates; the
+cite inside them was inherited from a checker-clean summary). Each Chapter 2 claim that is
+merged into `thesis-v2/chapter2.tex` carries its own row here, naming the insight file and
+section that carries it: the 2026-12-24 merge of all four insight files into
+§Trust/§Explanations/§Verification/§Confidence/§Programming/§Gap is recorded as rows
+S50-S56, including the honest rejection S56 (the CascadedLM p. 10 «gap quote» is a
+thesis-voice niche statement, not in the paper, so the chapter states the gap without it).
+The draft paragraphs at the end of each insight file were the merge candidates; the
 `work/` drafts remain Lidia's to rewrite.
 
 ## Format audit fix 2026-12-24

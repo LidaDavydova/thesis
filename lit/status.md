@@ -3,12 +3,15 @@
 The single source of truth for what exists and how far it has been processed. Updated in
 the same turn as the work it records.
 
-Updated: 2026-12-12
+Updated: 2026-12-24
 
-All 21 keys cited by `thesis-v2/chapter2.tex` are listed first; they are already in
+All 22 keys cited by `thesis-v2/chapter2.tex` are listed first; they are already in
 `references.bib` (root) with correct entry types and have been checked against CrossRef —
 see `insights/verification.md`. Relevance dimensions are confirmed (`topic.md`, 2026-12-12);
-summaries are complete for every Chapter 2 key.
+summaries are complete for every Chapter 2 key. On 2026-12-24 the four insight files
+(2.2, 2.3, 2.4, 2.6) were merged into `thesis-v2/chapter2.tex` (new Fok & Weld paragraph in
+§Verification, metacognition paragraph in §Confidence, smaller insertions in §Trust,
+§Explanations, §Programming, §Gap); merge batches are verification rows S50-S56.
 
 | # | Key | Title | Section | PDF | Converted | Summary | BibTeX | Relevance |
 |---|-----|-------|---------|-----|-----------|---------|--------|-----------|
