@@ -69,6 +69,7 @@ papers feed the argument spine, 2.7 the education section.
 | B10 | `OverrelianceStudentsReview` | The Effects of Over-Reliance on AI Dialogue Systems on Students' Cognitive Abilities: A Systematic Review (Smart Learning Environments 2024) | 2.7 | yes | yes | yes | yes |
 | B11 | `StudentAgency` | Impact of AI Assistance on Student Agency (Computers & Education 2023) | 2.7 | yes | yes | yes | yes |
 | B12 | `MetacogProgEd` | Metacognition and Self-Regulation in Programming Education: Theories and Exemplars of Use (TOCE 2022) | 2.7 | yes | yes | yes | yes |
+| B13 | `Fok2023Verifiability` | In Search of Verifiability: Explanations Rarely Enable Complementary Performance in AI-Advised Decision Making (AI Magazine 2024) | 2.4 | yes | yes | yes | yes |
 
 <!--
 Relevance is HIGH / MED / LOW followed by a reason and the RQ it serves. A bare "HIGH"

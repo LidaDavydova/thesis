@@ -84,6 +84,10 @@ Wang et al. «Large Language Models are not Fair Evaluators» (arXiv:2305.17926)
 | MetacogProgEd | Xie et al. 2019 CSE labeled-practice metacognitive prompts (doi:10.1080/08993408.2019.1565235) | check: prompt-measured understanding gain |
 
 
+| Miller 2023 FAccT «Explainable AI is Dead, Long Live Evaluative XAI!» (doi:10.1145/3593013.3594061 — verify) | fetch — HIGH: source of the evaluative-XAI term the evidence panel answers to |
+| Laughlin & Ellis 1986 JESP intellective vs judgmental tasks (doi:10.1016/0022-1031(86)90041-1 — verify) | check — demonstrability theory behind §2.4 task-verifiability argument |
+| Chen, Zaharia & Zou 2023 FAccT «Machine Explanations and Human Understanding» | fetch — why explanations fail (distillation/incomplete-mental-model account), §2.3.1 counterweight |
+
 ## Forward
 
 Found through Semantic Scholar or Google Scholar "cited by" on core papers.
