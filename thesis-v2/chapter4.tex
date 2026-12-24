@@ -1,0 +1,52 @@
+%=====================================================================
+%  CHAPTER 4 --- IMPLEMENTATION OF THE INSTRUMENTED PROTOTYPE
+%=====================================================================
+\chapter{Implementation of the Instrumented Prototype}
+\label{chap:implementation}
+
+% Chapter 4 describes the built system that Chapter 3 specifies: the pilot
+% application, the benchmark and recommendation pipeline behind it, the
+% rendering of verification evidence, the escalation policies in code, and the
+% instrumentation that produces the analysis dataset. Structure only; fill in
+% from the running system when the pilot is executed.
+
+\section{Platform Overview}
+\label{sec:impl-overview}
+
+% Architecture of the pilot application (FastAPI backend, browser front end,
+% SQLite store), deployment for data collection, relationship to the
+% specification in Section~\ref{sec:platform}.
+
+\section{Benchmark and Recommendation Pipeline}
+\label{sec:impl-pipeline}
+
+% Task authoring flow (MBPP-class tasks, reference solutions, unit tests),
+% two-annotator verification, the task freeze, provenance of the LLM
+% recommendations per condition, and the incorrect-recommendation bank
+% (Section~\ref{sec:recs}).
+
+\section{Rendering Verification Evidence}
+\label{sec:impl-evidence}
+
+% How each artefact of Table~\ref{tab:evidence} is produced and displayed in
+% the interface; what the participant can and cannot see; timing of reveal.
+
+\section{Escalation Policies in Code}
+\label{sec:impl-policies}
+
+% The no / static / adaptive arms (Section~\ref{sec:policies}): gate logic, the
+% calibration threshold $\tau^{*}$ and timing rules fixed in the calibration
+% pilot (Section~\ref{sec:pilot}), condition assignment.
+
+\section{Instrumentation and Data Export}
+\label{sec:impl-instrumentation}
+
+% Event log (Table of logged events), timestamps and derived measures of
+% Section~\ref{sec:outcomes}, anonymisation on export, the analysis dataset
+% schema.
+
+\section{Dry-Run Findings and Interface Revisions}
+\label{sec:impl-dryrun}
+
+% What the technical dry runs changed in the interface before the study run;
+% cite the bug table from the pilot checklist.
