@@ -76,6 +76,14 @@ Wang et al. «Large Language Models are not Fair Evaluators» (arXiv:2305.17926)
 | Darvishi et al. 2022 *L@S* training+self-monitoring+AI peer review (prior phase of the RCT) | check — intervention detail for §2.7 |
 | Kulkarni, Bernstein & Klemmer 2015 PeerStudio *L@S* | check — scaffolded peer review origin, self-monitoring precedent |
 
+| MetacogProgEd | Prather et al. 2020 ICER «What do we think we think we are doing?» (doi:10.1145/3372782.3406263) | fetch — HIGH: predecessor depth-review theses corpus built on |
+| MetacogProgEd | Loksa et al. 2016 CHI metacognitive model of debugging (doi:10.1145/2858036.2858252) | fetch — HIGH: six-stage model behind the test-case-scaffold bound |
+| MetacogProgEd | Craig et al. 2019 ChEC «Answering the correct question» (doi:10.1145/3300115.3309529) | fetch — HIGH: n=831 within-subject prediction/estimation stage |
+| MetacogProgEd | Murphy & Tenenberg 2005 SIGCSE calibration in intro CS (doi:10.1145/1067445.1067488) | fetch — HIGH: calibration-of-confidence origin for self-assessment prompts |
+| MetacogProgEd | Lee & Liao 2021 SIGCSE confidence estimates (doi:10.1145/3408877.3432377) | check: students' confidence-vs-correctness measurement |
+| MetacogProgEd | Xie et al. 2019 CSE labeled-practice metacognitive prompts (doi:10.1080/08993408.2019.1565235) | check: prompt-measured understanding gain |
+
+
 ## Forward
 
 Found through Semantic Scholar or Google Scholar "cited by" on core papers.
