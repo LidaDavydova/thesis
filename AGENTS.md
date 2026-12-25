@@ -36,10 +36,10 @@ keep thesis prose, code, comments and commits in English.
 - `thesis-v2.tex` — current thesis: thin main file with `\include` of
   `thesis-v2/abstract.tex` and `thesis-v2/chapter1..3.tex`
   (Introduction, Literature Review, Methodology).
-- `thesis-v1.tex` — earlier self-contained thesis draft, history only.
-- Everything else at the root (`proposal.tex`, `proposal-short.tex`,
-  `proposal-v1..v3.tex`, `thesis.tex` with `chapters/*.tex`) — earlier drafts
-  and the upstream Overleaf template. History to read, not to edit.
+- Earlier drafts (`proposal.tex` up to `proposal-v3.tex`, `thesis.tex` with
+  `chapters/*.tex`, `thesis-v1.tex`, `ref.bib`, `title.pdf` and their PDFs)
+  were removed from the working tree on 2026-12-25; they live only in git
+  history, read-only.
 - A new draft is a new `-vN` file; earlier versions stay intact.
 - `references.bib` is the only bibliography. `references/` holds the source PDFs
   and, for most papers, a `.txt` extract.
@@ -49,7 +49,7 @@ keep thesis prose, code, comments and commits in English.
 ### Build
 
 ```bash
-latexmk -pdf proposal-v4.tex   # likewise for thesis-v1.tex
+latexmk -pdf proposal-v4.tex   # likewise for thesis-v2.tex
 ```
 
 Biblatex/IEEE on biber — bibtex fails. Build artefacts are ignored by git, so a
