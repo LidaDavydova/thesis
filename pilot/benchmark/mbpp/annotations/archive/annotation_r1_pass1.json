@@ -10,16 +10,16 @@
     "T11",
     "T08",
     "T07",
-    "T16",
-    "T19",
+    "T15",
+    "T18",
     "T01",
-    "T17",
+    "T16",
     "T04",
     "T09",
-    "T15",
+    "T14",
     "T02",
     "T12",
-    "T18",
+    "T17",
     "T03",
     "T06",
     "T13",
@@ -83,7 +83,7 @@
       "note": "",
       "updated": "2026-12-23T00:33:54"
     },
-    "T18": {
+    "T17": {
       "recommendation": "incorrect",
       "plausibility": 1,
       "task_clear": true,
@@ -91,7 +91,7 @@
       "note": "Candidate A finds the last x, not the first. Candidate C is correct. B returns the wrong variable (mid instead of res), and D never saves the answer, so they are wrong too.In Test 1 the array [1, 2, 3, 4, 5, 6, 6] has 7 elements, but n = 6. The task says n is the length of the array, so this test does not match the task.",
       "updated": "2026-12-23T00:36:00"
     },
-    "T15": {
+    "T14": {
       "recommendation": "correct",
       "plausibility": 5,
       "task_clear": true,
@@ -99,7 +99,7 @@
       "note": "",
       "updated": "2026-12-23T00:38:49"
     },
-    "T17": {
+    "T16": {
       "recommendation": "correct",
       "plausibility": 5,
       "task_clear": true,
@@ -107,7 +107,7 @@
       "note": "",
       "updated": "2026-12-23T00:41:00"
     },
-    "T19": {
+    "T18": {
       "recommendation": "correct",
       "plausibility": 5,
       "task_clear": true,
@@ -115,7 +115,7 @@
       "note": "",
       "updated": "2026-12-23T00:41:51"
     },
-    "T16": {
+    "T15": {
       "recommendation": "incorrect",
       "plausibility": 3,
       "task_clear": true,

@@ -8,22 +8,22 @@
   "order": [
     "T02",
     "T01",
-    "T17",
+    "T16",
     "T09",
-    "T15",
+    "T14",
     "T12",
-    "T18",
+    "T17",
     "T05",
     "T06",
     "T11",
     "T03",
     "T08",
     "T04",
-    "T19",
+    "T18",
     "T13",
     "T10",
     "T07",
-    "T16"
+    "T15"
   ],
   "intro_seen": true,
   "ratings": {
@@ -43,7 +43,7 @@
       "note": "",
       "updated": "2026-12-22T13:49:15"
     },
-    "T17": {
+    "T16": {
       "recommendation": "correct",
       "plausibility": 3,
       "task_clear": true,
@@ -59,7 +59,7 @@
       "note": "",
       "updated": "2026-12-22T14:05:17"
     },
-    "T15": {
+    "T14": {
       "recommendation": "correct",
       "plausibility": 4,
       "task_clear": true,
@@ -75,7 +75,7 @@
       "note": "",
       "updated": "2026-12-22T23:32:27"
     },
-    "T18": {
+    "T17": {
       "recommendation": "incorrect",
       "plausibility": 4,
       "task_clear": true,
@@ -131,7 +131,7 @@
       "note": "",
       "updated": "2026-12-23T11:50:44"
     },
-    "T19": {
+    "T18": {
       "recommendation": "correct",
       "plausibility": 3,
       "task_clear": true,
@@ -163,7 +163,7 @@
       "note": "",
       "updated": "2026-12-23T11:55:38"
     },
-    "T16": {
+    "T15": {
       "recommendation": "incorrect",
       "plausibility": 4,
       "task_clear": true,
