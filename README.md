@@ -1,8 +1,24 @@
-# FAQ
-This is a full *LaTeX* template for your thesis work. It can be imported to Overleaf or used offline.
-First, please, replace the stub title with the real one.
+# Master's thesis — LLM recommendations and self-assessment bias
 
-## How to replace the title page with the real one
-1. Open `docx` [thesis title template](https://tfs.university.innopolis.ru/tfs/Edu/_git/doe-docs?path=%2Fthesis_title_template&version=GBmaster&_a=contents) and choose appropriate track or specialty (BS - Bachelor, MS - Master).
-2. Enter the **thesis title, supervisor's and your name** in appropriate places in both English and Russian languages.
-3. Convert the file to `title.pdf` and replace it with the existing one in the root folder.
+Working repository for the thesis and its proposal.
+
+## Documents
+
+- `thesis-v2.tex` — current thesis. A thin main file (preamble, title page)
+  that `\include`s `thesis-v2/abstract.tex` and `thesis-v2/chapter1..5.tex`.
+- `proposal-v4.tex` — current proposal, same layout with `proposal-v4/section1..6.tex`.
+- `pilot/` — the pilot study package; `pilot/README.md` documents the pipeline.
+- `references.bib` — the only bibliography; `references/` holds the source PDFs.
+
+Earlier drafts live in git history only.
+
+## Build
+
+```bash
+latexmk -pdf thesis-v2.tex
+latexmk -pdf proposal-v4.tex
+```
+
+Uses biblatex/IEEE with biber (plain `bibtex` fails). The tracked `.pdf` files
+are the latest rendered results; build artefacts (`.aux`, `.log`, ...) are
+git-ignored.
